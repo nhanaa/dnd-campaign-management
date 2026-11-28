@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Heart of Jandelay</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+
+:root {
+  --bg-deep: #14101a;
+  --bg-card: #211a26;
+  --bg-card-hover: #2b2232;
+  --border: #3f3348;
+  --border-bright: #584764;
+  --text: #ece5f0;
+  --text-dim: #b0a2ba;
+  --text-bright: #fbf6ff;
+  --shadow: #7a4bc0;
+  --shadow-bright: #a274e4;
+  --shadow-glow: #7a4bc030;
+  --gold: #d4a848;
+  --gold-dim: #a07830;
+  --gold-glow: #d4a84828;
+  --blood: #b03040;
+  --blood-glow: #b0304024;
+  --silver: #a8b8cc;
+  --silver-glow: #a8b8cc22;
+  --teal: #45a6b8;
+  --teal-glow: #45a6b822;
+  --ember: #d8632c;
+  --ember-glow: #d8632c22;
+  --rose: #c85f80;
+  --rose-glow: #c85f8022;
+  --jade: #50a060;
+  --jade-glow: #50a06022;
+  --azure: #4080c0;
+  --azure-glow: #4080c022;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 15% 10%, #50a06014 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 85%, #7a4bc014 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, #2a213010 0%, transparent 60%);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 95%, #50a06012 0%, transparent 45%),
+    radial-gradient(ellipse at 75% 5%, #d4a84812 0%, transparent 50%);
+  animation: shadow-pulse 12s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes shadow-pulse {
+  0%   { opacity: 0.4; }
+  100% { opacity: 0.8; }
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 60px 28px 120px;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 64px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.header::before {
+  content: '✦';
+  display: block;
+  color: var(--gold);
+  font-size: 20px;
+  margin-bottom: 14px;
+  text-shadow: 0 0 16px var(--gold-glow);
+}
+
+h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-weight: 700;
+  font-size: clamp(30px, 5.5vw, 48px);
+  line-height: 1.2;
+  color: var(--text-bright);
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 24px #d4a84818;
+}
+
+.subtitle {
+  font-size: 17px;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 22px;
+  letter-spacing: 0.4px;
+  font-style: italic;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.meta-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 4px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--text-bright);
+  margin: 56px 0 24px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 0.3px;
+}
+
+h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--gold);
+  margin: 28px 0 14px;
+}
+
+h4 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-bright);
+  margin: 20px 0 10px;
+}
+
+p { margin-bottom: 12px; }
+ul { padding-left: 24px; margin-bottom: 14px; }
+li { margin-bottom: 8px; }
+strong { color: var(--text-bright); font-weight: 600; }
+em { color: var(--text); }
+
+.note-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--shadow-bright);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 40px;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+.note-banner strong { color: var(--shadow-bright); }
+
+.composition-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.comp-seg { height: 100%; }
+.comp-combat { background: var(--blood); }
+.comp-rp { background: var(--azure); }
+.comp-explore { background: var(--jade); }
+.comp-social { background: var(--gold); }
+.comp-loot { background: var(--ember); }
+
+.composition-legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  font-size: 11px;
+  color: var(--text-dim);
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.party-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.char-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  border-left: 3px solid var(--shadow);
+}
+
+.char-sevek { border-left-color: var(--silver); }
+.char-paya { border-left-color: var(--jade); }
+.char-aureys { border-left-color: var(--gold); }
+.char-mith { border-left-color: var(--shadow-bright); }
+.char-kreebnock { border-left-color: var(--teal); }
+
+.char-name { font-weight: 600; color: var(--text-bright); font-size: 15px; }
+.char-class { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
+.char-player { font-size: 11px; color: var(--text-dim); margin-top: 4px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
+
+.summary {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 40px;
+}
+
+.summary p { color: var(--text); }
+
+.timeline {
+  border-left: 2px solid var(--border);
+  padding-left: 0;
+  margin-left: 20px;
+  margin-bottom: 40px;
+}
+
+.act {
+  position: relative;
+  margin-bottom: 32px;
+  padding-left: 32px;
+}
+
+.act::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--bg-deep);
+}
+
+.act.combat::before { background: var(--blood); border-color: var(--blood); }
+.act.rp::before { background: var(--azure); border-color: var(--azure); }
+.act.explore::before { background: var(--jade); border-color: var(--jade); }
+.act.social::before { background: var(--gold); border-color: var(--gold); }
+.act.mystery::before { background: var(--shadow); border-color: var(--shadow); }
+
+.act-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.act-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.act-card h3 { margin-top: 0; }
+
+.combat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blood);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.combat-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.combat-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px 20px;
+  background: #170f14;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin: 14px 0 18px;
+}
+.combat-stats > div { display: flex; flex-direction: column; gap: 2px; }
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-dim);
+}
+.stat-value { font-size: 14px; color: var(--text-bright); font-weight: 500; line-height: 1.45; }
+
+.spotlight-grid { margin-bottom: 40px; }
+
+.spotlight {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-left: 3px solid var(--shadow);
+}
+
+.s-sevek { border-left-color: var(--silver); }
+.s-paya { border-left-color: var(--jade); }
+.s-aureys { border-left-color: var(--gold); }
+.s-mith { border-left-color: var(--shadow-bright); }
+.s-kreebnock { border-left-color: var(--teal); }
+
+.spotlight .lede {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.loot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.loot-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.loot-item.magical { border-left: 3px solid var(--gold); }
+
+.loot-name { font-weight: 600; color: var(--text-bright); font-size: 14px; }
+.loot-source { font-size: 11px; color: var(--text-dim); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+.loot-note { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+.xp-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}
+.xp-banner strong { color: var(--gold); }
+
+.contrib-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+  font-size: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.contrib-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-dim);
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+}
+.contrib-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-dim);
+}
+.contrib-table tr:last-child td { border-bottom: none; }
+.contrib-table td:first-child { color: var(--text-bright); font-weight: 600; }
+
+blockquote {
+  border-left: 3px solid var(--shadow);
+  margin: 16px 0;
+  padding: 12px 20px;
+  background: var(--bg-card);
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text);
+}
+
+blockquote strong { color: var(--gold); font-style: normal; }
+
+.attribution {
+  display: block;
+  font-size: 12px;
+  color: var(--text-dim);
+  font-style: normal;
+  margin-top: 6px;
+}
+
+.threads ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.threads li {
+  padding-left: 24px;
+  position: relative;
+}
+
+.threads li::before {
+  content: '➤';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+
+.cliffhanger {
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 28px;
+  text-align: center;
+  margin-top: 40px;
+  background: linear-gradient(135deg, var(--bg-card) 0%, #241d16 100%);
+}
+
+.cliffhanger .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.cliffhanger p { color: var(--text); margin: 12px 0; }
+
+.cliffhanger .big-line {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(18px, 4vw, 28px);
+  color: var(--gold);
+  margin: 16px 0;
+}
+
+.cliffhanger .speaker {
+  font-size: 12px;
+  color: var(--text-dim);
+  font-style: italic;
+}
+</style>
+<body>
+<div class="container">
+<header class="header">
+<h1>The Heart of Jandelay</h1>
+<div class="subtitle">Session 19 &middot; Revenge of the Runelords &middot; The finale: two dead worlds, the last Runelord, and what came after</div>
+<div class="meta-row">
+<span class="meta-pill">2026-11-21</span>
+<span class="meta-pill">PF2e Remastered &middot; Mythic</span>
+<span class="meta-pill">3h 45m</span>
+<span class="meta-pill">Level 20</span>
+<span class="meta-pill">3 fights &middot; 9 kills</span>
+<span class="meta-pill">Campaign complete</span>
+</div>
+</header>
+<div class="composition-bar">
+<div class="comp-seg comp-combat" style="width:72%"></div>
+<div class="comp-seg comp-explore" style="width:8%"></div>
+<div class="comp-seg comp-social" style="width:10%"></div>
+<div class="comp-seg comp-rp" style="width:10%"></div>
+</div>
+<div class="composition-legend">
+<span><span class="legend-dot" style="background:var(--blood)"></span>Combat 72%</span>
+<span><span class="legend-dot" style="background:var(--jade)"></span>The Apocalypse Archive 8%</span>
+<span><span class="legend-dot" style="background:var(--gold)"></span>Xanderghul, Sorshen &amp; the epilogues 10%</span>
+<span><span class="legend-dot" style="background:var(--azure)"></span>Forge crash, break &amp; table business 10%</span>
+</div>
+<div class="note-banner"><strong>Session 18 (2026-11-14) is not in this repo.</strong> It was played (the Foundry export shows a 749-message session that day) but there is no recording of it. Cody's opening recap is the only source: the party obtained the <strong>apocalypse seed</strong> in the Prosperity Vault, used it at the top of <strong>Spindlehorn</strong> to call the <strong>Oliphaunt of Jandelay</strong>, rode it toward Jandelay, was pulled off its back by <strong>the Ashen Man</strong>, beat him, and reached <strong>level 20</strong> with their mythic destinies realized.</div>
+<h2>Party</h2>
+<div class="party-grid">
+<div class="char-card char-sevek">
+<div class="char-name"><strong>Sevek</strong></div>
+<div class="char-class">Human (Sky Dragonblood) Monk 20 &mdash; Guardian / Staff Acrobat / Druid / Mortal Herald, Ascended Celestial</div>
+<div class="char-player">Pax</div>
+</div>
+<div class="char-card char-paya">
+<div class="char-name"><strong>Paya</strong></div>
+<div class="char-class">Leshy Fighter 20 &mdash; Medic, kineticist healing, Timeflaying Blade</div>
+<div class="char-player">Kelsie</div>
+</div>
+<div class="char-card char-aureys">
+<div class="char-name"><strong>Aureys Hollow</strong></div>
+<div class="char-class">Fey Dragonet Rogue (Scoundrel) 20 &mdash; fighting fan + claws, Draconic Acolyte, Living Nexus, Eternal Legend</div>
+<div class="char-player">Anna</div>
+</div>
+<div class="char-card char-mith">
+<div class="char-name"><strong>Mithtirith</strong></div>
+<div class="char-class">Elf Cleric of Nethys 20 &mdash; Hedge Mage, Staff of Healing (True)</div>
+<div class="char-player">Jesse</div>
+</div>
+<div class="char-card char-kreebnock">
+<div class="char-name"><strong>Kreebnock</strong></div>
+<div class="char-class">Gnome Psychic 20 &mdash; Bard archetype, Unleash Psyche, Sorshen's Scintillating Garment</div>
+<div class="char-player">&quot;Arrakis&quot;</div>
+</div>
+</div>
+<div class="note-banner">DM: Cody McGraw ("Ryu" in Foundry)<br><br><strong>Forge had a bad day.</strong> Health bars lagged all session. The server went down for about eight minutes in round 1 of the first fight, and Cody brought everyone back in one at a time. Jesse later had to reboot his computer and <strong>Mithtirith's round-3 turn was skipped</strong>; Paya was booted again in round 4 and delayed. Pax was sick and speaking quietly all session (<em>"I've been pretty sick"</em>).</div>
+<h2>Session Summary</h2>
+<div class="summary">
+<p>Cody opened on the last session of the campaign: <em>"Welcome to level 20, everybody… there's no more shopping, there's no more changing stuff, there's no more downtime."</em> The party stood in <strong>Jandelay, the Apocalypse Archive</strong>, a demiplane of worlds preserved in the moments before their destruction, and drifted rather than walked toward its heart, where <strong>Xanderghul</strong> and <strong>Sorshen</strong> were still fighting. To get there they had to survive two of the dead worlds on the way.</p>
+<p>The first was <strong>Androffa</strong>, a far-off world whose people turned from their gods, the <strong>Shoal</strong>, and were punished for it (<em>"For your hubris. For what was owed, but never paid. For your disrespect."</em>). Four <strong>Astradaemons</strong> and a <strong>Lesser Death</strong> with an <strong>Aura of Misfortune</strong> came out of the rifts, and the Forge server went down after the Lesser Death's natural-20 scythe crit on Paya. Sevek's <strong>Glory on High</strong> blinded three of the daemons and his Flurry killed the first one; Aureys killed two more and debuffed everything she touched; Kreebnock's natural-20 Telekinetic Projectile sliced the last daemon <em>"clean in two"</em>; and Aureys's Opportune Backstab finished the Lesser Death off Sevek's crit (<em>"As you have met the Queen of Dragons"</em>). Then Androffa froze solid. In it they found bodies wired to strange machines, and an <strong>Empath's Implant</strong>, which Sevek took.</p>
+<p>The second was <strong>Iz</strong>, a Golarion city on the night of its destruction, full of demons, and its host <strong>Areelu Vorlesh</strong>: <em>"Make this a little fun for me. I'm practically bored."</em> Aureys flirted with every demon in the city (<em>"It's not your tongue that inspires me, it's your teeth. Will you eat me with those teeth? I expect you'll try."</em>), and Cody: <em>"I respect the game, but my face is crunching up right now."</em> Sevek's Flurry put 216 into the first Vrolikai and Aureys's backstab finished it; Paya's natural 20 at MAP −10 finished the second. Sevek <strong>Taunted</strong> Areelu, and she grabbed him and kissed a swarm of locusts down his throat. He spent a Mythic Point on <strong>Become Destiny</strong> to shake the sickness and answered with a <strong>Herald's Strike</strong> crit that forced her <strong>Undying Myth</strong>. She let go of him to do the same to Aureys (<em>"All right, baby, let's dance"</em>). Paya's Vicious Swing and Aureys's backstab crit sent her off in a cloud of locusts.</p>
+<p>At the heart of Jandelay, Xanderghul and Sorshen dueled inside a sphere of suspended time while <strong>Oliphaunts</strong> watched. When the party stepped in, Xanderghul struck Sorshen out of the sphere and turned golden eyes on them: <em>"I know far more about you five than I ever cared to… My name will be known and sung across the multiverse… But I will see to it that no one remembers you."</em> Kreebnock: <strong><em>"I think perhaps you'll just be a footnote on our tale of our victory."</em></strong> Mithtirith: <strong><em>"We'll make sure they spell your name Xanderfool."</em></strong> He grew to twice his height and opened with a 10th-rank <strong>Cataclysm</strong> and a quickened <strong>Desiccate</strong>. <strong>Sorshen's</strong> ethereal form fought at the party's back as an allied hazard, lending accuracy and spell power each round. Over six rounds Xanderghul spent all seven Mythic Points: one on a failed reroll against Kreebnock's illusory double; three on <strong>Undying Myth</strong> when <strong>Aureys's</strong> natural-20 backstab dropped him; one on a save against her Aether Beam; and his last two when <strong>Sorshen's</strong> guisarme dropped him again, bringing him back Elite with every daily ability recharged. Kreebnock <strong>Nullified</strong> his escape, and out of spite he cast <strong>Cataclysm</strong> on himself and everyone around him (<em>"I am Runelord Xanderghul!"</em>). Then <strong>Paya</strong> stepped up (Sevek: <em>"This is like the natural conclusion, honestly, of this campaign"</em>), and his <strong>Vicious Swing</strong> cleaved Xanderghul shoulder to hip. He shattered <em>"like a sculpture of stained glass."</em></p>
+<p>Sorshen thanked them (<em>"Jandelay won't have Golarion this day. Maybe someday, but not today"</em>), raised an eyebrow at the things Aureys and Kreebnock had "borrowed" from her archives, and sent them home. Then each player told Cody what came after.</p>
+</div>
+<h2>Timeline</h2>
+<div class="timeline">
+<div class="act explore">
+<div class="act-label">Act I &middot; Explore &middot; The Apocalypse Archive (0:02–0:16)</div>
+<div class="act-card">
+<h3>A plane of preserved endings</h3>
+<ul>
+<li><strong>Cody</strong>: <em>"Today is the final session of Revenge of the Runelords. Welcome to level 20, everybody."</em> Starfinder's Foundry opens Monday.</li>
+<li><strong>The recap of S18 (not recorded)</strong>: the apocalypse seed from the Prosperity Vault; the Oliphaunt called at the top of Spindlehorn; the ride; the <strong>Ashen Man</strong> pulled them off its back and lost; level 20, <em>"your mythic destinies were realized."</em></li>
+<li><strong>Jandelay</strong>: a plane that stretches <em>"seemingly infinitely"</em> &mdash; cities, mountain ranges and phenomena <em>"trapped in time before the moments of their destruction."</em> You don't walk; you appear. Some pieces are surely from Golarion.</li>
+<li><strong>Androffa</strong>: a history played <em>"like a film reel."</em> Rovagug devoured worlds in the Age of Creation until the gods lured him to Golarion. The Androffans, raised by gods called the <strong>Shoal</strong>, turned from them in a golden age and launched the immense starship <strong>Divinity</strong>. <em>"Soon, they took their vengeance."</em> Frost on striped streets, glowing signs of shoes and <em>"shivering bowls of noodles,"</em> people hiding in doorways, pearlescent figures descending and shadow creatures climbing from rifts: <em>"For your hubris. For what was owed, but never paid. For your disrespect."</em></li>
+<li>Paya: <em>"These guys look distinctly not friendly."</em> Sevek: <em>"They do not look friend-shaped at all."</em></li>
+</ul>
+</div>
+</div>
+<div class="act combat">
+<div class="act-label">Act II &middot; Combat &middot; Androffa (0:16–1:10)</div>
+<div class="act-card">
+<h3>Four daemons, a Lesser Death, and a server crash</h3>
+<ul>
+<li><strong>Four Astradaemons and a Lesser Death.</strong> Mithtirith's Recall Knowledge: weak to holy, worst save Will, immune to death effects and void.</li>
+<li><strong>Sevek's Glory on High</strong> blinded A, B and C. He told the table the macro's DC 41 was wrong: <em>"It should be 43… because my class DC is 43 now."</em> His Flurry crit then <strong>killed Astradaemon A</strong>, which Paya's Needle in the Gods' Eyes had opened with two crits.</li>
+<li><strong>The Lesser Death</strong> flew in on Paya with a <strong>natural-20 scythe crit (128)</strong>, and the Forge server went down for about eight minutes. When Paya's Ocean's Balm drew its <strong>Lurking Death</strong>, Cody revealed the <strong>Aura of Misfortune</strong>: all d20s twice, take the lower, within 20 ft &mdash; on the daemons too.</li>
+<li><strong>Aureys</strong> killed B and C, and her Majestic Presence left the Lesser Death <strong>frightened 4</strong> on a natural 1. To it: <em>"So, dude, you're awesome. I mean, it's like death waits for us all."</em> (<em>"Including death?"</em>)</li>
+<li><strong>Kreebnock's natural-20 Telekinetic Projectile</strong> killed Astradaemon D: <em>"sliced clean in two."</em></li>
+<li><strong>The Lesser Death fell</strong> when Sevek's <strong>Perfected Form</strong> set his first Strike's die to 10 against its frightened, off-guard AC (Cody: <em>"So that 10 is a crit"</em>, 107), and Aureys's Opportune Backstab crit followed: <em>"As you have met the Queen of Dragons."</em></li>
+<li><strong>Androffa freezes</strong>: an ice age in an instant, <em>"the cold of a planet that loses all life and all heat."</em> Deep in the buildings, bodies wired to <em>"strange diode-like machines"</em> at the skull. Loot: an <strong>Empath's Implant</strong> (apex). Sevek took it.</li>
+</ul>
+</div>
+</div>
+<div class="act combat">
+<div class="act-label">Act III &middot; Combat &middot; Iz (1:14–1:56)</div>
+<div class="act-card">
+<h3>A burning city and a kiss full of locusts</h3>
+<ul>
+<li><strong>The Watchers</strong> of Jandelay drift over everything, red eyes on the party, never acting. Kreebnock: <em>"Still not friend-shaped?"</em> &mdash; Sevek: <em>"A bit more friend-shaped."</em></li>
+<li><strong>Iz on the night of its destruction</strong>: northern-Avistan architecture under Hellfire, demons butchering in the streets. <strong>Areelu Vorlesh</strong>, red dress, tattooed arms, fiendish horns: <em>"Oh, now what's this? More would-be heroes hoping to save this damned place… Make this a little fun for me. I'm practically bored."</em></li>
+<li>She opened with a 10th-rank <strong>Divine Wrath</strong>. Vrolikai A crit Sevek with Focused Flames (109 and persistent void). Two <strong>Vrolikai</strong> (Paya: <em>"Like, Rolik with a V"</em>).</li>
+<li><strong>Aureys flirted with the demons</strong>: <em>"Hey dude, you look very, I don't know, you got a long tongue. Do you do great things with that tongue?"</em> Cody: <em>"It takes some confidence to walk up to a level 20 demon and be like, hey, what'd that tongue do?"</em> Paya: <strong><em>"Truly, truly half the off guard is in the audacity."</em></strong></li>
+<li><strong>Vrolikai A</strong>: Sevek delayed into Channel Divine Spark and a <strong>Flurry for 216</strong> (crit and hit; clumsy and immobilized), and Aureys's Opportune Backstab finished it. <strong>Vrolikai B</strong>: Paya crit it for 144 and 148, then rolled a <strong>natural 20 at MAP −10</strong>.</li>
+<li><strong>Kiss of Locusts</strong>: Sevek <strong>Taunted</strong> Areelu. She grabbed him (Embrace) and kissed a swarm of locusts down his throat; her dagger at Paya through the Taunt missed. Mithtirith: <strong><em>"I thought Aureys was the one flirting with her."</em></strong></li>
+<li><strong>Undying Myth</strong>: Sevek spent a Mythic Point on <strong>Become Destiny</strong> to shed the sickness (<em>"But I'm still grabbed"</em>), then landed a <strong>Herald's Strike crit</strong> that dropped her to 0. She came back at half.</li>
+<li>She let go of him to do the same to Aureys: <em>"All right, baby, let's dance… I think she's into that."</em> Mithtirith: <em>"Maybe don't flirt with the villains."</em> Aureys escaped on a natural 20.</li>
+<li><strong>The end</strong>: Paya's Vicious Swing left her at 29, and <strong>Aureys's Opportune Backstab crit</strong> finished her. She <em>"vanishes into a cloud of locusts."</em> Aureys +2 Mythic Points; nothing left behind.</li>
+<li><strong>Break</strong> (1:56–2:11).</li>
+</ul>
+</div>
+</div>
+<div class="act mystery">
+<div class="act-label">Act IV &middot; Mystery &middot; The Heart of Jandelay (2:11–2:25)</div>
+<div class="act-card">
+<h3>The sphere of suspended time</h3>
+<ul>
+<li><strong>Paya cleared the Wails of the Damned drain</strong> with a critical DC 30 Medicine check (<em>"You've come to the right pineapple."</em> &mdash; Aureys: <em>"That's why I love this pineapple."</em>). Aureys searched Areelu's remains anyway: <em>"I don't really need anything. But that doesn't mean I don't want it."</em></li>
+<li><strong>The heart</strong>: <em>"shards of a dozen broken worlds crown a crystal sphere of suspended time,"</em> Xanderghul and Sorshen blurred inside it, <em>"vacillating forward and back through the timeline of an immutable battle."</em> Several <strong>Oliphaunts of Jandelay</strong> watch, <em>"eyes wide as if enraptured."</em></li>
+<li><strong>Last preparations</strong>: Mithtirith's <strong>Death Ward</strong> on Paya and <strong>Foresight</strong> on Aureys (<em>"She wanders into very close combat all the time"</em>); Sevek's <strong>Foresight</strong> on himself, <strong>Sacred Covenant</strong> on the party and <strong>Heroism</strong> for himself and Paya; Kreebnock's Foresight scroll on himself; Paya's flying boots. Paya's sheet applied the Covenant's 50 temporary HP at once, and Sevek talked him through taking it off: <em>"It works when you are down to 0 HP."</em></li>
+<li><strong>Xanderghul struck Sorshen out of the sphere</strong> with <em>"a hand of condensed magic."</em> Aureys: <em>"Pride goes before the fall."</em> Mithtirith: <em>"How many people can claim to have fought almost all of the Runelords living and dead?"</em> Then Xanderghul: <em>"I know you. We have never met. And yet, I know far more about you five than I ever cared to… This will be my final task before my apotheosis… I will see to it that no one remembers you."</em></li>
+<li style="margin-left:22px">Aureys: <em>"You'll have the honor of knowing you fell to the greatest dragon of them all."</em> &mdash; <em>"What is the greatest dragon to a god?"</em></li>
+<li style="margin-left:22px">Kreebnock: <em>"I think perhaps you'll just be a footnote on our tale of our victory, but we shall see."</em></li>
+<li style="margin-left:22px">Mithtirith: <em>"We'll make sure they spell your name Xanderfool."</em></li>
+<li><strong>Sorshen's ethereal form</strong> appeared behind them (<em>"The man loves his monologues, doesn't he?"</em> &mdash; Aureys: <em>"He does."</em>): <em>"The bastard jettisoned me out of this sphere of time. I can't aid you as directly as I would like, but you'll have my aid nonetheless."</em> She fought as an allied complex hazard.</li>
+</ul>
+</div>
+</div>
+<div class="act combat">
+<div class="act-label">Act V &middot; Combat &middot; Runelord Xanderghul (2:25–3:32)</div>
+<div class="act-card">
+<h3>The first, last and greatest of the Runelords</h3>
+<ul>
+<li><strong>Opening</strong>: 10th-rank <strong>Cataclysm</strong> (resistances 10 lower), a quickened 8th-rank <strong>Desiccate</strong> (110 to the plant-bodied Paya), and Waking Dreams on Aureys.</li>
+<li><strong>Paya drew first blood</strong>: <em>"Queen Sorshen gave me aid. I'm not going to waste it"</em> &mdash; a Sudden Charge across the field: <em>"First blood with the Timeflaying Blade."</em></li>
+<li><strong>Kreebnock's Weight of the World</strong> stunned him, cast with Quickened Casting for Bard spells (<em>"the first and only time I will use this"</em>), and Razzle Dazzle stretched the dazzle.</li>
+<li><strong>He went after the healer</strong>: <em>"You seem so proud of that ability to heal. I'll just need to make you bleed for every bit of it you try."</em> Kreebnock pointed out Rend Magic is touch range and Cody retracted it; Xanderghul Translocated to Mithtirith and crit him with the bec de corbin instead (146).</li>
+<li><strong>Phantasmagoria</strong>: Kreebnock immune in Sorshen's garment; Paya failed and spent a round confused (<em>"Definitely not the worst confused fighter turn I've ever seen"</em>). Sevek's <strong>Foresight</strong> turned a bec de corbin hit on him into a natural-2 miss.</li>
+<li><strong>Sevek kept the healer up</strong>: <em>"I'm going to make sure that our healer is good… Stay alive, Mithtirith. We need you."</em> (85.)</li>
+<li><strong>The first Mythic Point</strong>: Xanderghul's Pierce the Sky crit Kreebnock, but Kreebnock's <strong>Instinctive Obfuscation</strong> flat check sent it into an illusion. Xanderghul burned a Mythic Point to reroll and failed again. Sevek: <strong><em>"It's not your day, Xanderghul. History is on our side."</em></strong></li>
+<li><strong>Aureys's Overwhelming Exultation</strong> (her last Mythic Point) gave the party free Strikes; Sevek's was a crit for 119 with crushing and rooting.</li>
+<li><strong>First life</strong>: Paya's Needle in the Gods' Eyes took him to 45, and <strong>Aureys's natural-20 Opportune Backstab</strong> dropped him. <strong>Undying Myth</strong>, three Mythic Points (<em>"Four down, three to go"</em>). Paya kept swinging.</li>
+<li><strong>Sevek</strong>: <em>"I'm just a humble man, but I do know how to cast spells"</em> &mdash; Electric Arc, then Reserves of Inner Strength into an <strong>Inner Upheaval crit for 135</strong>.</li>
+<li><strong>Last Mythic Points</strong>: Aureys's Aether Beam cost him one; then <strong>Sorshen's guisarme</strong> dropped him again and he burned the last two, coming back at half <strong>with the Elite adjustment and every daily ability recharged</strong>. Sorshen: <em>"Final push. Bring him down once for all."</em></li>
+<li><strong>Round 6</strong>: Sevek healed himself and landed a <strong>natural-20 crit at MAP −10 for 155</strong>, the biggest hit of the fight. <strong>Kreebnock Nullified his Translocate</strong>. Out of spite, Xanderghul cast <strong>Cataclysm point-blank</strong> and caught himself in it: <strong><em>"I am Runelord Xanderghul!"</em></strong></li>
+<li><strong>The end</strong>: Sorshen: <em>"Time for you to go, Xanderghul. This eternal war we've waged has gone on long enough."</em> Her guisarme and Aureys's backstab left him standing (Mithtirith: <em>"Aureys wants to steal this kill so bad"</em>). Kreebnock: <em>"You got this, Paya."</em> <strong>Paya's Vicious Swing</strong>: <em>"You cleave Xanderghul shoulder to hip in a diagonal slash that leaves a trail of prismatic light across his flesh… he shatters into a thousand pieces like a sculpture of stained glass. And just like that, Xanderghul, first, last, and greatest of the Runelords, was no more."</em></li>
+</ul>
+</div>
+</div>
+<div class="act rp">
+<div class="act-label">Act VI &middot; Rp &middot; Home (3:32–3:43)</div>
+<div class="act-card">
+<h3>Sorshen, the way home, and what came after</h3>
+<ul>
+<li>Sevek: <em>"I need a break now."</em></li>
+<li>The sphere popped <em>"like a soap bubble"</em> and Sorshen caught herself mid-flight. Aureys: <em>"So, Sorshen, are you dead, or are you just somewhere hidden?"</em> Then: <em>"By the way, I have a few of your things, but I've only been keeping them safe for you."</em> Sorshen to Kreebnock: <em>"I suppose you've been down in my archives, then."</em> &mdash; <em>"I may have borrowed them."</em> To Aureys: <em>"Borrowed, hmm? And I trust you intend on returning them all?"</em> &mdash; <em>"Indeed."</em></li>
+<li><strong>Sorshen</strong>: <em>"On behalf of Golarion, I thank you, all of you… Xanderghul's gone. Well and truly gone. Jandelay won't have Golarion this day. Maybe someday, but not today. Let's return home, shall we?"</em></li>
+<li><strong>After</strong>: weeks of rebuilding; Sorshen sees that none of them need lift a finger, and they are offered places in the <strong>Blood Moon Palace</strong> whenever they want them, <em>"provided Aureys returns the borrowed items."</em> (Mithtirith: <em>"Yes, and I'll return the robes."</em>) How many Risen Runelords are still out there is unknown.</li>
+<li><strong>Epilogues</strong> (each player's own): see Character Spotlight.</li>
+<li>Cody: <em>"You will not forget your adventures, and neither will Golarion. That brings us to the end of Revenge of the Runelords."</em></li>
+</ul>
+</div>
+</div>
+<div class="act social">
+<div class="act-label">Coda &middot; Social &middot; Table business (3:43–3:47)</div>
+<div class="act-card">
+<h3>Next week: Starfinder</h3>
+<ul>
+<li><strong>Cody to Pax</strong>, when Pax said he was still choosing his Starfinder character: <em>"Respectfully, please don't do something like Sevek again. Very effective character build. I can tell you put a lot of effort into it, but there were kind of so many reactions and things by the end. I'm like, I'm just going to pass over you because it's not worth it. I can attack everybody else and it's a way better strategic move."</em> Pax: <em>"Honestly, fair enough."</em> He's choosing between <strong>Witchwarper</strong> and <strong>Technomancer</strong> and leaning toward an Intelligence caster, since the new party lacks one; Anna is going <strong>Envoy</strong>.</li>
+<li>Paya on the dice: <em>"Twos and twenties. That's a good dichotomy."</em></li>
+<li><strong>Starfinder</strong> (Guilt of the Grave World) starts next week; Cody posts the Foundry link Monday.</li>
+</ul>
+</div>
+</div>
+</div>
+<h2>Combat Encounters</h2>
+<div class="combat-box">
+<div class="combat-meta">Encounter 1 &middot; 1:20 PM – 2:14 PM · 4 rounds</div>
+<h3>Androffa</h3>
+<div class="combat-stats">
+<div><span class="stat-label">Enemies</span><span class="stat-value"><strong>Astradaemons A–D</strong>: 425 HP, AC 41, Will +29 (worst save), Fort +30; Jaws/Claw +37, reach 10, <strong>Essence Drain</strong> (+3d10 void, Fort DC 41 or doomed 1 and drained 1); B cast <strong>Execute</strong>. Weak to holy; immune to death and void. <strong>Lesser Death</strong>: 420 HP, AC 44, Keen Scythe +39, fly 50; <strong>Lurking Death</strong> (teleport + Strike when anyone within 60 ft uses a concentrate, manipulate or move action); <strong>Aura of Misfortune</strong> 20 ft (d20s twice, take the lower, which also applies to the daemons).</span></div>
+<div><span class="stat-label">Initiative</span><span class="stat-value">Aureys 55 · Astradaemon D 47 · Astradaemon A 47 · Kreebnock 45 · Paya 42 · Astradaemon B 39 · Astradaemon C 39 · Sevek 36 · Mithtirith 35 · Lesser Death 35</span></div>
+<div><span class="stat-label">Kill credits</span><span class="stat-value">A &mdash; <strong>Sevek</strong> · B, C, Lesser Death &mdash; <strong>Aureys</strong> · D &mdash; <strong>Kreebnock</strong></span></div>
+</div>
+<h4>Round 1</h4>
+<ul>
+<li><strong>Aureys</strong>: <strong>Earth to Heavens Strike on B</strong>: fan (32; enfeebled, no reactions, clumsy), <strong>claw crit (115)</strong>, stupefied, bleed.</li>
+<li><strong>Astradaemon D</strong>: jaws misses Paya; <strong>natural-20 claw crit on Paya (92)</strong>; his fortification check fails.</li>
+<li><strong>Astradaemon A</strong>: strides at Mithtirith. <strong>Sevek's Stand Still hits (49).</strong> Jaws: natural 1. Claw hits Mithtirith (36).</li>
+<li><strong>Kreebnock</strong>: Courageous Anthem. <strong>Daze: C critically fails, 86 and stunned 1.</strong></li>
+<li><strong>Paya</strong>: <strong>Needle in the Gods' Eyes on A: crit (90), crit (126)</strong>; quickened MAP −10 Strikes: hit (64), miss.</li>
+<li><strong>Astradaemon B</strong>: jaws misses Aureys; <strong>Cunning Dodge: reaction crit (84)</strong>. <strong>Execute</strong> on Aureys: <strong>Mythic Point reroll, critical success</strong>. Bleed (22).</li>
+<li><strong>Astradaemon C</strong>: jaws hits Kreebnock (49). <strong>Natural-20 claw crit</strong>, but <strong>Instinctive Obfuscation</strong>: C fails the flat check and the crit hits the illusory double.</li>
+<li><strong>Sevek</strong>: <strong>Glory on High</strong> (<em>"The DC should not be 41. It should be 43"</em>): A, B and C fail (33 each). D saves at 41 (42; it would fail at 43) but is still treated as blinded. The Lesser Death is 65 ft away, out of range. <strong>Flurry: crit on A (132). Astradaemon A destroyed.</strong></li>
+<li><strong>Mithtirith</strong>: Recall Knowledge (weak to holy, worst save Will). Humble Spell <strong>Frostbite on D (26)</strong>.</li>
+<li><strong>Lesser Death</strong>: flies to Paya. <strong>Natural-20 Keen Scythe crit: 138 rolled, 128 taken.</strong> Second Strike misses. <strong>The Forge server goes down for about eight minutes.</strong></li>
+</ul>
+<h4>Round 2</h4>
+<ul>
+<li><strong>Aureys</strong>: Overwhelming Combination on B: fan crit (86), claw natural 1. <strong>Feint</strong>; Quickstrike misses, then hits (62). <strong>Astradaemon B destroyed.</strong></li>
+<li><strong>Astradaemon D</strong> (blinded): both attacks on Mithtirith fail.</li>
+<li><strong>Kreebnock</strong>: Unleash Psyche, Anthem, <strong>Restore the Mind on Paya (42)</strong>. <strong>Imaginary Weapon crit on C (174).</strong></li>
+<li><strong>Paya</strong>: <strong>Ocean's Balm</strong> on himself (43), which triggers <strong>Lurking Death</strong>: the Lesser Death teleports in and hits him (50); Cody reveals the <strong>Aura of Misfortune</strong>. <strong>Divide and Conquer</strong> (Mythic Point): misses the Lesser Death, hits D (59). Quickened Strike misses by 1.</li>
+<li><strong>Astradaemon C</strong> (blinded): claw hits Kreebnock (37).</li>
+<li><strong>Sevek</strong>: stance; out of the aura; <strong>Flurry on C: hit, hit (110)</strong>. C at 22.</li>
+<li><strong>Mithtirith</strong> (back after loading): <strong>Heal, rank 8, on Paya (125)</strong>. Aureys <strong>absorbs</strong> a bit of the magic.</li>
+<li><strong>Lesser Death</strong>: steps to flank Paya; hits twice (44, 56).</li>
+</ul>
+<h4>Round 3</h4>
+<ul>
+<li><strong>Aureys</strong>: fan on C (63). <strong>Astradaemon C destroyed.</strong> <strong>Majestic Presence</strong>: D frightened 2; <strong>the Lesser Death rolls a natural 1, frightened 4.</strong> Quickstrike on the Lesser Death (47); Debilitating Strike shuts off its reactions.</li>
+<li><strong>Astradaemon D</strong>: jaws hits Aureys (36); claws miss Mithtirith.</li>
+<li><strong>Kreebnock</strong>: Anthem, <strong>Restore the Mind on Paya (42)</strong>, Daze on D (39).</li>
+<li><strong>Paya</strong>: regrips; two hits on the Lesser Death (53, 53), with Aureys's Opportune Backstab (36) between.</li>
+<li><strong>Sevek</strong>: <strong>Inner Upheaval Flurry on D: hit (68), hit (79)</strong>; third Strike, <em>"let's gamble"</em>: <strong>hit (77)</strong>.</li>
+<li><strong>Mithtirith</strong>: turn skipped (computer reboot).</li>
+<li><strong>Lesser Death</strong>: hits Aureys (42).</li>
+</ul>
+<h4>Round 4</h4>
+<ul>
+<li><strong>Aureys</strong> (<em>"So, dude, you're awesome. I mean, it's like death waits for us all."</em>): <strong>Feint</strong>; <strong>Earth to Heavens Strike</strong>: fan (38), claw (50); Quickstrike misses.</li>
+<li><strong>Astradaemon D</strong>: misses Kreebnock twice.</li>
+<li><strong>Kreebnock</strong>: Anthem, <strong>Restore the Mind on Paya (42)</strong>. <strong>Natural-20 Telekinetic Projectile crit (124). Astradaemon D destroyed</strong>, <em>"sliced clean in two."</em></li>
+<li><strong>Paya</strong>: booted from Foundry; delays.</li>
+<li><strong>Sevek</strong>: <strong>Perfected Form</strong> sets his first Strike's die to 10: <strong>crit on the Lesser Death (107)</strong>. Second Strike misses.</li>
+<li><strong>Aureys</strong>: <strong>Opportune Backstab crit (92). The Lesser Death is destroyed.</strong> <em>"As you have met the Queen of Dragons."</em></li>
+</ul>
+<p style="color:var(--gold)"><strong>After</strong>: Androffa freezes. The <strong>Empath's Implant</strong> goes to Sevek. Paya's group heal (67) and <strong>Dash of Herbs</strong> (61).</p>
+</div>
+<div class="combat-box">
+<div class="combat-meta">Encounter 2 &middot; 2:22 PM – 2:59 PM · 4 rounds</div>
+<h3>Iz</h3>
+<div class="combat-stats">
+<div><span class="stat-label">Enemies</span><span class="stat-value"><strong>Areelu Vorlesh</strong>, run at <strong>550 HP</strong> (book 400) and <strong>AC 48</strong> (book 44), dagger +43, spell DC 46; Mythic Resilience (Fort, Will); <strong>Kiss of Locusts at 15d6</strong> persistent bleed (book 5d6); <strong>Undying Myth</strong> back to half (275). <strong>Vrolikai A, B</strong>: 500 HP each (book 440), AC 45, black flame knives +40, Focused Flames, Vampiric Exsanguination (DC 42).</span></div>
+<div><span class="stat-label">Initiative</span><span class="stat-value">Areelu 58 · Vrolikai A 53 · Paya 53 · Aureys 52 (Battle Cry: Demoralize B, crit) · Kreebnock 49 · Sevek 50 (delayed to after Kreebnock) · Vrolikai B 43 · Mithtirith 42</span></div>
+<div><span class="stat-label">Kill credits</span><span class="stat-value">Vrolikai A &mdash; <strong>Aureys</strong> (off Sevek's 216 Flurry) · Vrolikai B &mdash; <strong>Paya</strong> · <strong>Areelu Vorlesh &mdash; Aureys</strong> (off Paya's Vicious Swing)</span></div>
+</div>
+<h4>Round 1</h4>
+<ul>
+<li><strong>Areelu</strong>: <strong>Divine Wrath, rank 10</strong>: Kreebnock 66, Mithtirith 33; Sevek (natural 20) and Paya critically succeed; Aureys's reaction turns her failure into a critical success. Shield.</li>
+<li><strong>Vrolikai A</strong>: <strong>Focused Flames, crit on Sevek (109)</strong> + 8d6 persistent void.</li>
+<li><strong>Paya</strong>: <strong>Needle in the Gods' Eyes on A</strong>: hit (59), hit (64); MAP −10: hit (64), miss.</li>
+<li><strong>Aureys</strong>: Feint (natural 1, then success). <strong>Majestic Presence: A frightened 2.</strong> Quickstrike (57): enfeebled 1, no reactions.</li>
+<li><strong>Kreebnock</strong>: Courageous Anthem. <strong>Weight of the World on Areelu</strong>: Mythic Resilience, critical success.</li>
+<li><strong>Sevek</strong>: stance; <strong>Channel Divine Spark</strong>; <strong>Flurry on A: crit + hit (216)</strong>, clumsy 2 and immobilized. <strong>Aureys's Opportune Backstab (64): Vrolikai A destroyed.</strong></li>
+<li><strong>Vrolikai B</strong>: <strong>Vampiric Exsanguination</strong>: Mithtirith 62, Kreebnock 31; Sevek critically succeeds.</li>
+<li><strong>Mithtirith</strong>: <strong>Fast Channel Heal (51)</strong> to himself, Kreebnock and Sevek.</li>
+</ul>
+<h4>Round 2</h4>
+<ul>
+<li><strong>Areelu</strong>: <strong>Wails of the Damned</strong>: Kreebnock 47, Aureys 47 and drained; Sevek and Paya critically succeed.</li>
+<li><strong>Aureys</strong> (Paya delays behind her): Feint fails. <strong>Majestic Presence</strong> on B and Areelu; <strong>Areelu spends a Mythic Point to reroll</strong> and critically succeeds. <strong>Overwhelming Combination on B (93).</strong></li>
+<li><strong>Paya</strong>: <strong>Needle in the Gods' Eyes on B: crit (144), crit (148)</strong>; MAP −10, <strong>natural 20, crit: Vrolikai B destroyed.</strong> 407 in the turn.</li>
+<li><strong>Kreebnock</strong>: Unleash Psyche, Emotional Surge, <strong>Telekinetic Projectile on Areelu (52)</strong>.</li>
+<li><strong>Sevek</strong>: Majestic Presence (Areelu critically succeeds). <strong>Flurry on Areelu: hit, hit (98).</strong> Channel Divine Spark free Trip fails. <strong>Taunt.</strong></li>
+<li><strong>Mithtirith</strong>: Needle Darts misses.</li>
+</ul>
+<h4>Round 3</h4>
+<ul>
+<li><strong>Areelu</strong>: <strong>Embrace on Sevek: grabbed. Kiss of Locusts</strong> (15d6 bleed, sickened). Dagger at Paya through the Taunt: misses.</li>
+<li><strong>Aureys</strong>: dragon back; <strong>Feint</strong>. Overwhelming Combination: fan (55); <strong>Quickstrike crit (114)</strong> + bleed and void.</li>
+<li><strong>Paya</strong>: <strong>Overwhelming Blow: crit (130)</strong>. Areelu at 101. Stunned 1.</li>
+<li><strong>Kreebnock</strong>: Telekinetic Projectile misses.</li>
+<li><strong>Sevek</strong>: <strong>Become Destiny (Mythic Point): sickened gone</strong>, still grabbed. <strong>Herald's Strike: crit, Areelu to 0. Undying Myth: back to 275.</strong> Herald's spirit (34). Aureys's Opportune Backstab (64). Last Strike misses.</li>
+<li><strong>Mithtirith</strong>: Recall Knowledge fails; <strong>Tempest Surge (53)</strong>.</li>
+</ul>
+<h4>Round 4</h4>
+<ul>
+<li><strong>Areelu</strong>: dagger on Sevek (42). Releases him; <strong>Embrace on Aureys (natural 20): restrained. Kiss of Locusts.</strong></li>
+<li><strong>Aureys</strong>: <strong>Escape on a natural 20.</strong> Frightening Power (Mythic Resilience, critical success). Her Strikes miss. Bleed 57.</li>
+<li><strong>Paya</strong> (stunned 1): <strong>Vicious Swing (59)</strong>; Areelu at 29. <strong>Aureys's Opportune Backstab, crit: Areelu vanishes into a cloud of locusts.</strong></li>
+</ul>
+<p style="color:var(--gold)"><strong>After</strong>: Aureys +2 Mythic Points, everyone else +1. Paya's group heal (68) and Treat Wounds critical success (60).</p>
+</div>
+<div class="combat-box">
+<div class="combat-meta">Encounter 3 &middot; 3:29 PM – 4:36 PM · 6 rounds</div>
+<h3>Runelord Xanderghul</h3>
+<div class="combat-stats">
+<div><span class="stat-label">Enemy</span><span class="stat-value"><strong>Runelord Xanderghul</strong>: 1,200 HP, AC 51; Bec de Corbin +47 (reach, Reactive Strike), Waking Dreams (Vision of Loss), spell DC 51; Air of Delusion aura, <strong>Impeccable Spellcasting</strong> (no manipulate), Quickened; <strong>7 Mythic Points, Undying Myth</strong>; on his last points he returns at half <strong>with the Elite adjustment (630 HP) and every daily ability recharged</strong>. No Mythic Resilience on Reflex.</span></div>
+<div><span class="stat-label">Ally</span><span class="stat-value"><strong>Queen Sorshen's Aid</strong>, an allied complex hazard (164 HP): Aid Ally +4 and Indulgent Arcana +2 rotated each round, Distracting Presence, Guisarme +44.</span></div>
+<div><span class="stat-label">Initiative</span><span class="stat-value">Sevek 53 · Xanderghul 52 · Aureys 51 · Sorshen's Aid 50 · Paya 50 · Mithtirith 34 · Kreebnock 33</span></div>
+<div><span class="stat-label">Xanderghul&#x27;s Mythic Points (7)</span><span class="stat-value">1 rerolling Kreebnock's Instinctive Obfuscation flat check (failed again) · 3 on <strong>Undying Myth</strong> after Aureys's natural-20 backstab · 1 rerolling the save against Aureys's Aether Beam · 2 on the final return after Sorshen's guisarme. (A dazzle flat-check reroll against Sevek was refunded.)</span></div>
+<div><span class="stat-label">Kill credit</span><span class="stat-value"><strong>Paya</strong> (Vicious Swing). First life: <strong>Aureys</strong>. Second life: <strong>Queen Sorshen's Aid</strong>.</span></div>
+</div>
+<h4>Round 1</h4>
+<ul>
+<li><strong>Sevek</strong>: stances, <strong>Channel Divine Spark</strong>, <strong>Herald's Weapon</strong>; <em>"I'll stay with my friends."</em></li>
+<li><strong>Xanderghul</strong>: <strong>10th-rank Cataclysm</strong> (resistances 10 lower): Mithtirith 79, Sevek ~114 despite Prevailing Position, Kreebnock 59; Aureys clear on a reroll; Paya critically succeeds. <strong>Quickened 8th-rank Desiccate</strong>: Paya 110 (plant), Kreebnock 55, Sevek 50, Mithtirith 50; Aureys's Mythic Point reroll critically succeeds. <strong>Waking Dreams</strong> hits Aureys (82).</li>
+<li><strong>Aureys</strong>: Legend of Combat (Mythic Point); flies in.</li>
+<li><strong>Sorshen's Aid</strong>: Aid → Paya, Indulgent Arcana → Kreebnock; Distracting Presence critically saved.</li>
+<li><strong>Paya</strong>: <strong>Sudden Charge</strong>, 75 ft; Greater Fortification turns the Reactive Strike crit to a hit (52). <em>"First blood with the Timeflaying Blade"</em>: hit (60), hit (64).</li>
+<li><strong>Mithtirith</strong>: <strong>Fast Channel Heal, rank 10</strong>, 72 to four.</li>
+<li><strong>Kreebnock</strong>: <strong>Haste</strong>; <strong>Quickened Casting → Weight of the World</strong>: dazzled and <strong>stunned 1</strong>; <strong>Razzle Dazzle</strong> for a second round of dazzle.</li>
+</ul>
+<h4>Round 2</h4>
+<ul>
+<li><strong>Sevek</strong>: Flurry: hit (40), miss. <strong>Taunt.</strong></li>
+<li><strong>Xanderghul</strong>: <strong>Rend Magic on Mithtirith</strong>, retracted (touch range). <strong>Translocates</strong> and <strong>crits Mithtirith with the Bec de Corbin (146)</strong>; Inviolable bites back (13).</li>
+<li><strong>Aureys</strong>: Feint critically fails; <strong>Earth to Heavens Strike</strong> (41): clumsy 1 and <strong>no reactions</strong>.</li>
+<li><strong>Sorshen's Aid</strong>: <strong>Guisarme crit (92)</strong>.</li>
+<li><strong>Paya</strong>: <strong>Godspeed</strong>; Sudden Charge <em>"since Aureys kindly turned off reactions"</em>: miss, hit (54).</li>
+<li><strong>Mithtirith</strong>: Heal rank 10 on himself (133).</li>
+<li><strong>Kreebnock</strong>: Restore the Mind on Paya (42); Rallying Anthem; Painful Vibrations critically saved.</li>
+</ul>
+<h4>Round 3</h4>
+<ul>
+<li><strong>Sevek</strong>: <strong>Inner Upheaval Flurry</strong>: hit, hit (101).</li>
+<li><strong>Xanderghul</strong>: Bec de Corbin hits Sevek; <strong>Sevek's Foresight: the reroll is a natural 2, a miss.</strong> <strong>Phantasmagoria</strong>: Paya fails (61, confused); Mithtirith, Aureys and Sevek critically succeed; Kreebnock immune.</li>
+<li><strong>Aureys</strong>: <strong>fan crit (103)</strong>: bleed, persistent void, frightened 2, stupefied 1.</li>
+<li><strong>Sorshen's Aid</strong>: misses by 1.</li>
+<li><strong>Paya</strong> (confused): hit (73), miss, miss.</li>
+<li><strong>Mithtirith</strong>: <strong>Heal rank 10 on Paya (145)</strong>.</li>
+<li><strong>Kreebnock</strong>: Rallying Anthem; Imaginary Weapon misses.</li>
+</ul>
+<h4>Round 4</h4>
+<ul>
+<li><strong>Sevek</strong>: <strong>7th-rank Heal on Mithtirith (85)</strong>: <em>"Stay alive, Mithtirith. We need you."</em> Flurry: miss, hit (104).</li>
+<li><strong>Xanderghul</strong>: <strong>Pierce the Sky</strong> on three: <strong>Aureys</strong> crit (94) through a Foresight roll-twice; <strong>Sevek</strong> hit (40) through his own; <strong>Kreebnock</strong> crit, but <strong>Instinctive Obfuscation's flat check fails &mdash; Xanderghul burns a Mythic Point to reroll it and fails again.</strong> Sevek: <em>"It's not your day, Xanderghul. History is on our side."</em> Quickened Strike at Aureys: natural 1.</li>
+<li><strong>Aureys</strong>: reaction Strike (43). <strong>Overwhelming Exultation</strong> (her last Mythic Point); Xanderghul saves on a natural 1 (<em>"Resilience"</em>). Free Strikes: <strong>Sevek crit (119)</strong>, crushing (clumsy 2, enfeebled 2) and rooting (immobilized), Celestial Armaments critically saved; Aureys hit (43); Paya natural 1.</li>
+<li><strong>Sorshen's Aid</strong>: misses by 1.</li>
+<li><strong>Paya</strong>: <strong>Needle in the Gods' Eyes</strong>: crit (116), hit (52). He is at 45. <strong>Aureys's Opportune Backstab, natural 20, crit (88): down. Undying Myth, three Mythic Points, back at 600.</strong> <em>"Four down, three to go."</em> Paya: hit (66), crit (104).</li>
+<li><strong>Mithtirith</strong>: Heal rank 10 on Aureys (131); Shield.</li>
+<li><strong>Kreebnock</strong>: Bon Mot fails (<em>"Well, it sounded cool"</em>); <strong>Telekinetic Projectile (64)</strong>.</li>
+</ul>
+<h4>Round 5</h4>
+<ul>
+<li><strong>Sevek</strong>: <strong>Electric Arc (29)</strong>: <em>"I'm just a humble man, but I do know how to cast spells."</em> <strong>Reserves of Inner Strength → Inner Upheaval: natural 20, crit (135)</strong>; blind critically saved. Two misses.</li>
+<li><strong>Xanderghul</strong>: <strong>Metallic Meteorite Glyph</strong>: Mithtirith 47; Paya critically succeeds; <strong>Sevek spends a Mythic Point on the save (13)</strong>. <strong>Bec de Corbin crits Sevek (126)</strong>. A Mythic Point reroll on a dazzle flat check is refunded when Sevek points out the dazzle had expired.</li>
+<li><strong>Aureys</strong>: reaction Strike (45). <strong>Aether Beam</strong>: Xanderghul rerolls the save with a Mythic Point (31). <strong>Fan crit (89).</strong> He is at 29.</li>
+<li><strong>Sorshen's Aid</strong>: <strong>Guisarme (43) drops him again.</strong> He burns his last two Mythic Points: <strong>back at half, Elite, every daily ability recharged.</strong> <em>"Final push. Bring him down once for all."</em></li>
+<li><strong>Paya</strong>: <strong>Overwhelming Blow</strong>, upgraded to a crit (134).</li>
+<li><strong>Mithtirith</strong>: <strong>Chain Lightning (45)</strong>; Guidance.</li>
+<li><strong>Kreebnock</strong>: Restore the Mind on Sevek (42). <strong>Phantasmagoria critically saved; Foreseen Failure → Uncontrollable Dance</strong>, critically saved too (<em>"He's just showing off now"</em>).</li>
+</ul>
+<h4>Round 6</h4>
+<ul>
+<li><strong>Sevek</strong>: <strong>Heal on himself (85)</strong>. Flurry: <strong>Perfected Form turns a natural 1 into a hit (55)</strong>, miss; <strong>hasted Strike at MAP −10, natural 20, crit (155)</strong>, the biggest hit of the fight.</li>
+<li><strong>Xanderghul</strong>: quickened <strong>Translocate</strong>; <strong>Kreebnock Nullifies it</strong> (19 feedback). <strong>Bec de Corbin crits Kreebnock (107)</strong> through Not This Time. Then <strong>Cataclysm point-blank</strong>: <strong><em>"I am Runelord Xanderghul!"</em></strong> He fails his own save (97). Paya ~92, Aureys ~102, Mithtirith 52, Sorshen's Aid 57; Sevek saves with Prevailing Position (5).</li>
+<li><strong>Aureys</strong>: five misses in a row.</li>
+<li><strong>Sorshen's Aid</strong>: Guisarme (50): <em>"Time for you to go, Xanderghul."</em> Aureys's backstab <em>"exactly hits because of Sorshen's Aid"</em> (38). About 41 HP left.</li>
+<li><strong>Paya</strong>: <strong>Vicious Swing (91).</strong> <em>"You cleave Xanderghul shoulder to hip… he shatters into a thousand pieces like a sculpture of stained glass."</em></li>
+</ul>
+</div>
+<h2>Damage Ledger</h2>
+<div style="overflow-x:auto">
+<table class="contrib-table">
+<tr><th></th><th>Androffa</th><th>Iz</th><th>Xanderghul</th><th><strong>Total dealt</strong></th><th>Damage taken</th><th>Kills</th></tr>
+<tr><td><strong>Paya</strong></td><td>445</td><td>800</td><td>~765</td><td><strong>~2,010</strong></td><td>~685 (0 in Iz)</td><td>Vrolikai B, <strong>Xanderghul</strong></td></tr>
+<tr><td><strong>Sevek</strong></td><td>652</td><td>449</td><td>~740</td><td><strong>~1,840</strong></td><td>~575</td><td>Astradaemon A</td></tr>
+<tr><td><strong>Aureys</strong></td><td>621</td><td>471</td><td>~515</td><td><strong>~1,610</strong></td><td>~460</td><td>Astradaemons B &amp; C, Lesser Death, Vrolikai A, <strong>Areelu</strong>; Xanderghul's first life</td></tr>
+<tr><td><strong>Kreebnock</strong></td><td>376</td><td>52</td><td>~90</td><td><strong>~520</strong></td><td>~470</td><td>Astradaemon D</td></tr>
+<tr><td><strong>Mithtirith</strong></td><td>26</td><td>53</td><td>~60</td><td><strong>~140</strong></td><td>~505</td><td>&mdash; (~1,000 healing)</td></tr>
+</table></div>
+<div class="note-banner">Hit points actually removed, per the roll log: reverted applications left out, no overkill. Xanderghul's figures are approximate because the table adjusted Cataclysm's resistance reduction by hand. Sorshen's Aid dealt ~170 and dropped his second life; his own Cataclysm did 97 to him. <strong>Nobody dropped all session.</strong></div>
+<h2>Mythic Economy</h2>
+<div class="summary">
+<ul>
+<li><strong>Sevek</strong>: Become Destiny (Iz, sickened); the Metallic Meteorite Glyph save (Xanderghul).</li>
+<li><strong>Aureys</strong>: Summon Mythic Power while traveling; the Execute reroll (critical success); Legend of Combat and the Desiccate reroll (Xanderghul); <strong>Overwhelming Exultation</strong> with her last point.</li>
+<li><strong>Paya</strong>: Divide and Conquer (Androffa); Godspeed (Xanderghul).</li>
+<li><strong>Refunds</strong>: Areelu &mdash; Aureys +2, everyone else +1.</li>
+</ul>
+</div>
+<h2>Character Spotlight</h2>
+<div class="spotlight-grid">
+<div class="spotlight s-sevek">
+<h4>Sevek &middot; History Is on Our Side</h4>
+<ul>
+<li><strong>He looked after the people who were losing.</strong> With Xanderghul hunting Mithtirith, Sevek spent his turn on a 7th-rank Heal for 85: <em>"I'm going to make sure that our healer is good… Stay alive, Mithtirith. We need you."</em> Before the fight he cast <strong>Sacred Covenant</strong> on the party, put Heroism on Paya, and walked Paya through removing the Covenant's temporary HP so it would be there at 0.</li>
+<li><strong>He named the moment twice.</strong> When Kreebnock's illusory double cost Xanderghul a Mythic Point: <strong><em>"It's not your day, Xanderghul. History is on our side."</em></strong> And as Paya stepped up for the last swing: <strong><em>"This is like the natural conclusion, honestly, of this campaign."</em></strong></li>
+<li><strong>His epilogue was the hometown.</strong> Sevek goes back to the small town <em>"where it all began for him"</em> and spends wealth <em>"he couldn't even imagine getting when he first started this adventure"</em> on its infrastructure, maybe a temple to his deity, telling the stories of his comrades, and <em>"of course the glorious story of the mightiest dragon,"</em> Aureys. Then, with more time than he knows what to do with, he wanders Golarion.</li>
+<li><strong>The humble man, to the end.</strong> <em>"I'm just a humble man, but I do know how to cast spells"</em> (Electric Arc into Xanderghul). <em>"They do not look friend-shaped at all."</em> On his first turn against Xanderghul, holding back: <em>"I don't want to go in alone… I'll stay with my friends."</em> After his own Majestic Presence: <em>"Not impressed indeed."</em> &mdash; Aureys: <em>"You're not a true dragon."</em> After the kill: <em>"I need a break now."</em></li>
+<li><strong>Combat</strong>: <strong>Glory on High</strong> blinded three Astradaemons (he flagged his DC as 43, not the macro's 41) and his Flurry crit <strong>killed Astradaemon A</strong>; Perfected Form's crit set up Aureys on the Lesser Death. At Iz, a <strong>216-point Flurry</strong> into Vrolikai A; he <strong>Taunted Areelu</strong>, swallowed her Kiss of Locusts, spent a Mythic Point on Become Destiny, and his <strong>Herald's Strike crit forced her Undying Myth</strong>. Against Xanderghul: <strong>Foresight</strong> made a hit miss; crits of <strong>119</strong> (the Exultation free Strike), <strong>135</strong> (Inner Upheaval, natural 20) and <strong>155</strong> (natural 20 at MAP −10, the biggest hit of the fight); two Heals for 85. <strong>~1,840 damage, second at the table; ~575 taken.</strong> None of his three Celestial Armaments blinds got past Xanderghul's Fortitude.</li>
+<li>He played the whole session sick. Cody's closing note, <em>"Very effective character build… I'm just going to pass over you because it's not worth it,"</em> was a request for his next character, and the reason the damage went to everyone else.</li>
+</ul></div>
+<div class="spotlight s-paya">
+<h4>Paya &middot; Twos and Twenties</h4>
+<ul>
+<li><strong>He killed Xanderghul.</strong> Sorshen's strike and Aureys's backstab had come up short; Kreebnock: <em>"You got this, Paya."</em> &mdash; <em>"I'm going to Vicious Swing."</em> The last Runelord shattered <em>"like a sculpture of stained glass."</em></li>
+<li><strong>First blood too</strong>: <em>"Queen Sorshen gave me aid. I'm not going to waste it"</em> &mdash; a Sudden Charge across the field, <em>"First blood with the Timeflaying Blade."</em> His Needle in the Gods' Eyes took Xanderghul to 45 to set up the first Undying Myth, and he killed <strong>Vrolikai B</strong> with a natural 20 at MAP −10 after crits for 144 and 148.</li>
+<li><strong>The best one-liner of the Iz fight</strong>, on Aureys's flirting: <strong><em>"Truly, truly half the off guard is in the audacity."</em></strong> To Cody: <em>"Should you burn my dice yet, or is that, like, later?"</em> &mdash; <em>"Don't worry, I'm preparing the ritual."</em> On the night's rolls: <em>"Twos and twenties. That's a good dichotomy."</em></li>
+<li><strong>The healer's healer</strong>: Ocean's Balm in the fight, Dash of Herbs and a group heal after it, and the critical Medicine check that cleared everyone's drain (<em>"You've come to the right pineapple"</em>).</li>
+<li><strong>He took the hits</strong>: the Lesser Death's natural-20 scythe for 128 just as the server crashed (<em>"Well, I'm nothing if not consistent"</em>), 110 from Desiccate (plant), and a confused round under Phantasmagoria (<em>"Definitely not the worst confused fighter turn I've ever seen"</em>). <strong>~2,010 damage, the most at the table; ~685 taken</strong> &mdash; and zero in Iz.</li>
+<li><strong>Epilogue</strong>: Paya begins his immortal life wandering the planes, <em>"particularly interested in the plane of wood where all this fruit has been coming from,"</em> fruit and foliage prospering behind him, healing the sick, and returning to Sandpoint every new year to hear the tales of Aureys Hollow. Cody: <em>"You really become Johnny Pineapple Seed."</em> &mdash; <em>"Like, level 20 leshies do. They mitosis, Cody."</em></li>
+</ul></div>
+<div class="spotlight s-aureys">
+<h4>Aureys Hollow &middot; Keeping Them Safe for You</h4>
+<ul>
+<li><strong>She answered Xanderghul for the party.</strong> <strong><em>"Pride goes before the fall."</em></strong> <em>"You'll have the honor of knowing you fell to the greatest dragon of them all."</em> &mdash; <em>"What is the greatest dragon to a god?"</em> &mdash; and later, <strong><em>"But you'll be whispering my name with your dying breath."</em></strong> Then she <strong>dropped him</strong>: her natural-20 Opportune Backstab forced his Undying Myth.</li>
+<li><strong>The flirting reached demons.</strong> To a Vrolikai: <em>"Do you do great things with that tongue?"</em>, then <em>"I really meant, what does that tongue do right now?"</em>, then <strong><em>"It's not your tongue that inspires me, it's your teeth. Will you eat me with those teeth? I expect you'll try."</em></strong> To Areelu: <em>"Honey, I thought we had something special maybe."</em> Locust-filled and restrained: <em>"All right, baby, let's dance… I think she's into that."</em> Cody: <em>"I respect the game, but my face is crunching up right now."</em></li>
+<li><strong>The hoard, to the very end.</strong> Searching Areelu's remains: <em>"I don't really need anything. But that doesn't mean I don't want it."</em> To Sorshen, after asking whether she was dead or <em>"just somewhere hidden"</em>: <strong><em>"By the way, I have a few of your things, but I've only been keeping them safe for you."</em></strong> &mdash; <em>"Borrowed, hmm? And I trust you intend on returning them all?"</em> &mdash; <em>"Indeed."</em></li>
+<li><strong>The debuff engine</strong>: Feint and Distracting Feint, Earth to Heavens Strike (clumsy, stupefied), Debilitating Strike (no reactions; Paya's Sudden Charge went in <em>"since Aureys kindly turned off reactions"</em>), Majestic Presence (the Lesser Death frightened 4) and Frightening Power; <strong>Overwhelming Exultation</strong> with her last Mythic Point gave the party free Strikes on Xanderghul. <em>"Look at all the debuffing, man."</em></li>
+<li><strong>Five kills, the most at the table</strong>: Astradaemons B and C, the Lesser Death (<em>"As you have met the Queen of Dragons"</em>), Vrolikai A and <strong>Areelu Vorlesh</strong>, plus Xanderghul's first life. ~1,610 damage; ~460 taken.</li>
+<li><strong>Epilogue</strong>: Aureys returns to Absalom and the sewer dragons and builds <em>"the most magnificent hoard ever to be achieved by a dragon in the sewers beneath Absalom,"</em> her kobolds the most prosperous of all time, and visits Sandpoint now and then: <em>"So, old friends, it's so good to see you… I know you really appreciate having your names associated by a dragon as great as mine."</em></li>
+</ul></div>
+<div class="spotlight s-kreebnock">
+<h4>Kreebnock &middot; A Footnote on Our Tale</h4>
+<ul>
+<li><strong>His answer to Xanderghul's speech</strong>: <strong><em>"I think perhaps you'll just be a footnote on our tale of our victory, but we shall see."</em></strong></li>
+<li><strong>He narrated the magic, as always</strong>: <em>"His red eye will gleam as he focuses on her to try to crush her with gravity"</em> (Weight of the World); <em>"Kreebnock conjures his imaginary hammer"</em>; <em>"I will gather up cosmic dust into the form of a blade and throw it at him."</em> When the line didn't land: <em>"I will ask him if he feels his time drawing near or not… As a 50, it's still a failure… Well, it sounded cool."</em> And before the reaction that drew the spite Cataclysm: <em>"Since we're having fun, I think he's due."</em></li>
+<li><strong>He took Xanderghul's Mythic Points</strong>: his Instinctive Obfuscation double ate a crit and the reroll (<em>"It's not your day"</em>), his Weight of the World <strong>stunned</strong> him at Quickened Bard casting with Razzle Dazzle for two rounds of dazzle, and he <strong>Nullified the Translocate</strong> that would have let him escape. He caught that Rend Magic is touch range, and Cody retracted it.</li>
+<li><strong>The setup</strong>: Haste, Courageous and Rallying Anthem, Restore the Mind on whoever needed it, a Foresight scroll on himself; Sorshen's garment made him immune to Phantasmagoria.</li>
+<li><strong>One kill</strong>: Astradaemon D, a natural-20 Telekinetic Projectile, <em>"sliced clean in two."</em></li>
+<li><strong>Caught with the robes</strong>: Sorshen: <em>"I suppose you've been down in my archives, then."</em> &mdash; <strong><em>"I may have borrowed them."</em></strong></li>
+<li><strong>Epilogue</strong>: Kreebnock no longer ages. He travels in the early years helping to rebuild and heal where he can, and tells the story of their travels and <em>"the folly of the Runelords,"</em> so that people keep watching for them.</li>
+</ul></div>
+<div class="spotlight s-mith">
+<h4>Mithtirith &middot; Xanderfool</h4>
+<ul>
+<li><strong>He named the villain.</strong> <strong><em>"We'll make sure they spell your name Xanderfool."</em></strong> And before it: <em>"I mean, how many people can claim to have fought almost all of the Runelords living and dead?"</em></li>
+<li><strong>The target, and the healer anyway.</strong> Xanderghul singled him out (<em>"I'll just need to make you bleed"</em>) and crit him for 146; he kept casting: Fast Channel 10th-rank Heals to the party, a 10th-rank Heal on himself <em>"before he manages to take away my spellcast,"</em> 145 to Paya, 131 to Aureys. <strong>About 1,000 healing across the session</strong>, most of it in the final fight.</li>
+<li><strong>The setup man before it</strong>: Recall Knowledge on the Astradaemons, Death Ward on Paya, Foresight on Aureys (<em>"she wanders into very close combat all the time"</em>), Energy Aegis for the party.</li>
+<li><strong>Driest voice at the table</strong>: <em>"I'm a squishie in the middle, good to know."</em> · <strong><em>"I thought Aureys was the one flirting with her."</em></strong> · <em>"Maybe don't flirt with the villains."</em> · <em>"Aureys wants to steal this kill so bad."</em> · <em>"Yes, and I'll return the robes."</em></li>
+<li><strong>Epilogue</strong>: Mithtirith writes the definitive academic paper on the Runelords and founds a library of source material, <strong><em>"including papers on dragons who flirt in really awkward ways. That, by the way, is in the adult section."</em></strong> <em>"And he tries very hard never to cast another healing spell again. But he periodically has to."</em></li>
+<li>Forge cost him a round in the first fight (his turn was skipped while Jesse rebooted).</li>
+</ul></div>
+</div>
+<h2>Loot</h2>
+<div class="loot-grid">
+<div class="loot-item magical"><div class="loot-name"><strong>Empath's Implant</strong></div><div class="loot-source">A dead Androffan</div><div class="loot-note">Apex, tech, invested. Initiative rolled twice; two more defensive reactions (half damage once a minute, a failed save to a success once an hour). <strong>Sevek</strong> took it.</div></div>
+<div class="loot-item"><div class="loot-name"><strong>Nothing</strong></div><div class="loot-source">Iz</div><div class="loot-note">Areelu vanished into locusts; the demons left nothing.</div></div>
+<div class="loot-item"><div class="loot-name"><strong>Nothing</strong></div><div class="loot-source">Xanderghul</div><div class="loot-note">Shattered.</div></div>
+</div>
+<div class="xp-banner">No level-up &middot; <strong>level 20</strong> &middot; the campaign is complete</div>
+<h2>Memorable Quotes</h2>
+<blockquote><strong>Sevek</strong>: "It's not your day, Xanderghul. History is on our side."<span class="attribution">Kreebnock's illusory double had just made Xanderghul burn a Mythic Point on a reroll &mdash; and fail it.</span></blockquote>
+<blockquote><strong>Sevek</strong>: "This is like the natural conclusion, honestly, of this campaign."<span class="attribution">As Paya stepped up to take the last swing.</span></blockquote>
+<blockquote><strong>Sevek</strong>: "I'm going to make sure that our healer is good. I'm going to cast a 7th rank heal on Mithtirith. Stay alive, Mithtirith. We need you."</blockquote>
+<blockquote><strong>Aureys</strong>: "It's not your tongue that inspires me, it's your teeth. Will you eat me with those teeth? I expect you'll try."<span class="attribution">To a Vrolikai. Cody: "I respect the game, but my face is crunching up right now."</span></blockquote>
+<blockquote><strong>Paya</strong>: "Truly, truly half the off guard is in the audacity."<span class="attribution">On Aureys asking a level-20 demon what its tongue does.</span></blockquote>
+<blockquote><strong>Mithtirith</strong>: "I thought Aureys was the one flirting with her."<span class="attribution">Areelu had just kissed a swarm of locusts into Sevek.</span></blockquote>
+<blockquote><strong>Kreebnock</strong>: "I think perhaps you'll just be a footnote on our tale of our victory, but we shall see."<br><strong>Mithtirith</strong>: "We'll make sure they spell your name Xanderfool."<span class="attribution">Answering Xanderghul's apotheosis speech.</span></blockquote>
+<blockquote><strong>Aureys</strong>: "By the way, I have a few of your things, but I've only been keeping them safe for you."<br><strong>Sorshen</strong>: "I suppose you've been down in my archives, then."<br><strong>Kreebnock</strong>: "I may have borrowed them."</blockquote>
+<blockquote><strong>Paya</strong>: "Like, level 20 leshies do. They mitosis, Cody."<span class="attribution">Cody had just called his epilogue "Johnny Pineapple Seed."</span></blockquote>
+<blockquote><strong>Mithtirith</strong>: "…including papers on dragons who flirt in really awkward ways. That, by the way, is in the adult section."<span class="attribution">His epilogue.</span></blockquote>
+<blockquote><strong>Cody</strong>: "You cleave Xanderghul shoulder to hip in a diagonal slash that leaves a trail of prismatic light across his flesh… And just like that, Xanderghul, first, last, and greatest of the Runelords, was no more."</blockquote>
+<h2>Open Threads</h2>
+<div class="threads">
+<ul>
+<li><strong>The campaign is complete.</strong> Starfinder (<strong>Guilt of the Grave World</strong>) starts next week; Foundry link on Monday.</li>
+<li><strong>Risen Runelords</strong> may still be out there: <em>"Xanderghul vanishing doesn't mean that they are completely gone."</em></li>
+<li><strong>Sorshen's things</strong>: places in the Blood Moon Palace are offered <em>"provided Aureys returns the borrowed items."</em></li>
+<li><strong>The pardon promise</strong> to Lograsi and his generals (S15) was not raised.</li>
+<li><strong>Session 18</strong> (Nov 14) exists only as Cody's recap.</li>
+</ul>
+</div>
+<div class="cliffhanger">
+<span class="label">How it ends</span>
+<p>Xanderghul is gone, Sorshen is free, and Jandelay will not have Golarion this day. The heroes go their separate ways: a hoard beneath Absalom, a library with an adult section, a leshy seeding the planes, an ageless gnome telling the story, and a monk building up the small town where it all began.</p>
+<div class="big-line">"You will not forget your adventures, and neither will Golarion."</div>
+<span class="speaker">&mdash; Cody, closing the campaign</span>
+</div>
+<style>
+.pax-notes {
+  margin-top: 56px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  padding: 28px;
+}
+
+.pax-notes h2 {
+  margin-top: 0;
+  border-bottom-color: var(--gold-dim);
+  color: var(--gold);
+}
+
+.pax-notes h3 {
+  color: var(--gold);
+  margin-top: 26px;
+}
+
+.pax-intro {
+  color: var(--text-dim);
+  font-size: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--border);
+  margin-bottom: 8px;
+}
+
+.pax-notes ul { padding-left: 22px; }
+.pax-notes li { margin-bottom: 9px; }
+.pax-notes code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  background: #170f14;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+</style>
+<section class="pax-notes">
+<h2>Pax's Notes &mdash; Sevek's Journal</h2>
+<p class="pax-intro">Private notes, observations, and things to think about. Pax's notes only &mdash; not shared with the rest of the party.</p>
+<h3>What Sevek did this session</h3>
+<ul>
+<li>Prepped <strong>Life Connection</strong>, <strong>Lucky Number</strong> (rolled a 1), <strong>Energy Aegis</strong> and <strong>See the Unseen</strong>; took a <strong>Scroll of Foresight</strong> from the stash.</li>
+<li><strong>Androffa</strong>: Stand Still on Astradaemon A (49). <strong>Glory on High</strong>: A, B, C failed and were blinded; told the table his class DC is <strong>43</strong>. <strong>Flurry crit killed A.</strong> Flurry on C (110), Inner Upheaval on D (224 over three hits). <strong>Perfected Form</strong> crit on the Lesser Death (107); Aureys finished it. Took the <strong>Empath's Implant</strong>. Took no damage.</li>
+<li><strong>Iz</strong>: Channel Divine Spark and a <strong>216 Flurry on Vrolikai A</strong> (Aureys finished it). 98 into Areelu. <strong>Taunted her</strong>; she grabbed him and Kiss of Locusts'd him. <strong>Become Destiny</strong> (Mythic Point) for the sickness. <strong>Herald's Strike crit</strong> dropped her to 0 and forced <strong>Undying Myth</strong>. Took 109 off a Focused Flames crit.</li>
+<li><strong>Before Xanderghul</strong>: Foresight on himself, <strong>Sacred Covenant</strong> on the party, Heroism on himself and Paya; walked Paya through the Covenant's temp HP.</li>
+<li><strong>Xanderghul</strong>: stance, Channel Divine Spark, Herald's Weapon on turn one. Foresight made one hit a miss. <strong>Heal on Mithtirith (85)</strong>. Crits of <strong>119</strong> (Exultation free Strike, clumsy/enfeebled/immobilized), <strong>135</strong> (Inner Upheaval, natural 20), <strong>155</strong> (natural 20 at MAP −10). Mythic Point on the Glyph save; took a 126 crit. Healed himself (85). Prevailing Position on the last Cataclysm. None of the Celestial Armaments blinds got through.</li>
+<li><strong>~1,840 damage dealt, second at the table; ~575 taken. One kill.</strong></li>
+<li><strong>Epilogue</strong>: home to his town, its infrastructure and a temple; the stories; then the road.</li>
+</ul>
+<h3>Things Sevek knows that the party does not</h3>
+<ul>
+<li><strong>His class DC is 43 at level 20.</strong> The Glory on High macro rolled against 41; Astradaemon D's 42 would have failed at 43.</li>
+<li><strong>Celestial Armaments rolled at 41 too</strong>, but Xanderghul's saves (44, 47, 61) beat 43 anyway.</li>
+<li><strong>The Empath's Implant</strong> adds two more reactions to a kit Cody already found too reactive to be worth attacking.</li>
+<li><strong>Cody, after the game</strong>: <em>"Very effective character build… I can attack everybody else and it's a way better strategic move."</em> It was a request about the next character, and Pax agreed: <em>"Honestly, fair enough."</em></li>
+</ul>
+<h3>What Sevek is thinking about</h3>
+<ul>
+<li>The tank whose best defense was being ignored. The damage went to Mithtirith, Paya and Aureys; the job became keeping them up.</li>
+<li>Starfinder: Witchwarper or Technomancer. The new party needs an Intelligence caster.</li>
+</ul>
+<h3>Open questions for next session</h3>
+<ul>
+<li>None for Sevek. The road is open.</li>
+</ul>
+</section>
+
+</div>
+</body>
+</html>

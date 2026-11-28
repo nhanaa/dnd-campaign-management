@@ -10,6 +10,10 @@
  *      Legend (17th) makes it master, but Foundry leaves it at trained, so the
  *      spell DC wins by default (Sevek at 16: class DC 33 in Foundry vs 35 RAW,
  *      spell DC 34 → the blind save was rolled against 34).
+ *      v5: `against:class-spell` also picks by MODIFIER, not DC, so a Might ring
+ *      on "spell-attack" can make it choose the occult entry (Sevek at 20: 41
+ *      instead of 43). The note now reads the actor's computed
+ *      classOrSpellDC (highest DC value) via dc:resolve(...).
  *   2. The blind reminder only shows on the attack roll card. When you roll
  *      critical damage, it isn't there.
  *
@@ -33,7 +37,7 @@
  */
 
 (async () => {
-    const VERSION = 4;
+    const VERSION = 5;
     // Hotbar icon: set once, only while this macro still has Foundry's default icon (a custom icon is kept).
     if (this?.update && (!this.img || this.img === (this.constructor?.DEFAULT_ICON ?? "icons/svg/dice-target.svg"))) this.update({ img: "icons/skills/melee/weapons-crossed-swords-yellow-teal.webp" }).catch(() => {});
     const OLD_SLUG = "effect-celestial-armaments";
@@ -76,7 +80,7 @@
     const W = "{item|flags.system.rulesSelections.weapon}";
     // Foundry's own note text, word for word. The note's title (the effect name) already labels it.
     const blindNote = `When you critically hit a target with the weapon, the target must succeed at a ` +
-        `@Check[fortitude|against:class-spell] or be @UUID[${BLINDED}]{Blinded} for [[/r 1d4 #rounds]]{1d4 rounds}.`;
+        `@Check[fortitude|dc:resolve(@actor.attributes.classOrSpellDC.value)] or be @UUID[${BLINDED}]{Blinded} for [[/r 1d4 #rounds]]{1d4 rounds}.`;
 
     const effect = {
         type: "effect",

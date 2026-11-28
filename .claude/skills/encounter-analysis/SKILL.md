@@ -7,13 +7,24 @@ description: Analyze how balanced a PF2e session's fights actually were by rever
 
 Judge how hard a session's encounters actually were — from the dice that were rolled, not the stat blocks. This method exists because **bestiary HP is unreliable**: GMs scale AP creatures (especially for 5-player tables), reskin them, and run bosses far tougher than their glossary entry. The only ground truth is what happened at the table.
 
+> ## 🛑 HARD RULE — THE VERDICT IS THE RE-PRICED XP. NO EXCEPTIONS.
+>
+> **Every fight's difficulty classification (Trivial / Low / Moderate / Severe / Extreme) comes from ONE source: the PF2e XP budget recomputed at each creature's AS-RUN effective level**, using the procedure in *THE VERDICT: re-priced XP* below. It is arithmetic, not judgment.
+>
+> - **Never classify a fight by % of HP pool taken, by "how it played," or "by feel."** Pool %, grind and healing are *context columns* that explain a gap between the verdict and the table experience. They are never the verdict.
+> - **Never write an XP figure without the per-creature math behind it** (effective level → PL delta → XP each → sum → threshold). "~300 XP" with no derivation is a failure.
+> - **The first table in the report is the verdict table**, with these exact columns: `Fight | XP at book levels (+tier) | XP at as-run levels (with per-creature breakdown) | VERDICT (tier from as-run XP) | Grind | Threat (% of pool) | In-combat healing | Rounds`.
+> - Before publishing, run the **pre-publish checklist** at the bottom of this file. If any box fails, the report is not done.
+>
+> ⚠️ **Observed failure (RotR-Cody S19, 2026-11-21):** this rule already existed in softer wording ("re-price against the budget using the empirical levels"; "effective level" in the per-creature table). The report skipped it: no creature got an effective level, the XP column said "~300 XP (≫ Extreme)" with no math, and the verdict column was filled from HP-pool % plus "adjusted by feel" — calling a re-priced-**Severe** fight "Moderate" and a re-priced-**Extreme** fight "Moderate–Severe." Pax had to catch it and had already rewritten this skill once for the same failure. Do the arithmetic.
+
 ## Foundational principle: measure, don't trust
 
 > **The bestiary is a *reference*, not the answer. Derive each creature's real toughness from the damage it actually took before dying.**
 
 The failure mode this guards against (observed): a "boss" whose glossary entry was a low-level / low-HP block, but who absorbed 3× that HP and cast spells above its listed level — clearly run as a scaled boss. "Mook" creatures listed at ~45 HP that took 100+ damage **from single-target hits while still standing** — i.e. ~110-HP creatures, not 45. And typically only the *imported generic monster* in a fight matches its book HP, while the AP-custom creatures are scaled up. Trusting the glossary in that situation produced a "Trivial" verdict for what was actually a Severe–Extreme fight. Don't repeat that — verify every HP against the rolls.
 
-**The opposite failure mode is just as real (observed, RotR-Cody S5, 2026-08-08): over-distrusting the book.** A mythic boss "cleared ~407 vs book 320" and got called *scaled ×1.27* — but the same JSON's unread fields held `mythic resistance 14` and `regeneration 25`, which fully explained the gap: the real HP was book + Elite. Four "scaled ×1.2–1.5" mooks were clean Elites whose **targeted floors** (243/188/234/202 vs Elite 260) already said so — the inflated claim came from quoting overkill-padded applied totals instead of the floors this skill itself prescribes. *Measure, don't trust — in either direction.* Before declaring "scaled," name the printed field (resistance, regeneration, Elite math) that fails to explain the gap.
+**The opposite failure mode is just as real (observed, RotR-Cody S5, 2026-08-08): over-distrusting the book.** A mythic boss "cleared ~407 vs book 320" and got called *scaled ×1.27* — but the same JSON's unread fields held `regeneration 25`, which (with Elite) explained the gap: the real HP was book + Elite. *(Correction 2026-11-23: the original write-up also credited its `mythic resistance 14` — wrong. Mythic resistance never applies to a mythic party; see Adjustment 2.)* Four "scaled ×1.2–1.5" mooks were clean Elites whose **targeted floors** (243/188/234/202 vs Elite 260) already said so — the inflated claim came from quoting overkill-padded applied totals instead of the floors this skill itself prescribes. *Measure, don't trust — in either direction.* Before declaring "scaled," name the printed field (resistance, regeneration, Elite math) that fails to explain the gap.
 
 ## Inputs
 
@@ -50,7 +61,7 @@ Classify each ability in the roll log into one of these two buckets for the syst
 ## Adjustments to apply
 
 1. **Fast Healing / Regeneration** inflates damage-to-kill. `damage_to_kill ≈ base_HP + (FastHealing × rounds_alive)`. Several Fast-Healing creatures over a long fight add a large block of "phantom HP" the party had to re-clear — back it out before estimating base HP / level. Count only the ticks that actually healed (`is healed for N`) — "already at full health" lines are no-ops.
-2. **Flat resistance reads as phantom HP.** A creature with resistance-to-all (e.g. War of Immortals `mythic resistance N`, or golem-style physical resistance) sheds N from *every applicable hit*, and the roll log shows only the post-resistance applied damage on some tables — or the pre-resistance roll on others. Either way, `applied_total ≈ base_HP + (resistance × hits that paid it)`. If the pack JSON lists a flat resistance, back it out **before** comparing to book HP; a ×1.2–1.3 "inflation" on a 10-hit kill is often just resistance math.
+2. **Flat resistance reads as phantom HP — but check who it applies to.** ⚠️ **War of Immortals `mythic resistance N` is NOT resistance-to-all:** it applies only to **Strikes made by non-mythic creatures**, mythic weapons bypass it, and it never touches spells (glossary: `pf2e/bestiary-family-ability-glossary/mythic/mythic-mythic-resistance.json`). **Against a mythic party (RotR-Cody) it does nothing — never back it out.** Observed (S19): the report subtracted ~1,100 points of Xanderghul's mythic resistance 25 and called him 1.25× book; the real figure was ~2.9×. Real resistance-to-all (golem-style physical, mental, etc.) sheds N from *every applicable hit*, and the roll log shows only the post-resistance applied damage on some tables — or the pre-resistance roll on others. Either way, `applied_total ≈ base_HP + (resistance × hits that paid it)`. If the pack JSON lists a flat resistance, back it out **before** comparing to book HP; a ×1.2–1.3 "inflation" on a 10-hit kill is often just resistance math.
 3. **Overkill** on the killing blow (and area effects landing past death) inflates the raw total — that's why the *targeted floor* is the trustworthy number, not the raw sum. **Quote the floors in the report, not the applied totals** — big-crit tables (100+ point killing blows) pad applied totals far past the death line, and floors are what falsify or confirm an Elite/scaled hypothesis.
 3. **Party debuffs lower the AC you observe.** If a creature was **Frightened** (e.g. a no-save fear aura), **off-guard** (taunt / flanking / blinded / dazzled), or otherwise penalized when it was hit, the attack totals that connected landed against an AC already reduced. So the AC you infer from hit-totals is a *floor* on the creature's true AC — it was tankier on defense than the raw hits suggest. Check the transcript for which buffs/debuffs were active.
 4. **Enemy roll visibility — CHECK, don't assume.** Some tables log enemy attacks with the modifier hidden (`1d20 + ??`), and then you cannot measure the DM's luck. **Others show it in full** (`Modifier +34 :: 1d20 + 34 = 43`) — the `foundry-export.js` v2 format on Cody's setting-sun table does. **Grep an enemy Strike line before writing a word about visibility.**
@@ -127,7 +138,7 @@ Confirm when each creature actually dropped ("it's down", "destroyed", "double k
 | 7 | 85–120 | | 14 | 180–250 |
 | 8 | 95–140 | | 16 | 220–300 |
 
-Flag any creature whose real HP is >1.4× its book HP as **scaled** — but only after ruling out, in order: overkill (use floors), regeneration ticks, flat/mythic resistance, and the **Elite template** (+2 attacks/AC/DCs, +10–30 HP by level; observed attack = book+2 is the Elite fingerprint). "Scaled" is the residual claim once every printed field has failed to explain the gap. Separately, compare the *spell ranks cast* (from the log) against the block's top rank — **upgraded spell payload on an honest chassis is a distinct, common GM signature** (Cody's, specifically) and explains "Severe frame, Extreme bruises" without any HP inflation.
+Flag any creature whose real HP is >1.4× its book HP as **scaled** — but only after ruling out, in order: overkill (use floors), regeneration ticks, flat resistance that actually applies to these attackers (mythic resistance doesn't, against a mythic party), and the **Elite template** (+2 attacks/AC/DCs, +10–30 HP by level; observed attack = book+2 is the Elite fingerprint). "Scaled" is the residual claim once every printed field has failed to explain the gap. Separately, compare the *spell ranks cast* (from the log) against the block's top rank — **upgraded spell payload on an honest chassis is a distinct, common GM signature** (Cody's, specifically) and explains "Severe frame, Extreme bruises" without any HP inflation.
 
 ### 5. The incoming / threat side
 Parse the roll log for `<PC> takes <N>` and `<PC> is healed for <N>`, bucketed into fights by line-range (find fight boundaries from each fight's creatures' first/last appearance). Per fight compute: **damage party took**, **healing burned**, **per-PC damage taken** (the tank should dominate — that's the taunt/intercept umbrella working), and **survival margin = (party HP pool + healing) − damage taken**.
@@ -142,7 +153,24 @@ Score each fight on both — they are not the same thing:
 - **GRIND (size)** = total enemy effective HP cleared (+ Fast-Healing overhead). How long/big.
 - **THREAT (danger)** = damage the party absorbed as a % of its HP pool, *plus concentration* (damage spread across the party is survivable; the same total dumped onto one low-HP PC is near-death) *plus* healing burned. How dangerous.
 
-A fight can be high-grind / low-threat (a big bag of HP that never hurt anyone) or low-grind / high-threat (few bodies, but Fast Healing + focus-fire + crits). Report both, then re-price against the budget using the **empirical** levels.
+A fight can be high-grind / low-threat (a big bag of HP that never hurt anyone) or low-grind / high-threat (few bodies, but Fast Healing + focus-fire + crits). Report both as **context columns** — then the verdict comes from the re-priced XP below.
+
+### THE VERDICT: re-priced XP (mandatory procedure — every fight, every creature)
+
+1. **Build level medians from the local packs** (every `type: "npc"` JSON in `pf2e/*bestiary*/**` + `pf2e/pathfinder-monster-core/`), per level: median **HP**, **AC**, **best Strike bonus**, **best Strike average damage per hit**, **spell DC**. Do not quote a table from memory.
+2. **Read each as-run axis of each creature as a level**: the highest level whose median ≤ the observed value. Above the top of the sample, extrapolate at the slope of the top five levels. Axes: HP (export-header exact or targeted floor), AC (CTX-derived clean base), best Strike bonus as logged, average damage per hit from the logged formula, DC as logged on PC saves. Skip an axis only if the creature genuinely has none (no spells → no DC).
+3. **Effective level = the median of those per-axis levels, rounded.** The median is deliberate: one extreme axis (a boss with 2× HP) can't drag the whole creature, and a lopsided build lands where most of its numbers sit.
+4. **XP per creature** from `effective level − party level` using the table in *PF2e XP budget* (extended past PL+4). Allied creatures/hazards fighting *for* the party are not priced — note them as lowering real difficulty.
+5. **Sum per fight → tier** against the thresholds for the **actual number of PCs**. **That tier is the VERDICT.**
+6. **Also compute the book-level XP and tier** the same way, so the report shows book → as-run side by side.
+7. **Then explain any gap** between the verdict and the threat column (e.g. "re-priced Extreme, took 43% of pool — two enemies died before their second turn; the GM omitted aura X"). The explanation is context; it never changes the verdict.
+
+Publish the per-creature table:
+
+| Creature | Book L | HP → L | AC → L | Strike → L | Dmg/hit → L | DC → L | **Effective L (PL±)** | XP book → as run |
+|---|---|---|---|---|---|---|---|---|
+
+> **Worked example (S19, 5 PCs, PL 20):** Astradaemon (book L16) read HP L21 / AC L17 / Strike L19 / damage L25 / DC L18 → median **L19** (PL−1, 30 XP). Lesser Death → **L21** (60). Fight: 4×30 + 60 = **180 → SEVERE** (book: 5×10 = 50, Trivial). It took 41% of the pool — the gap is the party's blinds, stun and kill speed, reported as context.
 
 ### When the axes are decoupled, a single XP verdict is structurally wrong
 
@@ -168,11 +196,11 @@ This is the single most useful table in the report when a GM tunes by hand, beca
 **Also run the crit-fail counterfactual on any big area save.** Failing a basic save by 10+ doubles the damage, so a DC bump moves the *critical*-failure threshold far more than it moves the failure rate. Compute, per PC, the natural die that crit-fails, and the probability at least one does — then recompute at the creature's **book** DC. On S14 that comparison was **82% vs 23%**, which is the difference between "a nat 1 punishes someone" and "somebody eats 128 before the fight starts."
 
 ### PF2e XP budget — N-player, party level L
-Per-creature XP by relative level: PL−4 = 10, PL−3 = 15, PL−2 = 20, PL−1 = 30, PL = 40, PL+1 = 60, PL+2 = 80, PL+3 = 120, PL+4 = 160.
+Per-creature XP by relative level: PL−4 = 10, PL−3 = 15, PL−2 = 20, PL−1 = 30, PL = 40, PL+1 = 60, PL+2 = 80, PL+3 = 120, PL+4 = 160. **Past the printed table, continue the doubling-every-two-levels pattern: PL+5 = 240, PL+6 = 320, PL+7 = 480** — and say in the report that this is an extension. Below PL−4 = 0 (but see the horde caveat).
 Standard 4-player thresholds: Trivial 40 · Low 60 · Moderate 80 · Severe 120 · Extreme 160.
 Per *extra* player beyond 4, raise each threshold: Trivial +10 · Low +20 · Moderate +20 · Severe +30 · Extreme +40. (So a 5-player table: Trivial 50 · Low 80 · Moderate 100 · Severe 150 · Extreme 200.)
 
-> **The budget prices LEVEL, so it fails precisely where the GM scaled HP.** **Observed (S14):** a level-17 boss against a level-14 party of five prices at PL+3 = 120 XP = *Moderate* — and took **91.6% of the party's entire HP pool**, because the GM had rebuilt her from 295 to 500 hit points without touching her level. The XP number could not see that. Conversely a PL+4 creature priced *Severe* played as Moderate because a single Slow cost it a third of its actions. **Always publish the XP verdict and the empirical threat side by side, and when they disagree, say which one you believe and why.**
+> **The budget prices LEVEL, so it fails precisely where the GM scaled HP.** **Observed (S14):** a level-17 boss against a level-14 party of five prices at PL+3 = 120 XP = *Moderate* — and took **91.6% of the party's entire HP pool**, because the GM had rebuilt her from 295 to 500 hit points without touching her level. The XP number could not see that. Conversely a PL+4 creature priced *Severe* played as Moderate because a single Slow cost it a third of its actions. **That is exactly why the verdict is the XP re-priced at AS-RUN levels, not book levels** — once the GM's HP/AC/attack/DC changes are read into the effective level, the budget *can* see them. Publish book XP, as-run XP and the threat column side by side; **the as-run XP tier is the verdict**, and threat explains any gap.
 >
 > **Caveat the budget loudly:** it floors creatures >4 levels under the party and ignores them, so it badly *under*-rates hordes of low-level bodies (action economy + aggregate HP are the real threat there). When a fight is many-on-few, lead with HP + action economy and treat the XP number as secondary.
 
@@ -377,7 +405,7 @@ A report covering, in this order:
    - **Offence:** attack bonus, damage per hit (with averages), ability/spell DCs and dice — book → as run.
    Then a one-line template verdict per creature (Elite / Weak / book / scaled-on-which-axes) and the per-axis level profile (AC / **DC** / HP). A report with only the defence table is incomplete.
 2. **Per-fight table** — grind / threat / healing / margin / rounds, with damage *concentration* called out (who ate it).
-3. **The two-axis verdict + re-priced budget** against the empirical levels.
+3. **THE VERDICT (lead with it — this table goes at the top of the report):** per-creature effective-level table (*THE VERDICT: re-priced XP*), then the per-fight verdict table with book XP, as-run XP (per-creature math shown), **VERDICT = as-run tier**, grind, threat, healing, rounds — and one line per fight explaining any gap between verdict and threat.
 4. **Per-PC damage contribution** — per fight and session total, with shares.
 5. **What the control package bought** — flips converted, split offensive/defensive, credited by source, with annotation coverage stated. **Then convert the headline buffs' flips into damage, overkill-capped, and add their flat damage component** (see *Converting flips into damage*). Enumerate the individual flips for any buff the player asks about.
 6. **In-combat healing** (downtime excluded) — by healer, by method, by recipient.
@@ -390,6 +418,7 @@ Lead with the honest headline, and flag every estimate's uncertainty (enemy-modi
 
 ## Guardrails
 
+- **🛑 The verdict is the XP budget re-priced at as-run effective levels — computed, per creature, every time.** Never a pool-% call, never "in practice," never "by feel." See the HARD RULE at the top.
 - **Never state bestiary HP as fact.** Always verify against damage-taken; say "book says X, rolls say Y." (But check the export header's `# max-HP :: … :: exact` block first — it may already be Foundry's own number.)
 - **Glob every AP book folder, not just the one being played** — GMs pull opponents forward from later books.
 - **Build the damage ledger on `takes N damage` text lines, not `DMG ::`** (sparse), and honour `** REVERTED **`.
@@ -402,7 +431,7 @@ Lead with the honest headline, and flag every estimate's uncertainty (enemy-modi
 - **Derive level benchmarks from the local packs, not from memory** — and run the crit-fail counterfactual (table DC vs book DC) on every large area save.
 - **Targeted floor > raw sum** for HP. Don't let area overkill inflate a creature.
 - **Never assert that enemy modifiers are hidden without grepping a Strike line first.** On some tables they are; on the v2 export they usually are not. If visible, measure DM luck — it is often the context that makes a threat verdict make sense. (Enemy *saves* against PC spells are always logged with modifiers.)
-- **Back out Fast Healing, regeneration, AND flat/mythic resistance** before calling a creature "scaled" — read those fields from the full pack JSON *first* (step 1), don't discover them after publishing a verdict.
+- **Back out Fast Healing, regeneration, AND flat resistance that applies to this party** (mythic resistance only counts vs non-mythic Strikes — zero against a mythic party) before calling a creature "scaled" — read those fields from the full pack JSON *first* (step 1), don't discover them after publishing a verdict.
 - **Compute template deltas from the book, not from the other creatures in the fight** — and check **Weak** as well as Elite.
 - **Diff the payload (damage dice + ability list) separately from the chassis (HP/AC/saves).** A GM can leave one honest and rebuild the other.
 - When the math contradicts a stat block (a low-level creature casting high-rank spells, or eating multiples of its book HP), trust the math and say the block was scaled/reskinned.
@@ -416,3 +445,16 @@ Lead with the honest headline, and flag every estimate's uncertainty (enemy-modi
 - **Check for combined damage rolls (Hunted Shot et al.) before valuing a flip** — the counterfactual is hit+hit vs hit+crit, not crit vs hit.
 - **Count a buff's flat damage bonus separately from its flips** — it never produces a flip tag and is easy to drop entirely.
 - **Every creature gets a defence table AND an offence table.** Stopping at HP/AC is the single most common way this analysis goes wrong.
+
+## Pre-publish checklist — every box must pass before the report goes to Pax
+
+Write the report, then walk this list against the actual file. Any "no" means the report is not done.
+
+- [ ] **Per-creature effective-level table exists**, every creature in every fight, each axis read against pack-derived medians, effective level = median of axes.
+- [ ] **Per-fight verdict table is the FIRST table in the report**, with book XP + tier, as-run XP **with the per-creature arithmetic shown**, and a VERDICT column filled **only** from the as-run XP tier.
+- [ ] **No verdict word appears anywhere that isn't the as-run XP tier.** Grep the report for "in practice", "played as", "felt", "by feel", "Moderate–Severe" and similar hedges — each one must be context explaining a gap, never the classification.
+- [ ] Thresholds used match the **actual PC count** and party level, written out in the report.
+- [ ] Every creature has a **defence table AND an offence table** (book → as run).
+- [ ] Flips are reported in three tiers, **converted to overkill-capped damage**, with buffs' **flat damage** counted.
+- [ ] Healing split in-combat vs downtime.
+- [ ] Enemy modifier visibility was **grepped**, not assumed.

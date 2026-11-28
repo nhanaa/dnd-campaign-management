@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 23 — The Tournament of Hungry Ghosts</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+
+:root {
+  --bg-deep: #12111a;
+  --bg-card: #1e1c2a;
+  --bg-card-hover: #28253a;
+  --border: #3a3650;
+  --border-bright: #504a6a;
+  --text: #e8e4f0;
+  --text-dim: #a89cb8;
+  --text-bright: #f8f4ff;
+  --shadow: #7040b0;
+  --shadow-bright: #9060d0;
+  --shadow-glow: #7040b030;
+  --gold: #d4a848;
+  --gold-dim: #a07830;
+  --gold-glow: #d4a84828;
+  --blood: #b03040;
+  --blood-glow: #b0304024;
+  --silver: #a8b8cc;
+  --silver-glow: #a8b8cc22;
+  --teal: #40a0a0;
+  --teal-glow: #40a0a022;
+  --ember: #d06030;
+  --ember-glow: #d0603022;
+  --jade: #50a060;
+  --jade-glow: #50a06022;
+  --azure: #4080c0;
+  --azure-glow: #4080c022;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 15% 10%, #7040b014 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 85%, #d4a84814 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, #2a253a10 0%, transparent 60%);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 95%, #7040b012 0%, transparent 45%),
+    radial-gradient(ellipse at 75% 5%, #d4a84812 0%, transparent 50%);
+  animation: shadow-pulse 12s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes shadow-pulse {
+  0%   { opacity: 0.4; }
+  100% { opacity: 0.8; }
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 60px 28px 120px;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 64px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.header::before {
+  content: '✦';
+  display: block;
+  color: var(--gold);
+  font-size: 20px;
+  margin-bottom: 14px;
+  text-shadow: 0 0 16px var(--gold-glow);
+}
+
+h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-weight: 700;
+  font-size: clamp(30px, 5.5vw, 48px);
+  line-height: 1.2;
+  color: var(--text-bright);
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 24px #d4a84818;
+}
+
+.subtitle {
+  font-size: 17px;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 22px;
+  letter-spacing: 0.4px;
+  font-style: italic;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.meta-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 4px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--text-bright);
+  margin: 56px 0 24px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 0.3px;
+}
+
+h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--gold);
+  margin: 28px 0 14px;
+}
+
+h4 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-bright);
+  margin: 20px 0 10px;
+}
+
+p { margin-bottom: 12px; }
+ul { padding-left: 24px; margin-bottom: 14px; }
+li { margin-bottom: 8px; }
+
+.composition-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.comp-seg { height: 100%; }
+.comp-combat { background: var(--blood); }
+.comp-rp { background: var(--azure); }
+.comp-explore { background: var(--jade); }
+.comp-social { background: var(--gold); }
+.comp-loot { background: var(--ember); }
+
+.composition-legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 40px;
+  font-size: 11px;
+  color: var(--text-dim);
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.party-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.char-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  border-left: 3px solid var(--shadow);
+}
+
+.char-sovael { border-left-color: var(--shadow-bright); }
+.char-clutch { border-left-color: var(--silver); }
+.char-ferrok { border-left-color: var(--ember); }
+.char-sattva { border-left-color: var(--blood); }
+.char-seva { border-left-color: var(--teal); }
+
+.char-name { font-weight: 600; color: var(--text-bright); font-size: 15px; }
+.char-class { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
+.char-player { font-size: 11px; color: var(--text-dim); margin-top: 4px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
+
+.summary {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 40px;
+}
+
+.summary p { color: var(--text); }
+
+.timeline {
+  border-left: 2px solid var(--border);
+  padding-left: 0;
+  margin-left: 20px;
+  margin-bottom: 40px;
+}
+
+.act {
+  position: relative;
+  margin-bottom: 32px;
+  padding-left: 32px;
+}
+
+.act::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--bg-deep);
+}
+
+.act.combat::before { background: var(--blood); border-color: var(--blood); }
+.act.rp::before { background: var(--azure); border-color: var(--azure); }
+.act.explore::before { background: var(--jade); border-color: var(--jade); }
+.act.social::before { background: var(--gold); border-color: var(--gold); }
+.act.mystery::before { background: var(--shadow); border-color: var(--shadow); }
+
+.act-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.act-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.act-card h3 { margin-top: 0; }
+
+.combat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blood);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.combat-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.spotlight-grid { margin-bottom: 40px; }
+
+.spotlight {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-left: 3px solid var(--shadow);
+}
+
+.s-sovael { border-left-color: var(--shadow-bright); }
+.s-clutch { border-left-color: var(--silver); }
+.s-ferrok { border-left-color: var(--ember); }
+.s-sattva { border-left-color: var(--blood); }
+.s-seva { border-left-color: var(--teal); }
+
+.loot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.loot-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.loot-item.magical { border-left: 3px solid var(--gold); }
+
+.loot-name { font-weight: 600; color: var(--text-bright); font-size: 14px; }
+.loot-source { font-size: 11px; color: var(--text-dim); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+.loot-note { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+.xp-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}
+.xp-banner strong { color: var(--gold); }
+
+blockquote {
+  border-left: 3px solid var(--shadow);
+  margin: 16px 0;
+  padding: 12px 20px;
+  background: var(--bg-card);
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text);
+}
+
+blockquote strong { color: var(--gold); font-style: normal; }
+
+.attribution {
+  display: block;
+  font-size: 12px;
+  color: var(--text-dim);
+  font-style: normal;
+  margin-top: 6px;
+}
+
+.threads ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.threads li {
+  padding-left: 24px;
+  position: relative;
+}
+
+.threads li::before {
+  content: '➤';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+
+.cliffhanger {
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 28px;
+  text-align: center;
+  margin-top: 40px;
+  background: linear-gradient(135deg, var(--bg-card) 0%, #241d16 100%);
+}
+
+.cliffhanger .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.cliffhanger p { color: var(--text); margin: 12px 0; }
+
+.cliffhanger .big-line {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(18px, 4vw, 28px);
+  color: var(--gold);
+  margin: 16px 0;
+}
+
+.cliffhanger .speaker {
+  font-size: 12px;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.combat-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px 20px;
+  background: #160f12;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin: 14px 0 18px;
+}
+.combat-stats > div { display: flex; flex-direction: column; gap: 2px; }
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-dim);
+}
+.stat-value { font-size: 14px; color: var(--text-bright); font-weight: 500; line-height: 1.45; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<header class="header">
+  <h1>The Tournament of Hungry Ghosts</h1>
+  <div class="subtitle">Session 23 · Through the barrier to Syndara's island: sun crows, a villain's challenge, metal elephants, a living observatory, a scry on the Lightkeepers, and a night parade that wouldn't stop dancing</div>
+  <div class="meta-row">
+    <span class="meta-pill">2026-11-22</span>
+    <span class="meta-pill">PF2e Remastered</span>
+    <span class="meta-pill">3h 45m</span>
+    <span class="meta-pill">Syndara's island demiplane</span>
+    <span class="meta-pill">Level 19</span>
+    <span class="meta-pill">5 PCs</span>
+    <span class="meta-pill">4 fights · 4 wins</span>
+    <span class="meta-pill">Key pieces · 2</span>
+  </div>
+</header>
+
+<div class="composition-bar">
+  <div class="comp-seg comp-combat" style="flex:62"></div>
+  <div class="comp-seg comp-rp" style="flex:12"></div>
+  <div class="comp-seg comp-explore" style="flex:10"></div>
+  <div class="comp-seg comp-loot" style="flex:6"></div>
+  <div class="comp-seg comp-social" style="flex:10"></div>
+</div>
+<div class="composition-legend">
+  <span><span class="legend-dot comp-combat"></span>Combat · Sanzuwu, Aolaz, Radiant Wardens, the Night Parade</span>
+  <span><span class="legend-dot comp-rp"></span>Story · Syndara's challenge, the scry</span>
+  <span><span class="legend-dot comp-explore"></span>The barrier, the hexcrawl, the market</span>
+  <span><span class="legend-dot comp-loot"></span>Haste scrolls, orichalcum, the crystal ball</span>
+  <span><span class="legend-dot comp-social"></span>Table talk · GTA 6, the finale date</span>
+</div>
+
+<h2>The Nameless</h2>
+<div class="party-grid">
+  <div class="char-card char-sovael">
+    <div class="char-name">Sovael</div>
+    <div class="char-class">Oracle (Flames) / Bard / Living Nexus / Sorcerer</div>
+    <div class="char-player">Pax · killed Laruhao · "I'm a team player, trust me"</div>
+  </div>
+  <div class="char-card char-ferrok">
+    <div class="char-name">Ferrok</div>
+    <div class="char-class">Magus (Sparkling Targe) / Bastion</div>
+    <div class="char-player">Minotaur · the Celestial Intercessor · "Instant Transmission"</div>
+  </div>
+  <div class="char-card char-seva">
+    <div class="char-name">Seva</div>
+    <div class="char-class">Magus (Laughing Shadow) / Medic</div>
+    <div class="char-player">Wayang · first onto the yagura · "Believe!"</div>
+  </div>
+  <div class="char-card char-sattva">
+    <div class="char-name">Sattva</div>
+    <div class="char-class">Ranger (Precision) / Medic</div>
+    <div class="char-player">Elf · five kills' worth of arrows · "Always gamble"</div>
+  </div>
+  <div class="char-card char-clutch">
+    <div class="char-name">Clutch</div>
+    <div class="char-class">Guardian (Wrestler / Medic)</div>
+    <div class="char-player">Kholo · double-fisting crows · "It's too dramatic"</div>
+  </div>
+</div>
+
+<h2>Session Summary</h2>
+<div class="summary">
+<p><strong>The dragon's ram worked.</strong> Before leaving Iron Mountain the party pooled gold for scrolls of Haste at 600 gp each. That was Sovael's pitch: <em>"you guys can buy me some scrolls of haste and I can cast it for you guys."</em> Ferrok reminded everyone that they now had <strong>Affinity Ablaze</strong>. The <em>Solar Geon II</em> flew back to the point where it had been thrown out last time and punched through with a sound like breaking glass, golden cracks spreading through the air. Beyond lay a small, patchwork island on a black sea that curves up into a starless sky. Its biomes are cut against each other as if with a knife. At the far end stands a tall tower of spiralling glass cubes, and one of its twin pale-blue beams locked on the ship and multiplied gravity until the airship was down on the ground. Then three-legged crows wreathed in golden light grew to enormous size and dived at them.</p>
+<p><strong>Five Sanzuwu, then Syndara.</strong> The crows filled the beach with Radiant Blasts. Clutch intercepted, taunted and grappled two of them at once (Cody: <em>"Double fisting crows over here"</em>). Sovael's <strong>Pierce the Sky</strong> went three ways and brought down Sanzuwu E with a critical bolt. Sattva ate fire for the first time, then realised <em>"he's level 19"</em>, which makes Hunt Prey a free action, and shot down two crows. On Sovael's second Fortissimo try of the fight the critical finally landed (<em>"So everyone get plus three"</em>). As the last crow fell, a portal edged in glowing equations tore open overhead. A golden-skinned man sat on a glass throne inside it: <strong>Syndara</strong>. He means to kill Hao Jin and expose the Ruby Phoenix as a sham. In its place he announced the <strong>Tournament of Hungry Ghosts</strong>, with himself as Grand Judge. His enforcers are scattered across the island, each carrying a piece of a key, and the key opens his <strong>lighthouse</strong> and his champions. His charred arm was healing in a swirl of axiomite dust as he spoke. Then he held up the prize: <strong>an hourglass of grey powder he called the ashes of Hao Jin.</strong> His champions are <strong>the Lightkeepers</strong>. Clutch: <em>"Why are you doing this? It's too dramatic."</em> Sovael: <em>"I don't think you're stronger than Hao Jin anyway."</em> Syndara: <em>"Who do you think it was that taught Hao Jin the martial arts? She was once my student, my collaborator, I dare say even my friend."</em> Ferrok had the last word: <em>"Well, don't get too comfy, because we'll be seeing you real soon, and it won't be to collect a prize."</em></p>
+<p><strong>The hexcrawl.</strong> Each hex takes about an hour. There is no hard limit, but every hour gives Syndara more time to heal and the Lightkeepers more time to train. The ship can't fly here, so <strong>Yoh Souran</strong> stayed to guard it. Seva had a bad feeling: <em>"There's two missing teams… we still haven't seen Tino."</em> (Cody: Tino's Toughest went out to the Speakers to the Wind in the losers' bracket.) Two hours in, the ground gave way to a <strong>lava-floored orichalcum mine</strong> where three <strong>Aolaz</strong> (metal elephants that curl into balls and trample at 100 ft) came rolling up. Sovael read a <strong>Haste scroll</strong> onto the party, then a <strong>Living Thunderbolt</strong> scroll, and flew straight through two elephants: <strong>Aolaz B fell to the bolt.</strong> When Aolaz C crushed Ferrok and restrained him, Sovael tried to blast him free with an Aether Beam (<em>"I'll channel and shoot my Kamehameha"</em>). C held on, but the beam shoved A loose from Clutch's grip instead (Cody: <em>"Ironically, that breaks the grapple from A"</em>). He followed it with <em>"I'm a team player, trust me guys"</em>, dived between both elephants, and then: <em>"I lied, guys. I'm actually not a team player."</em> Seva: <em>"You don't have to take it back. You helped."</em> <strong>Seva and Sattva finished the other two.</strong> The first <strong>purple conch-shell key piece</strong> fell from an Aolaz's forehead, along with <strong>twelve orichalcum ingots</strong> from the mine.</p>
+<p><strong>After an abandoned market,</strong> where every stall had been stripped as though its people had stood up and walked away a few hours earlier, came the <strong>Jungle Observatory.</strong> Its telescopes and orreries assembled into three gargantuan spider-constructs with lasers and physical resistance, the <strong>Radiant Wardens</strong>. Sovael's Fortissimo kept failing (<em>"The DC is literally my will save. It's so stupid"</em>), and the table's encouragement became a bit: Seva's <em>"Believe! Believe!"</em>, Ferrok's <em>"You gotta believe in the you that believes in you."</em> Between attempts he burned Wardens with Fire Ray. Ferrok shouted <em>"Dragonfang Crescent!"</em> and Seva copied him (Cody: <em>"Just like two anime protagonists"</em>). <strong>Sattva's arrows left Warden B on 9 HP and Ferrok's fire burned it down; Clutch bit A down, and Sattva shot C.</strong> The second key piece fit seamlessly into the first, and the party is <em>"still less than halfway there."</em> Loot: an <strong>obsidian crystal ball</strong> and a green <strong>aeon stone</strong> that casts Dispel Magic. They scried twice. <strong>Tino</strong> rolled a natural 20 on his save, so they saw nothing, and he learned roughly where they were (Sovael: <em>"Hey, Tino"</em>). Then the <strong>Lightkeepers</strong>, training in a dojo floating among swirling stars like the backdrop behind Syndara's throne. <strong>Syu Tak-nwa</strong> looked straight at them, smiled and waved. <strong>Ran-to</strong> didn't take it as well: <em>"What the fuck are you talking about?… Well, tell them to stop!"</em></p>
+<p><strong>The Night Parade.</strong> In a clearing, a troop of yokai (animated umbrellas, long-necked women, old men with enormous heads) were dancing frantically and desperately around a 15-foot yagura. On top of it <strong>Laruhao</strong>, a manic Tian piper, was playing them on: <em>"Dance! Dance, all of you! There's no stopping the night parade!… just like the sculptor said, we've guests."</em> The parade's aura forced everyone to dance, and an invisible wall around the platform stopped Sattva's arrow. Seva Blink Charged onto the yagura, and Ferrok followed her (<em>"Instant Transmission. Get up here!"</em>). Sovael's Whispers found the troop weak to area damage, and his Aether Beam shoved it back into the pagoda. Sattva grew wings and breakdanced in the air with the flying yokai. Laruhao called in reinforcements that healed the troop back to full and crit Seva down to 5 HP through her Wooden Double. <em>"Sovael, you got me."</em> — <em>"Okay, yeah, I got him. Don't worry."</em> He pulled a Sure Strike scroll from the belt and spat a critical Fire Ray: <strong>Laruhao dead</strong>, and the whole parade collapsed with him. <em>"That's overkill."</em> Afterwards, Sattva's first Risky Surgery cut put Seva at dying, and she was back up within seconds (Seva: <em>"So you kill me and then you revive me?"</em>). <strong>Next week is the penultimate session; the finale is December 20.</strong></p>
+</div>
+
+<h2>Timeline</h2>
+<div class="timeline">
+
+  <div class="act explore">
+    <div class="act-label">Act I · Exploration · Through the barrier</div>
+    <div class="act-card">
+      <h3>"Quite the day already, and we're not even at the island yet"</h3>
+      <ul>
+        <li>Last-minute shopping at Iron Mountain. Sovael's pitch: <em>"you guys can buy me some scrolls of haste and I can cast it for you guys."</em> The party bought several at 600 gp each, and Sattva bought healing potions for everyone.</li>
+        <li>Ferrok reminds the table about <strong>Affinity Ablaze</strong>. The other Ruby Phoenix teams wave them off from the peak.</li>
+        <li>The <em>Solar Geon II</em>'s dragon ram hits the barrier. There is a sound like breaking glass, golden cracks spread through the air, and they punch through.</li>
+        <li><strong>Syndara's demiplane</strong>: a small, low, patchwork island on a black sea that curves up into a starless sky, its biomes cut against each other as if with a knife.</li>
+        <li>A tower of spiralling glass cubes at the far end turns one of its twin pale-blue beams on the ship. Gravity multiplies and the airship is forced down, landing hard but intact.</li>
+        <li>Three-legged crows in golden light grow enormous mid-flight and surround the party: the <strong>Sanzuwu</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act combat">
+    <div class="act-label">Act II · Combat · Five Sanzuwu</div>
+    <div class="act-card">
+      <h3>"Double fisting crows over here"</h3>
+      <ul>
+        <li>All five crows open with Radiant Blasts. Clutch critically saves every one, which he points out means he can't Shield Block for anyone.</li>
+        <li><strong>Ferrok</strong>: <em>"Because I'm a smart Minotaur… I'm not going to use fire on the Firebird."</em> Wolf Fang Strike.</li>
+        <li><strong>Clutch</strong> intercepts for Seva and bites back for a natural-20 98, then Bear Hugs one crow and Combat Grabs another.</li>
+        <li><strong>Sovael's Pierce the Sky</strong> sends three thunderbolts out and <strong>kills Sanzuwu E</strong> with a crit. <strong>Sattva</strong> eats fire for the first time (<em>"It tastes a little bit like crow feet"</em>).</li>
+        <li>Kills: <strong>Sattva</strong> C, <strong>Clutch</strong> A (Jaws on the grabbed crow), and <strong>Seva</strong> D (a critical Spellstrike).</li>
+        <li><strong>Sovael's</strong> second Fortissimo is a crit: <em>"So everyone get plus three."</em> Ferrok's natural-20 <em>"Flash Coil!"</em> follows.</li>
+        <li><strong>Sattva</strong>: <em>"Sattva will look deep inside of himself and realize he's level 19."</em> Hunt Prey is now free, and his two Hunted Shots kill B.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act rp">
+    <div class="act-label">Act III · Story · Syndara</div>
+    <div class="act-card">
+      <h3>"Now begins the tournament of Hungry Ghosts"</h3>
+      <ul>
+        <li>A portal edged in glowing equations opens overhead. <strong>Syndara</strong>, golden-skinned on a glass throne, welcomes them <em>"to my island demiplane, and to the final round of your tournament."</em></li>
+        <li>He means to kill Hao Jin and expose the Ruby Phoenix as a sham. Each of his enforcers carries a piece of the key to <strong>his lighthouse</strong> and his champions. His charred arm heals in a swirl of axiomite dust.</li>
+        <li>The prize: an hourglass of grey powder, <em>"the ashes of your beloved Hao Jin."</em></li>
+        <li>Sattva asks about other contestants, and the view widens to show <strong>the Lightkeepers</strong>. Seva: <em>"They've been working with this Grandmaster this whole time."</em> Clutch: <em>"Why are you doing this? It's too dramatic."</em></li>
+        <li>Sovael: <em>"I don't think you're stronger than Hao Jin anyway."</em> Syndara: <em>"Who do you think it was that taught Hao Jin the martial arts? She was once my student, my collaborator, I dare say even my friend."</em></li>
+        <li>He was kept off every plane <em>"longer than mortals like you can comprehend."</em> Ferrok: <em>"Well, don't get too comfy, because we'll be seeing you real soon, and it won't be to collect a prize."</em></li>
+        <li>Afterwards Seva notices two teams are still missing. Cody: Tino's Toughest went out to the Speakers to the Wind. Sovael wonders whether they're contestants too.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act combat">
+    <div class="act-label">Act IV · Combat · The orichalcum mine</div>
+    <div class="act-card">
+      <h3>"I lied, guys. I'm actually not a team player."</h3>
+      <ul>
+        <li>Hexcrawl rules: about an hour a hex, and the ship can't fly here, so Yoh Souran guards it. Two empty hexes, then a lava pit full of abandoned mining gear. Ferrok: <em>"mining on a floating island seems like a bad idea."</em></li>
+        <li>Three <strong>Aolaz</strong> roll up as metal spheres and uncurl into elephants. Seva: <em>"They're Beyblades."</em></li>
+        <li>Cody rules that <strong>stunned creatures can't use reactions</strong>. Clutch intercepts the sonic blast for Sattva anyway.</li>
+        <li><strong>Ferrok's Swift Choreography</strong> pulls Sovael out of a critical trunk grab. Sovael reads a <strong>Haste scroll</strong> onto everyone.</li>
+        <li>Ferrok's <em>"Bloody Reaper Strike!"</em> whiffs, and he spends a hero point on it: <em>"We're kinda throwing this tournament, you guys."</em> Sattva: <em>"Always gamble, never give up."</em></li>
+        <li><strong>Sovael flies a Living Thunderbolt through the line and kills Aolaz B</strong>, then Chain Lightning. His <em>"Kamehameha"</em> Aether Beam can't free a restrained Ferrok, but it does break Clutch's grip on A. Seva: <em>"You don't have to take it back. You helped."</em></li>
+        <li><strong>Seva</strong> kills C (<em>"I'm feeling lucky"</em>), which frees Ferrok, and <strong>Sattva</strong> kills A. The first <strong>purple conch-shell key piece</strong> falls from a forehead, and there are 12 orichalcum ingots in the mine.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act explore">
+    <div class="act-label">Act V · Exploration · The abandoned market</div>
+    <div class="act-card">
+      <h3>"Anybody know how to work a forge?"</h3>
+      <ul>
+        <li>Break: GTA 6, road rage, and whether Sattva's uncle works at Rockstar.</li>
+        <li>Sattva asks who can work a forge for the orichalcum. Ferrok: <em>"Not even a little bit."</em></li>
+        <li>Sovael plans a route to cover more hexes. Backtracking costs an hour a hex.</li>
+        <li>An <strong>abandoned market</strong> in a warm field of dragonflies: tents and food stalls intact, and every person and good gone, as if they had stood up and left a few hours earlier.</li>
+        <li>No threat and no supplies. The next hex is empty too.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act combat">
+    <div class="act-label">Act VI · Combat · The Jungle Observatory</div>
+    <div class="act-card">
+      <h3>"Just like two anime protagonists"</h3>
+      <ul>
+        <li>Obelisks, telescopes and orreries assemble into three <strong>Radiant Wardens</strong>, spider constructs with lasers and physical resistance. Sovael: <em>"You guys need to get some adamantine onto your weapon."</em></li>
+        <li><strong>Ferrok's</strong> Flash Coil crit sets Warden B burning. Seva copies it and rolls a natural 1: <em>"Not as easy as it looks."</em></li>
+        <li><strong>Sattva's</strong> four-shot round leaves B on 9 HP (Cody: <em>"If only you had brought it down"</em>). <strong>Ferrok's</strong> fire finishes it at the end of its turn.</li>
+        <li>Sovael's Fortissimo fails repeatedly. <em>"Believe! Believe!"</em> <em>"Cause you didn't believe, we did!"</em> <em>"You gotta believe in the you that believes in you."</em> Cody: <em>"here's Wonderwall."</em> His Fire Rays do 75 and 70.</li>
+        <li>Clutch taunts from 120 ft. Seva: <em>"The loudest New Yorker."</em></li>
+        <li>Ferrok and Seva both shout <em>"Dragonfang Crescent!"</em> <strong>Clutch</strong> intercepts a hammer meant for Seva and bites <strong>A</strong> down. <strong>Sattva</strong> kills <strong>C</strong>.</li>
+        <li><strong>Key piece 2</strong>: <em>"still less than halfway there."</em> An obsidian crystal ball and a Dispel Magic aeon stone, which goes to Sattva.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act rp">
+    <div class="act-label">Act VII · Story · The crystal ball</div>
+    <div class="act-card">
+      <h3>"Well, tell them to stop!"</h3>
+      <ul>
+        <li>Clutch: scry on <em>"the names that we know and care about… Are they just hanging out, you know, eating M&amp;Ms?"</em></li>
+        <li>Sovael warns that a scry can be noticed. Tino first.</li>
+        <li><strong>Tino</strong> rolls a natural 20 on his Will save. The party sees nothing, and Tino gets a glimpse of them. Sovael: <em>"Hey, Tino."</em></li>
+        <li><strong>The Lightkeepers</strong> are training in a dojo that dissolves into stars, like the backdrop behind Syndara's throne.</li>
+        <li><strong>Syu Tak-nwa</strong> smiles and waves: <em>"You've got some admirers, Ran-to."</em> <strong>Ran-to</strong>: <em>"What the fuck are you talking about?… Well, tell them to stop!"</em></li>
+        <li>Syu Tak-nwa: <em>"Hope to see you all soon."</em> Ferrok: <em>"I think Ran-to will probably turn to our side."</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act combat">
+    <div class="act-label">Act VIII · Combat · The Night Parade</div>
+    <div class="act-card">
+      <h3>"That's overkill."</h3>
+      <ul>
+        <li>Yokai dance desperately around a 15-ft yagura while <strong>Laruhao</strong> pipes from the top: <em>"There's no stopping the night parade!… just like the sculptor said, we've guests."</em></li>
+        <li>Riotous Parade forces everyone to dance. Sattva fails his save and starts boogieing, then fires from the crowd. An invisible wall stops the arrow.</li>
+        <li>Seva: <em>"How do I even jump? I've never jumped before."</em> On Ferrok's tip she Blink Charges up and draws first blood. Ferrok follows: <em>"Instant Transmission. Get up here!"</em></li>
+        <li>Sovael: <em>"Since you guys don't want to deal with the troop, I'll deal with it."</em> Whispers finds an area weakness, and his Aether Beam does 115 and shoves the troop into the pagoda. Call Dancers heals it all back.</li>
+        <li>Sattva grows wings and breakdances in the air with the flying yokai. Clutch Bear Hugs Laruhao in place on top of Sovael's burning ground.</li>
+        <li>Laruhao crits Seva for 77 through Wooden Double, leaving her on 5 HP. <em>"Sovael, you got me."</em> — <em>"Okay, yeah, I got him."</em></li>
+        <li><strong>A Sure Strike scroll and a critical Fire Ray, 132 against his last 69. Laruhao dies, and the parade collapses with him.</strong> Ferrok: <em>"Does somebody apologize for all the dancers he murdered?"</em> Sovael: <em>"No, I don't."</em></li>
+        <li>Next week is the penultimate session. <strong>The finale is December 20.</strong></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<h2>Combat Encounters</h2>
+<p><em>Damage dealt is as applied to enemies, overkill included.</em></p>
+<div class="combat-box">
+<div class="combat-meta">Fight 1 · The crash site · five Sanzuwu · 37 min · 5 rounds · WIN</div>
+<div class="combat-stats">
+  <div><span class="stat-label">Opposition</span><span class="stat-value">five <strong>Sanzuwu</strong> (three-legged sun crows; 400 HP, AC 39; Radiant Blast 8d8 fire + 5d10 sonic, Transfixing Sunbeam, beak and talons).</span></div>
+  <div><span class="stat-label">Initiative</span><span class="stat-value">Sanzuwu A 46 · Sanzuwu E 46 · Ferrok 45 · Sattva 43 · Sanzuwu D 38 · Seva 38 · Sanzuwu B 37 · Clutch 36 · Sanzuwu C 33 · Sovael 32.</span></div>
+  <div><span class="stat-label">Kills</span><span class="stat-value"><strong>Sovael</strong> (E) · <strong>Sattva</strong> (C, B) · <strong>Clutch</strong> (A) · <strong>Seva</strong> (D).</span></div>
+  <div><span class="stat-label">Damage dealt</span><span class="stat-value">Sattva 579 · Ferrok 506 · Clutch 329 · Seva 327 · Sovael 259 (2,000 against 2,000 HP).</span></div>
+  <div><span class="stat-label">Damage taken</span><span class="stat-value">Ferrok 259 (ended on 38) · Seva 202 · Sovael 166 · Clutch 105 · Sattva 93.</span></div>
+  <div><span class="stat-label">Hero points</span><span class="stat-value">None.</span></div>
+</div>
+<h4>Round 1</h4>
+<ul>
+  <li><strong>All five crows</strong> opened with Radiant Blasts. Clutch critically saved every one (<em>"then I can't shield block and have everybody else resistance"</em>), and Sattva critically saved four of the five. Seva failed three in a row.</li>
+  <li><strong>Ferrok</strong> went for C (<em>"so that he doesn't do that to all of us"</em>) with a Gouging Claw Spellstrike, <em>"Wolf Fang Strike"</em>, for 103 plus bleed. No fire on the firebird.</li>
+  <li><strong>Sattva</strong> Battle Medicined Seva for 85 and Hunted Prey on E.</li>
+  <li><strong>Sanzuwu D</strong> blasted. <strong>Clutch</strong> intercepted for Seva, taking 67, and taunted it.</li>
+  <li><strong>Seva</strong>'s one Strike at E was a natural 1: <em>"Rough opening for me."</em></li>
+  <li>On B's blast, Clutch's lucky number came up (<em>"That's my number!"</em>).</li>
+  <li><strong>Clutch</strong> taunted the three crows not yet engaged, raised Paragon's Guard and long-jumped into position.</li>
+  <li><strong>Sanzuwu C</strong> blasted and then beaked Ferrok, who Shield Blocked 25 of it.</li>
+  <li><strong>Sovael</strong> cast a rank-7 Heal on himself (77), then Courageous Anthem. Fortissimo failed.</li>
+</ul>
+<h4>Round 2</h4>
+<ul>
+  <li><strong>Sanzuwu E</strong> pecked Clutch and flashed a Transfixing Sunbeam. Clutch and Seva both critically saved.</li>
+  <li><strong>Sanzuwu A</strong> clawed Seva. <strong>Clutch</strong> intercepted, then bit A with a reaction Jaws strike, a natural 20 for 98, and its roots pinned A in place.</li>
+  <li><strong>Ferrok</strong> applied a potion patch, critically struck C for 84 (deafening it), and added a Force Fang.</li>
+  <li><strong>Sattva</strong> fired a Hunted Shot at E for 124 and 57 (<em>"He just rolled max damage"</em>), then raised a shield. When D flew in and clawed him, he used <strong>Eat Fire</strong> as his reaction for the first time.</li>
+  <li><strong>Seva</strong> Spellstruck E for 73 and drank a potion.</li>
+  <li><strong>Clutch</strong> Bear Hugged A and Combat Grabbed E, holding two crows at once (Cody: <em>"Double fisting crows over here"</em>), then critically Demoralized A.</li>
+  <li><strong>Sovael</strong> cast <strong>Pierce the Sky</strong> for three thunderbolts: C hit (59), A hit (58), and <strong>E crit, which brought E down</strong>. The bolts left lines of hazardous electrical terrain.</li>
+</ul>
+<h4>Round 3</h4>
+<ul>
+  <li><strong>Sanzuwu A</strong> took 12 from the lightning line and failed twice to escape Clutch.</li>
+  <li><strong>Ferrok</strong> cast Sure Strike and made a Wolf Fang Strike on C for 91, which left it almost down.</li>
+  <li><strong>Sattva</strong>: <em>"C is near death"</em>. He Hunted Prey and shot, and <strong>C fell</strong>. Then he marked A so Seva would deal extra damage.</li>
+  <li><strong>Sanzuwu D</strong> pecked Sattva, who ate fire again.</li>
+  <li><strong>Seva</strong> recharged and critically Spellstruck A for 176, leaving it on 11.</li>
+  <li><strong>Clutch</strong> used a Jaws strike on the grabbed <strong>A, which brought it down</strong> (<em>"See if that takes it down. It does."</em>). He long-jumped over the lightning; Seva followed with Shadow Tempo and took 12 from it. Then he critically Combat Grabbed D for 79, rooting it, and Demoralized it.</li>
+  <li><strong>Sovael</strong> cast Courageous Anthem and Ray of Frost at D. It rolled a natural 1, and the total would have hit by one.</li>
+</ul>
+<h4>Round 4</h4>
+<ul>
+  <li><strong>Ferrok</strong> swung twice at B and missed both, then raised a Glass Shield.</li>
+  <li><strong>Sattva</strong> critically hit D twice (122 and 112), then used Belch Smoke to conceal himself. D's one landing talon lost to the concealment flat check (<em>"concealed OP"</em>).</li>
+  <li><strong>Seva</strong> made a running recharge and a Spellstrike crit on D. <strong>D down.</strong></li>
+  <li><strong>Sanzuwu B</strong> clawed Ferrok down to 38 HP.</li>
+  <li><strong>Clutch</strong> used Bear Hug and Demoralize on B.</li>
+  <li><strong>Sovael</strong> finally landed a critical <strong>Fortissimo, +3</strong> (<em>"So everyone get plus three"</em>), then hit B with a Ray of Frost.</li>
+</ul>
+<h4>Round 5</h4>
+<ul>
+  <li><strong>Ferrok</strong> made a Force Fang and a <em>"Flash Coil!"</em> Spellstrike, a natural 20 crit for 162 (Cody: <em>"That's how you guarantee the crit"</em>).</li>
+  <li><strong>Sattva</strong>, realising he was level 19 and Hunt Prey was now free, made two Hunted Shots and <strong>brought B down</strong>.</li>
+  <li>Afterwards Sovael cast <strong>Sacred Covenant</strong>.</li>
+</ul>
+</div>
+
+<div class="combat-box">
+<div class="combat-meta">Fight 2 · The orichalcum mine · three Aolaz · 45 min · 4 rounds + 1 shot · WIN</div>
+<div class="combat-stats">
+  <div><span class="stat-label">Opposition</span><span class="stat-value">three <strong>Aolaz</strong> (metal elephants; 375 HP; Ultrasonic Blast 150-ft line with stun, trunk grab, rolling-ball Trample at 100 ft; physical resistance; worst save Reflex).</span></div>
+  <div><span class="stat-label">Initiative</span><span class="stat-value">Aolaz C 52 · Aolaz B 51 · Sattva 47 · Aolaz A 43 · Sovael 42 · Seva 39 · Clutch 36 · Ferrok 29.</span></div>
+  <div><span class="stat-label">Kills</span><span class="stat-value"><strong>Sovael</strong> (B) · <strong>Seva</strong> (C) · <strong>Sattva</strong> (A).</span></div>
+  <div><span class="stat-label">Ruling</span><span class="stat-value">Stunned creatures can't use reactions.</span></div>
+  <div><span class="stat-label">Hero points</span><span class="stat-value">Ferrok (Buzzsaw Spellstrike → hit) · Sovael (a save vs Ultrasonic Blast); possibly Clutch and Ferrok on saves.</span></div>
+  <div><span class="stat-label">Reward</span><span class="stat-value"><strong>Key piece 1</strong> · 12 orichalcum ingots.</span></div>
+</div>
+<h4>Round 1</h4>
+<ul>
+  <li>Clutch's battle cry frightened <strong>Aolaz C</strong>. Its Ultrasonic Blast lined up Ferrok, Sovael and Sattva; <strong>Clutch</strong> intercepted the sonic for Sattva and was stunned for it. <strong>Cody ruled that stunned creatures can't use reactions</strong> (Clutch: <em>"I only need one"</em>). C rolled into a ball (<em>"They're Beyblades"</em>).</li>
+  <li><strong>B</strong> stomped through the lava and blasted Seva, Clutch and Sattva, and all three critically saved.</li>
+  <li><strong>Sattva</strong> Hunted Prey on B; the free Recall Knowledge came up blank (<em>"It's a big metal thing"</em>). He hit B twice and shared his prey with Ferrok.</li>
+  <li><strong>Aolaz A</strong> struck Sovael with its trunk. Sovael's Bounce Away stride stayed inside its reach, and the trunk critically grappled him, but <strong>Ferrok's Swift Choreography</strong> let him slip it completely.</li>
+  <li><strong>Sovael</strong> read a <strong>Haste scroll</strong> on the party (<em>"I might become useless later, so let's become useful now"</em>), then cast Courageous Anthem with Lingering Composition.</li>
+  <li><strong>Clutch</strong>, stunned, raised Paragon's Guard and taunted all three.</li>
+  <li><strong>Seva</strong> missed with a Spellstrike, then critically missed.</li>
+  <li><strong>Ferrok</strong> landed a Wolf Fang Strike on B with Sattva's 3d8.</li>
+</ul>
+<h4>Round 2</h4>
+<ul>
+  <li><strong>C</strong> trampled through the whole party at 100-ft speed. Ferrok's and Seva's Reactive Strikes bounced off the ball. Ferrok failed his save and took 48; Clutch intercepted Seva's half and struck.</li>
+  <li><strong>B</strong> hit Sattva with its trunk and critically missed Ferrok.</li>
+  <li><strong>Sattva</strong> missed twice, then ran over to high-five Sovael with his Healer's Gloves (+35).</li>
+  <li><strong>A</strong> blasted four of them. Seva failed and was <strong>stunned</strong>; Clutch rerolled his way out of it.</li>
+  <li><strong>Sovael</strong> cast <strong>Whispers of Weakness</strong> (no weakness; worst save Reflex), read a <strong>Living Thunderbolt</strong> scroll from his belt, and flew through A.</li>
+  <li><strong>Clutch</strong> bit A, but his Demoralize failed.</li>
+  <li><strong>Seva</strong>, stunned, recharged and hit (<em>"It's a power of friendship"</em>).</li>
+  <li><strong>Ferrok</strong> cast Force Fang, then <em>"Bloody Reaper Strike!"</em> (Beheading Buzzsaw). It missed, and a hero point turned it into a hit (<em>"We're kinda throwing this tournament, you guys"</em>).</li>
+</ul>
+<h4>Round 3</h4>
+<ul>
+  <li><strong>C</strong> trampled again. <strong>Clutch's</strong> reactive bite crit for 61 and <strong>rooted C mid-charge</strong>, so it never reached Ferrok or Sovael. He intercepted Seva's half.</li>
+  <li><strong>B</strong> grabbed Ferrok and tried to stomp him, but missed.</li>
+  <li><strong>Sattva</strong> crit B for 121, then a map-penalty shot hit (<em>"Always gamble, never give up"</em>) and <strong>left it on 2 HP</strong>.</li>
+  <li><strong>A</strong> blasted Sovael and Sattva; Sovael spent a hero point on his save.</li>
+  <li><strong>Sovael</strong> flew his Living Thunderbolt through B and C (<em>"I might be able to kill it along the way"</em>), and <strong>B was down.</strong> He followed with <strong>Chain Lightning</strong> (61): C critically failed for 122 and A took 30. Then <strong>Foretell Harm</strong> on C.</li>
+  <li><strong>Clutch</strong> grabbed A.</li>
+  <li><strong>Seva</strong> hit A.</li>
+  <li><strong>Ferrok</strong> used Arcane Cascade, missed C twice, and Force Fanged it.</li>
+</ul>
+<h4>Round 4</h4>
+<ul>
+  <li><strong>C</strong> took 16 from Foretell Harm, unrolled, and <strong>crit Ferrok for 100; he was restrained.</strong></li>
+  <li><strong>Sattva</strong> couldn't hit C, so he read a rank-7 Heal scroll from his belt onto Ferrok (+82).</li>
+  <li><strong>Sovael</strong> fired an <strong>Aether Beam</strong> to save him (<em>"I'll channel and shoot my Kamehameha"</em>). C saved and held on, but A failed and was shoved back. Cody: <em>"Ironically, that breaks the grapple from A"</em>, which was Clutch's grapple.</li>
+  <li>He then flew the Thunderbolt between both elephants (<em>"I'm a team player, trust me guys"</em>) and dazzled both, then used his leftover stride to get out (<em>"I lied, guys. I'm actually not a team player"</em>). Seva: <em>"You don't have to take it back. You helped."</em></li>
+  <li><strong>Clutch</strong> used a hasted Jaws strike and Combat Grabbed C down to 3 HP.</li>
+  <li><strong>Seva</strong>: <em>"I'm feeling lucky."</em> She recharged and struck, and <strong>C was down</strong>, which freed Ferrok.</li>
+  <li><strong>Ferrok</strong> made a Wolf Fang Strike on A for 60.</li>
+</ul>
+<h4>Round 5</h4>
+<ul>
+  <li><strong>Sattva</strong> took a free Hunt Prey and shot a crit, and <strong>A was down</strong>.</li>
+</ul>
+</div>
+
+<div class="combat-box">
+<div class="combat-meta">Fight 3 · The Jungle Observatory · three Radiant Wardens · 37 min · 4 rounds + 1 turn · WIN</div>
+<div class="combat-stats">
+  <div><span class="stat-label">Opposition</span><span class="stat-value">three <strong>Radiant Wardens</strong> (telescope-and-scrap spider constructs; 400 HP, AC 42; 51-force lasers, 50-ft Radiant Blast cone, hammer with Shove; physical resistance).</span></div>
+  <div><span class="stat-label">Initiative</span><span class="stat-value">Sattva 53 · Warden B 49 · Sovael 48 · Ferrok 46 · Seva 43 · Clutch 43 · Warden C 42 · Warden A 35.</span></div>
+  <div><span class="stat-label">Kills</span><span class="stat-value"><strong>Ferrok</strong> (B, persistent fire at 9 HP) · <strong>Clutch</strong> (A) · <strong>Sattva</strong> (C).</span></div>
+  <div><span class="stat-label">Damage dealt</span><span class="stat-value">Sattva 454 · Ferrok 421 · Sovael 145 · Seva 123 · Clutch 57.</span></div>
+  <div><span class="stat-label">Hero points</span><span class="stat-value">Sovael (Fortissimo, nat 1 → nat 1) · Seva (Ignition Spellstrike → hit) · Clutch (Bear Hug on C → success).</span></div>
+  <div><span class="stat-label">Reward</span><span class="stat-value"><strong>Key piece 2</strong> · obsidian crystal ball · aeon stone (Dispel Magic) → Sattva.</span></div>
+</div>
+<h4>Round 1</h4>
+<ul>
+  <li><strong>Sattva</strong> Hunted Prey on B and shared it with Ferrok (Recall Knowledge: <em>"It's a weird metal spider. Watch out"</em>), then used Gravity Weapon and Hunted Shot.</li>
+  <li><strong>Radiant Warden B</strong> closed and landed a hammer crit on Ferrok; <strong>Ferrok's Emergency Charge</strong> reduced it to a hit.</li>
+  <li><strong>Sovael</strong> read Haste from a scroll, then cast Courageous Anthem. Fortissimo failed.</li>
+  <li><strong>Ferrok</strong> shouted <em>"Flash Coil!"</em> and crit B for 127, which set it burning.</li>
+  <li><strong>Seva</strong> used Arcane Cascade and copied Flash Coil, then rolled a natural 1.</li>
+  <li><strong>Clutch</strong> advanced defensively, raised Paragon's Guard and clawed B.</li>
+  <li><strong>Radiant Warden C</strong> lasered Sattva for 51. The other lasers missed Sovael and Seva.</li>
+</ul>
+<h4>Round 2</h4>
+<ul>
+  <li><strong>Sattva</strong> fired four hasted shots at B: a crit, a hit, a miss, and a natural-20 crit at the full map penalty (<em>"I never stop gambling"</em>). <strong>B was left on 9 HP.</strong> Cody: <em>"If only you had brought it down."</em></li>
+  <li><strong>Radiant Warden B</strong> fired its Radiant Blast at all five. Ferrok rolled a natural 20 and backflipped clear; Clutch and Sovael took about 50 each. B then hammered Clutch, who Shield Blocked. <strong>At the end of its turn Ferrok's fire burned it down</strong> (<em>"And then it burns!"</em>).</li>
+  <li><strong>Sovael</strong> dropped the anthem for the round, cast Sure Strike and a <strong>Fire Ray</strong> on C (75), and added Foretell Harm.</li>
+  <li><strong>Ferrok</strong> made a Goring Charge with the horns, which missed, then a Force Fang on A.</li>
+  <li><strong>Seva</strong> made a running recharge and a Flash Coil on A (<em>"This ain't my fight"</em>).</li>
+  <li><strong>Clutch</strong> taunted both Wardens from 120 ft, cloud-jumped across and bit A.</li>
+  <li><strong>Radiant Warden C</strong> crit Sattva with its hammer for 84; the taunt spoiled its second swing.</li>
+  <li><strong>Radiant Warden A</strong> fired a Radiant Blast, and Seva took 69.</li>
+</ul>
+<h4>Round 3</h4>
+<ul>
+  <li><strong>Sattva</strong> healed himself for 72 and made a Hunted Shot on A.</li>
+  <li><strong>Sovael</strong> cast Anthem. Fortissimo rolled a natural 1, and the hero-point reroll was another natural 1 (Cody: <em>"here's Wonderwall"</em>). Then he fired a Fire Ray on A (70).</li>
+  <li><strong>Ferrok</strong> shouted <em>"Dragonfang Crescent!"</em>, an Ignition crit on A for 164.</li>
+  <li><strong>Seva</strong> copied Dragonfang Crescent; a hero point turned it into a hit that left <strong>A on 1 HP</strong>.</li>
+  <li><strong>Clutch</strong> used Bear Hug and Spinebreaker on A.</li>
+  <li><strong>Radiant Warden C</strong> strode up and used its Radiant Blast, taking Seva and Ferrok for 68 each.</li>
+  <li><strong>Radiant Warden A</strong> hammered Seva. <strong>Clutch</strong> called <em>"It's physical. I'll intercept,"</em> took the hit himself, and his Armored Counterattack bite brought <strong>A down</strong>.</li>
+</ul>
+<h4>Round 4</h4>
+<ul>
+  <li><strong>Sattva</strong> crit C for 104 and shared his prey with Ferrok.</li>
+  <li><strong>Sovael</strong>'s last Fortissimo failed (<em>"The DC is literally my will save"</em>), and his Fire Ray missed by one.</li>
+  <li><strong>Ferrok</strong> used Arcane Cascade, then hit with a Goring Charge and a hasted strike.</li>
+  <li><strong>Seva</strong> drank a potion from her belt and fished a hasted strike (<em>"Gambling pays off!"</em>).</li>
+  <li><strong>Clutch</strong> spent a hero point to Bear Hug C, then clawed it.</li>
+  <li><strong>Radiant Warden C</strong>, grabbed, hammered Ferrok, who Shield Blocked the one hit that landed.</li>
+</ul>
+<h4>Round 5</h4>
+<ul>
+  <li><strong>Sattva</strong> made two Hunted Shots, and <strong>C was down</strong>.</li>
+  <li>Afterwards Sovael used Healing Nexus, and Sattva ran critical Treat Wounds.</li>
+</ul>
+</div>
+
+<div class="combat-box">
+<div class="combat-meta">Fight 4 · The Night Parade · Laruhao and the Dancing Night Parade · 28 min · 3 rounds · WIN</div>
+<div class="combat-stats">
+  <div><span class="stat-label">Opposition</span><span class="stat-value"><strong>Laruhao</strong> (475 HP, AC 44; Piercing Note, fighting fan, Dance, Puppets, Dance!, Call Dancers) behind an invisible wall on a 15-ft yagura · <strong>Dancing Night Parade</strong> troop (700 HP, AC 43, weak area/splash 15; Wasshoi! Wasshoi!, Seiya! Soiya!, Riotous Parade aura).</span></div>
+  <div><span class="stat-label">Initiative</span><span class="stat-value">Laruhao 55 (delayed) · Night Parade 52 · Sattva 45 · Clutch 40 · Seva 38 · Sovael 36 · Ferrok 33.</span></div>
+  <div><span class="stat-label">Kill</span><span class="stat-value"><strong>Sovael</strong> (Laruhao, critical Fire Ray off a Sure Strike scroll, 132 against 69). The troop collapsed with him.</span></div>
+  <div><span class="stat-label">Damage to Laruhao</span><span class="stat-value">Sovael 185 · Seva 126 · Ferrok 66 · Sattva 64 · Clutch 34.</span></div>
+  <div><span class="stat-label">Hero points</span><span class="stat-value">Seva (a Wasshoi! save; probably a second) · Sattva (Hunted Shot) · Sovael (Fire Ray).</span></div>
+  <div><span class="stat-label">Down</span><span class="stat-value">Seva — after the fight, on 5 HP, Sattva's Risky Surgery cut; back up at once.</span></div>
+</div>
+<h4>Round 1</h4>
+<ul>
+  <li><strong>The Parade</strong> used Wasshoi! Wasshoi!, sweeping everyone into the dance (59 to Seva and Ferrok).</li>
+  <li><strong>Sattva</strong> failed against Riotous Parade and started dancing. His Hunted Shot from the crowd stopped dead against <strong>an invisible wall around the yagura</strong>, doing 22 to the wall.</li>
+  <li><strong>Clutch</strong>: troops ignore single-target effects, so taunting them was pointless. He took Paragon's Guard and climbed toward the platform; Seva Shadow-Tempo'd after him.</li>
+  <li><strong>Laruhao</strong> used <strong>Dance, Puppets, Dance!</strong> to set off a second Wasshoi! (<strong>Seva</strong> spent a hero point on that save). His <strong>Piercing Note</strong> rolled a natural 20 on Clutch. Perfect Protection knocked it down to a hit, but the 51 sonic went through.</li>
+  <li><strong>Seva</strong> <strong>Blink Charged onto the yagura</strong>, drew first blood (42), and left an <strong>Afterimage</strong> in her old square.</li>
+  <li><strong>Sovael</strong> absorbed her Blink Charge's magic and used <strong>Whispers of Weakness</strong> on the troop (weak to area damage, worst save Reflex). Then he fired an <strong>Aether Beam</strong>: the troop critically failed, took 115, and was pushed into the pagoda.</li>
+  <li><strong>Ferrok</strong> Blink Charged up too (<em>"Instant Transmission"</em>) and hit for 66. His second swing missed.</li>
+</ul>
+<h4>Round 2</h4>
+<ul>
+  <li><strong>The Parade</strong> used Seiya! Soiya! on Seva and Ferrok up on the platform; both shrugged it off. Then the troop took flight.</li>
+  <li><strong>Sattva</strong> spent a hero point to land his Hunted Shot, but Cody ruled the arrow went into the wall, not Laruhao. His next arrow broke the wall, leaving the front open. Then he grew wings and flew up breakdancing.</li>
+  <li><strong>Clutch</strong>'s bite and grapple both missed.</li>
+  <li><strong>Laruhao</strong> cast <strong>Call Dancers</strong>, and the reinforcements healed the troop back to full, undoing the Aether Beam. Then he crit Ferrok with his fighting fan; <strong>Clutch</strong> intercepted it (73) and bit him back.</li>
+  <li><strong>Seva</strong> used Arcane Cascade and a bleeding Spellstrike (73 + 11 bleed, plus Sattva's shared prey).</li>
+  <li><strong>Sovael</strong> cast <strong>Whispers</strong> on Laruhao (no weakness, worst save Reflex), then a <strong>Fire Ray</strong> against his Reflex, rerolled into a hit with a hero point (64). He finished with <strong>Foretell Harm</strong> on Laruhao, which pushed himself to cursebound 3.</li>
+  <li><strong>Ferrok</strong> used Arcane Cascade and <em>"Dragon Fang Crescent!"</em>, which missed on a natural 1.</li>
+</ul>
+<h4>Round 3</h4>
+<ul>
+  <li><strong>The Parade</strong> used a two-action Wasshoi! Wasshoi!, hitting Seva for 45.</li>
+  <li><strong>Sattva</strong> hit Laruhao for a <em>"clean 50"</em>, then shared his prey with Clutch and Ferrok.</li>
+  <li><strong>Clutch</strong> Battle-Medicined himself and <strong>Bear Hugged Laruhao</strong>, pinning him on the platform.</li>
+  <li><strong>Laruhao</strong> took Foretell Harm's 20 and his bleed, then used Dance, Puppets, Dance!; that Wasshoi! took Seva to 57. Then he <strong>crit her with the fan for 77</strong>. Wooden Double soaked 25, and she dropped <strong>to 5 HP</strong>. Pinned in place, he ended his turn in Fire Ray's burning ground (32).</li>
+  <li><strong>Seva</strong> made a Hail Mary Ignition, which missed. With no hero points left: <em>"Sovael, you got me."</em></li>
+  <li><strong>Sovael</strong> used a <strong>Sure Strike scroll</strong> and a critical <strong>Fire Ray</strong> (66, doubled to 132, against the 69 he had left). <strong>Laruhao dead</strong> (<em>"That's overkill"</em>). The Night Parade collapsed with him.</li>
+</ul>
+<h4>Aftermath</h4>
+<ul>
+  <li>Seva, still on 5 HP, took the cut from Sattva's first <strong>Risky Surgery</strong> and dropped to 0 before the healing landed. She was back on her feet within seconds (<em>"So you kill me and then you revive me?"</em>), and Sattva's Treat Wounds crits did the rest.</li>
+</ul>
+</div>
+
+<h2>Character Spotlight</h2>
+<div class="spotlight-grid">
+<div class="spotlight s-sovael">
+<h4>Sovael · the Reluctant Team Player</h4>
+<ul>
+  <li><strong>He bought the party a turn economy.</strong> It was his idea before leaving to pool gold for Haste scrolls he would read (<em>"you guys can buy me some scrolls of haste and I can cast it for you guys"</em>), and he opened both the Aolaz and Warden fights by reading one onto the whole party.</li>
+  <li><strong>He works the problem out loud.</strong> His Tino theory — <em>"They could be like us, you know? Forced to be a contestant?"</em> — is what got Cody to confirm Tino's Toughest were knocked out by the Speakers to the Wind. He asked whether the hunt had a time limit (it doesn't, but Syndara heals meanwhile), planned the hex route to cover more ground, followed up on using the crystal ball to find key pieces, and warned that a scry can be noticed. Before the last shot: <em>"Well, you can get me a Scroll of Cataclysm, I can cast it."</em></li>
+  <li><strong>He talked back to Syndara.</strong> <em>"I don't think you're stronger than Hao Jin anyway,"</em> and <em>"Is it just for your amusement?"</em> That drew out the whole confession: the teacher, the friend, the exile.</li>
+  <li><strong>The team-player bit.</strong> He flew a Living Thunderbolt through two Aolaz to drop B. When C restrained Ferrok, he tried to blast him free with an Aether Beam (<em>"I'll channel and shoot my Kamehameha"</em>); C held on, and the beam broke Clutch's grip on A instead (Cody: <em>"Ironically…"</em>). After that he dove between both elephants (<em>"I'm a team player, trust me guys"</em>), took his leftover stride straight back out (<em>"I lied, guys. I'm actually not a team player"</em>) and got overruled by Seva: <em>"You don't have to take it back. You helped."</em></li>
+  <li><strong>Fortissimo became the session's running gag.</strong> Five tries and one crit (+3 for the round that finished the crows). Seva shouted <em>"Believe! Believe!"</em> every time. Once he talked himself up (<em>"Just believe in me. Because I don't believe in myself, but I'm going to try anyway"</em>) and then called it off for a Sure Strike Fire Ray; the last failure got <em>"The DC is literally my will save. It's so stupid."</em></li>
+  <li><strong>He took the troop when nobody else would.</strong> <em>"Are you guys just ignoring the troop?"</em> Then: <em>"Since you guys don't want to deal with the troop, I'll deal with it."</em> Whispers found the area weakness, and the Aether Beam shoved it into the pagoda.</li>
+  <li><strong>Three kills.</strong> Sanzuwu E (critical Pierce the Sky) and Aolaz B (Living Thunderbolt). <strong>Laruhao</strong> died to a critical Fire Ray off a Sure Strike scroll after Seva asked him to finish it (<em>"Okay, yeah, I got him. Don't worry"</em>). <em>"That's overkill."</em></li>
+</ul>
+</div>
+
+<div class="spotlight s-sattva">
+<h4>Sattva · Always Gamble</h4>
+<ul>
+  <li><strong>The party's sniper and its biggest killer.</strong> Sanzuwu C and B, Aolaz A and Radiant Warden C went down to his Hunted Shot, and his four-shot round left Warden B on 9 HP. <em>"High level rangers, guys."</em></li>
+  <li><strong>He discovered he was level 19.</strong> <em>"Sattva will look deep inside of himself and realize he's level 19. So Hunt Prey is now a free action."</em> He also ate fire for the first time, and a crow's Talon strike went down with it (Cody: <em>"It tastes a little bit like crow feet"</em>). Then he spent his last action on Belch Smoke <em>"because I'll never be able to do it ever again."</em></li>
+  <li><strong>The gambling creed</strong> started when a map-penalty shot hit: <em>"Always gamble, never give up."</em> It carried the rest of the night. Sovael: <em>"Always gamble."</em> Ferrok, after a miss: <em>"Don't gamble, kids."</em> Seva, fishing with a hasted strike: <em>"Gambling pays off!"</em></li>
+  <li><strong>He asks the questions.</strong> He asked Syndara about the other contestants, the question that revealed the Lightkeepers. He asked whether the conch was really a key or part of a ritual: <em>"did he speak the truth when it's a key?"</em> And he urged the party to hurry once Syndara said his champions were getting stronger.</li>
+  <li><strong>Healing comes with a scene</strong>, as usual: an arrow fired straight up that lands on Ferrok's head. Nearly all his Treat Wounds came up critical successes, and he took the aeon stone because he has the actions to use it.</li>
+  <li><strong>The Night Parade's best dancer.</strong> He was the one who started dancing when the troop swept through. He shot from the middle of the crowd while boogieing, and was the one to say of the dancers, <em>"I think these are innocent… Don't shoot"</em>. He broke Laruhao's invisible wall with an arrow, then <em>"grows wings and just floats up with the rest of them and starts breakdancing in the air."</em></li>
+</ul>
+</div>
+
+<div class="spotlight s-clutch">
+<h4>Clutch · the Wall That Taunts From 120 Feet</h4>
+<ul>
+  <li><strong>His answer to Syndara's monologue was the table's best line.</strong> <em>"Why are you doing this? It's too dramatic."</em></li>
+  <li><strong>He grappled two crows at once.</strong> First Bear Hug, then a Combat Grab with the other hand (Cody: <em>"Double fisting crows"</em>). He finished Sanzuwu A with a Jaws strike while it was held.</li>
+  <li><strong>Intercept, again and again.</strong> He intercepted for Sattva, then for Seva, against the Aolaz's sonic blasts and tramples, accepting being stunned to do it (<em>"I only need one"</em>). Each intercept re-taunted the attacker and pinned it to him. He taunted the Wardens from 120 feet away, which earned Seva's <em>"The loudest New Yorker,"</em> and then cloud-jumped across the observatory to get to them. <strong>He bit Radiant Warden A down.</strong></li>
+  <li><strong>The party's planner for the crystal ball.</strong> It was his push to scry on <em>"the names that we know and care about"</em> (<em>"we could get a little exposition from the GM… Are they just hanging out, you know, eating M&amp;Ms?"</em>). When Sattva teased him as <em>"Mr. Barely Injured,"</em> he explained that <em>"this much HP is a lot to maintain… like going to the gym,"</em> and Sattva supplied the backpack of whey protein.</li>
+  <li><strong>Seasoned judgement.</strong> He checked whether Taunt works on a troop — Cody: troops ignore single-target effects — so he skipped the yokai and climbed the yagura. He spotted the transmuting ingot, and passed on the Dispel Magic aeon stone so someone who can use the action gets it. In character from the first blast: <em>"Clutch watches Sattva leap into the backflip and is like, oh, that's how you do it. Easy."</em> He was also the first to propose December 20 for the finale.</li>
+</ul>
+</div>
+
+<div class="spotlight s-seva">
+<h4>Seva · the Believer</h4>
+<ul>
+  <li><strong>She smelled the setup.</strong> <em>"They've been working with this Grandmaster this whole time."</em> Then: <em>"I have a bad feeling about this. There's two missing teams… we still haven't seen Tino."</em> When the crystal ball turned up, Tino was the first name the party scried.</li>
+  <li><strong>The party's cheerleader.</strong> <em>"Believe! Believe!"</em> at Sovael's Fortissimos. When one failed: <em>"Cause you didn't believe, we did!"</em> And when Sovael disowned his elephant dive: <em>"You don't have to take it back. You helped."</em></li>
+  <li><strong>She copied Ferrok's moves.</strong> <em>"I'm gonna copy Ferrok and do Flash Coil"</em>, and it critically missed: <em>"Not as easy as it looks."</em> Then <em>"I'm going to copy that. What's that spell?"</em> for Dragonfang Crescent. Cody: <em>"Just like two anime protagonists."</em> In the Warden fight: <em>"This ain't my fight."</em></li>
+  <li><strong>She was first onto the yagura.</strong> <em>"How do I even jump? I've never jumped before. I've never jumped in my life."</em> Ferrok pointed out Blink Strike's 60 feet; she took it, Blink Charged up first, and left an Afterimage behind in case things went wrong. <em>"OK, we're crashing this party."</em> She drew first blood on Laruhao (42), then followed with a bleeding Spellstrike.</li>
+  <li><strong>She took the boss's worst hit.</strong> Laruhao crit her with the fan for 77 (Wooden Double soaked 25) and left her on 5 HP. She stayed in for a Hail Mary Ignition, then handed the kill to Sovael: <em>"Sovael, you got me… I'm kind of getting tired of dancing."</em> She also killed two enemies herself: <strong>Sanzuwu D</strong> (a critical Spellstrike, <em>"he is down"</em>) and <strong>Aolaz C</strong>.</li>
+</ul>
+</div>
+
+<div class="spotlight s-ferrok">
+<h4>Ferrok · the Intercessor Who Names His Attacks</h4>
+<ul>
+  <li><strong>He spoke for the party to Syndara.</strong> First <em>"So what's the point of all this?"</em>, then the closer: <em>"Well, don't get too comfy, because we'll be seeing you real soon, and it won't be to collect a prize."</em></li>
+  <li><strong>The attack catalogue grew</strong>: Wolf Fang Strike, Flash Coil (<em>"he shouts as he swings, electricity sparking off his blade"</em>), Bloody Reaper Strike (Beheading Buzzsaw, <em>"because it's a fun spell"</em>), Dragonfang Crescent (Ignition, <em>"because it's a dragon"</em>), Goring Charge with the horns, and a Blink Charge called <strong>Instant Transmission</strong> (Sattva: <em>"it's beeped out for some reason"</em>).</li>
+  <li><strong>Smart Minotaur.</strong> <em>"Because I'm a smart Minotaur… I'm not going to use fire on the Firebird."</em> And: <em>"Also, I just want to say, mining on a floating island seems like a bad idea."</em></li>
+  <li><strong>He took the Aolaz's worst, and saved Sovael first.</strong> His Swift Choreography pulled Sovael out of an Aolaz's critical trunk grab in round 1. Later he was trampled for 48, grabbed by B, and crit for 100 and restrained by C, and the same reaction can't free himself (<em>"it's only allies"</em>; Seva: <em>"He's a team player"</em>). In the next fight he Emergency-Charged a Warden's hammer crit down to a hit, and his Flash Coil's fire finished Warden B.</li>
+  <li><strong>The table's comic timing.</strong> <em>"We're kinda throwing this tournament, you guys,"</em> after a whiffed Bloody Reaper Strike. <em>"You gotta believe in the you that believes in you"</em> (Cody: <em>"Just who the hell do you think you are?"</em>). <em>"I can be a refined southern gentleman if y'all like."</em> On the scry: <em>"I think Ran-to will probably turn to our side."</em> And closing on Laruhao's troop: <em>"Does somebody apologize for all the dancers he murdered?"</em></li>
+</ul>
+</div>
+</div>
+
+<h2>Loot &amp; Rewards</h2>
+<div class="loot-grid">
+  <div class="loot-item magical">
+    <div class="loot-name">Conch-shell key pieces ×2</div>
+    <div class="loot-source">An Aolaz's forehead · the Radiant Wardens</div>
+    <div class="loot-note">Bright purple; they fit together seamlessly. "Still less than halfway there."</div>
+  </div>
+  <div class="loot-item">
+    <div class="loot-name">Orichalcum ingots ×12</div>
+    <div class="loot-source">The orichalcum mine</div>
+    <div class="loot-note">Rare time-bending skymetal. Nobody can work a forge yet.</div>
+  </div>
+  <div class="loot-item magical">
+    <div class="loot-name">Crystal Ball (Obsidian)</div>
+    <div class="loot-source">Radiant Wardens</div>
+    <div class="loot-note">Scrying. Used twice: on Tino (natural-20 save) and on the Lightkeepers.</div>
+  </div>
+  <div class="loot-item magical">
+    <div class="loot-name">Aeon Stone (Lavender and Green Ellipsoid)</div>
+    <div class="loot-source">Radiant Wardens → Sattva</div>
+    <div class="loot-note">Item 19, 30,000 gp. 8th-rank Dispel Magic (counteract +31); Detect Magic and Read Aura at will.</div>
+  </div>
+  <div class="loot-item magical">
+    <div class="loot-name">Scrolls of Haste</div>
+    <div class="loot-source">Bought at Iron Mountain · 600 gp each</div>
+    <div class="loot-note">For Sovael to read; opened the Aolaz and Warden fights.</div>
+  </div>
+</div>
+<div class="xp-banner">
+Experience · milestone, still <strong>level 19</strong> · two of the key pieces to Syndara's lighthouse.
+</div>
+
+<h2>Memorable Quotes</h2>
+<blockquote>
+<strong>Syndara:</strong> "Who do you think it was that taught Hao Jin the martial arts? She was once my student, my collaborator, I dare say even my friend."
+<span class="attribution">After Sovael told him he wasn't stronger than Hao Jin.</span>
+</blockquote>
+
+<blockquote>
+<strong>Clutch:</strong> "Why are you doing this? It's too dramatic."
+<span class="attribution">The party's first response to Syndara's monologue.</span>
+</blockquote>
+
+<blockquote>
+<strong>Ferrok:</strong> "Well, don't get too comfy, because we'll be seeing you real soon, and it won't be to collect a prize."
+<span class="attribution">The party's last word to Syndara before the rift closed.</span>
+</blockquote>
+
+<blockquote>
+<strong>Sovael:</strong> "I'm a team player, trust me guys." … "I lied, guys. I'm actually not a team player."<br>
+<strong>Seva:</strong> "You don't have to take it back. You helped."
+<span class="attribution">Sovael flew between two elephants, dazzled both, then spent his leftover stride getting out.</span>
+</blockquote>
+
+<blockquote>
+<strong>Sattva:</strong> "Sattva will look deep inside of himself and realize he's level 19. So Hunt Prey is now a free action, actually."
+<span class="attribution">The level-up hitting mid-fight.</span>
+</blockquote>
+
+<blockquote>
+<strong>Sovael:</strong> "Just believe in me. Because I don't believe in myself, but I'm going to try anyway."
+<span class="attribution">Lining up a Fortissimo in the Warden fight — then he thought better of it and threw a Sure Strike Fire Ray instead.</span>
+</blockquote>
+
+<blockquote>
+<strong>Seva:</strong> "Cause you didn't believe, we did!"
+<span class="attribution">The Fortissimo before that one, which failed.</span>
+</blockquote>
+
+<blockquote>
+<strong>Sattva:</strong> "Always gamble, never give up."
+<span class="attribution">After a map-penalty shot hit.</span>
+</blockquote>
+
+<blockquote>
+<strong>Clutch:</strong> "Yeah, but we could get a little exposition from the GM about what's going on there. Are they just hanging out, you know, eating M&amp;Ms?"
+<span class="attribution">Making the case to scry on the Lightkeepers.</span>
+</blockquote>
+
+<blockquote>
+<strong>Seva:</strong> "How do I even jump? I've never jumped before. I've never jumped in my life."
+<span class="attribution">Looking up at the 15-foot yagura. She Blink Charged instead.</span>
+</blockquote>
+
+<blockquote>
+<strong>Ferrok:</strong> "Alright, Ferrok will also use a Blink Charge, but he will say Instant Transmission. Get up here!"
+<span class="attribution">Following Seva onto the platform. Sattva: it gets beeped out.</span>
+</blockquote>
+
+<blockquote>
+<strong>Sovael:</strong> "Okay, yeah, I got him. Don't worry." … "That's overkill."
+<span class="attribution">Seva on 5 HP: "Sovael, you got me." A Sure Strike scroll and a critical Fire Ray later, Laruhao was dead.</span>
+</blockquote>
+
+<blockquote>
+<strong>Ferrok:</strong> "Does somebody apologize for all the dancers he murdered?"
+<span class="attribution">Over the collapsed Night Parade. Sovael: "No, I don't."</span>
+</blockquote>
+
+<h2>Open Threads</h2>
+<div class="threads">
+<ul>
+  <li><strong>The key.</strong> Two conch-shell pieces so far, and <em>"still less than halfway."</em> Each of Syndara's enforcers carries one. Laruhao's piece wasn't narrated before the session ended.</li>
+  <li><strong>Hao Jin's "ashes."</strong> Syndara's prize is an hourglass of grey powder he calls her ashes. He means to <em>"slay"</em> her, in the present tense.</li>
+  <li><strong>Syndara's claim</strong> that he taught Hao Jin and co-dreamed the tournament with her. Hao Jin kept him off every plane for longer than mortals can comprehend. He is healing, so time matters.</li>
+  <li><strong>The Lightkeepers</strong> are training in a star-dojo. Syu Tak-nwa saw the scry and waved: <em>"Hope to see you all soon."</em></li>
+  <li><strong>Tino</strong> is alive, critically resisted the scry (immune to it for a week), and now knows roughly where the party is. Why isn't he on the Ruby Phoenix side?</li>
+  <li><strong>The tower and lighthouse</strong> at the far end of the island, whose gravity beam grounded the ship.</li>
+  <li><strong>The abandoned market</strong>, where everyone had left a few hours earlier.</li>
+  <li><strong>"Just like the sculptor said."</strong> Laruhao's name for whoever told him guests were coming.</li>
+  <li><strong>Scheduling</strong>: next week is the penultimate session, the finale is <strong>December 20</strong>, and optional one-shots may fill the gap.</li>
+</ul>
+</div>
+
+<div class="cliffhanger">
+  <span class="label">Next · the penultimate session</span>
+  <p>Two pieces of the conch-shell key, "less than halfway there." Syndara is healing, the Lightkeepers are training among the stars, and the hourglass of grey ash is waiting at the lighthouse.</p>
+  <div class="big-line">"Now begins the tournament of Hungry Ghosts."</div>
+  <span class="speaker">— Syndara</span>
+</div>
+
+</div>
+
+
+<style>
+.pax-notes {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 28px 80px;
+  position: relative;
+  z-index: 1;
+}
+.pax-notes .pax-intro {
+  color: var(--text-dim);
+  font-style: italic;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--border);
+  margin-bottom: 20px;
+}
+.pax-notes h2 {
+  color: var(--text-bright);
+  border-bottom: 1px solid var(--border);
+}
+.pax-notes h3 {
+  color: var(--gold);
+  margin: 24px 0 12px;
+}
+.pax-notes ul { padding-left: 24px; }
+.pax-notes li { margin-bottom: 8px; color: var(--text); }
+</style>
+<section class="pax-notes">
+<h2>Pax's Notes — Sovael's Journal</h2>
+<p class="pax-intro">Private notes, observations, and things to think about. Pax's notes only — not shared with the rest of the party.</p>
+<h3>What Sovael did this session</h3>
+<ul>
+  <li><strong>Shopping</strong>: got the party to buy <strong>scrolls of Haste</strong> (600 gp) for me to read.</li>
+  <li><strong>Sanzuwu</strong>: rank-7 <strong>Heal</strong> on myself (77). Anthem; Fortissimo failed. <strong>Pierce the Sky</strong>: C 59, A 58, <strong>E crit, killed</strong>. Ray of Frost on D: natural 1. Fortissimo <strong>crit (+3)</strong> on the second try; Ray of Frost on B, 27. <strong>Sacred Covenant</strong> after.</li>
+  <li><strong>Syndara</strong>: told him he isn't stronger than Hao Jin; asked if it's all for his amusement.</li>
+  <li><strong>Aolaz</strong>: A's trunk crit-grabbed me through Bounce Away; Ferrok's Swift Choreography got me out. <strong>Haste scroll</strong> on the party; Anthem + Lingering. <strong>Whispers</strong> (no weakness, Reflex worst). <strong>Living Thunderbolt scroll</strong>: three fly-throughs — the second <strong>killed B</strong> (it had 2 HP left); the third crit-failed A for 52. <strong>Chain Lightning</strong> 61: C critically failed (122), A 30. Foretell Harm on C (16). <strong>Aether Beam</strong> 58 to free Ferrok: C saved and kept him; A was shoved, which broke Clutch's grab. Hero point on a save.</li>
+  <li><strong>Wardens</strong>: <strong>Haste scroll</strong>. Fortissimo failed three more times (one with a hero point). Sure Strike + <strong>Fire Ray</strong> on C, 75; Fire Ray on A, 70; Fire Ray on C missed by one. Foretell Harm. Healing Nexus after.</li>
+  <li><strong>Crystal ball</strong>: voted to scry on Tino. <em>"Hey, Tino."</em></li>
+  <li><strong>Night Parade</strong>: Whispers on the troop (weak area 15, Reflex). <strong>Aether Beam</strong>: the troop crit-failed for 115 with the weakness and was pushed into the pagoda; Call Dancers healed it all back. Whispers on Laruhao (Reflex). Fire Ray 64 (hero point), Foretell Harm on Laruhao (cursebound 3), Fire Ray's lingering 10d6 for 32. <strong>Sure Strike scroll + critical Fire Ray, 66 doubled to 132 against his last 69: killed Laruhao.</strong> Healing Nexus after.</li>
+</ul>
+<h3>Things Sovael knows that the party does not</h3>
+<ul>
+  <li>Nothing private this session.</li>
+</ul>
+<h3>What Sovael is thinking about</h3>
+<ul>
+  <li><strong>Fortissimo should succeed 75% of the time</strong> (a 6+ against my own Will DC). I rolled 4, 19, 2, 1 (hero-pointed into another 1) and 4: one crit in five tries, about a 1.6% outcome. That's dice, not the plan.</li>
+  <li><strong>Haste scrolls pay.</strong> Two fights opened with the whole party quickened.</li>
+  <li><strong>Scrolls from the retrieval belt carried two kills.</strong> Living Thunderbolt on Aolaz B; Sure Strike on Laruhao.</li>
+  <li><strong>Troops: Whispers first.</strong> Area weakness 15 and Reflex worst. Aether Beam pushes them.</li>
+  <li><strong>Physical-resistant constructs</strong> blunt the three melee. Fire and electricity did the work.</li>
+  <li><strong>Cursebound 3 from Foretell Harm</strong> turns the curse on, and I take persistent fire.</li>
+</ul>
+<h3>Open questions for next session</h3>
+<ul>
+  <li>How many key pieces are there, and did Laruhao carry one?</li>
+  <li>Are those really Hao Jin's ashes?</li>
+  <li>Who is "the sculptor"?</li>
+  <li>What is the glass tower's gravity beam, and is it the lighthouse?</li>
+  <li>Why is Tino on this island, and whose side is he on?</li>
+</ul>
+</section>
+</body>
+</html>

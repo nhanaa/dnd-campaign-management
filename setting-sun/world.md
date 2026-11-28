@@ -193,6 +193,25 @@ The last loop found the remaining team bases (a **shrine of Tsukiyo** with docks
 
 **Level 19** and a new feature, **Affinity Ablaze** (once per day; invoke one allied team — macros in Foundry). Shopping in Goka (teleport assumed); the sale came to **29,574 gp each**. **Next session: the penultimate chapter of Ruby Phoenix.** Cody's next campaign: ***Dead God's Hand*** (link next week).
 
+### Book 4, Session 23 — The Tournament of Hungry Ghosts (2026-11-22)
+**Through the barrier → Syndara's island demiplane → the Tournament of Hungry Ghosts → two key pieces.** Four fights, four wins; nobody dropped in combat. Level 19.
+
+**The barrier.** The *Solar Geon II*'s dragon ram broke through (breaking glass, golden cracks). Beyond: a small, low, patchwork island on a black sea that curves up into a starless, moonless sky, biomes cut against each other as if with a knife, and a **tower of spiralling glass cubes** at the far end whose twin pale-blue beams multiply gravity — one forced the airship down. Party bought scrolls of Haste (600 gp each) for Sovael to read before leaving.
+
+**Crash site** — five **Sanzuwu**. Kills: Sovael (E), Sattva (C, B), Clutch (A), Seva (D).
+
+**Syndara** appeared through a rift (golden skin, stormy blue eyes, glass throne, a starfield behind him) and declared the **Tournament of Hungry Ghosts**, himself as Grand Judge: defeat his **enforcers** scattered over the island, each carrying a piece of a **conch-shell key** to **his lighthouse**, where his champions — **the Lightkeepers** (Shino Hakusa, Ran-to, Blue Viper shown) — wait. His charred arm is healing (axiomite dust); every hour lets him recover and the Lightkeepers train. **Prize: an hourglass of grey powder he calls Hao Jin's ashes.** Claims he **taught Hao Jin martial arts** — *"my student, my collaborator, I dare say even my friend"* — that they dreamed up the tournament together, and that Hao Jin kept him off every plane "longer than mortals can comprehend." Means to *slay* her and expose the Ruby Phoenix as a sham. No quarrel with the party.
+
+**Hexcrawl rules**: ~1 hour per hex; no hard limit; the ship can't fly on the island (Yoh Souran guards it). **Tino's Toughest** were eliminated by the Speakers to the Wind in the losers' bracket (Cody).
+
+**Orichalcum mine** (lava pit) — three **Aolaz**. Kills: Sovael (B, Living Thunderbolt scroll), Seva (C), Sattva (A). **Key piece 1** (purple conch fragment from an Aolaz's forehead). **12 orichalcum ingots.** Cody ruling: **stunned creatures can't use reactions.**
+**Abandoned market** — intact stalls, people and goods gone as if a few hours ago. No threat.
+**Jungle Observatory** — three **Radiant Wardens**. Kills: Ferrok (B, persistent fire after Sattva left it on 9), Clutch (A), Sattva (C). **Key piece 2** — *"still less than halfway there."* Loot: **Crystal Ball (Obsidian)**; **Aeon Stone (Lavender and Green Ellipsoid)** → Sattva.
+**Scrying**: **Tino** critically succeeded his Will save (nat 20) — no view, he glimpsed the party and is immune for a week. **The Lightkeepers** were training in a star-filled extradimensional dojo (like Syndara's backdrop); **Syu Tak-nwa** noticed, smiled and waved (*"Hope to see you all soon"*); **Ran-to**: *"Well, tell them to stop!"*
+**The Night Parade** — **Laruhao** (manic Tian piper on a yagura, *"just like the sculptor said, we've guests"*) and the **Dancing Night Parade** troop. **Sovael killed Laruhao** (Sure Strike scroll + crit Fire Ray); the troop collapsed with him. No key piece narrated before the session ended.
+
+**Schedule**: next session (2026-11-29) is the **penultimate**; then two weeks off (optional one-shots); **final session 2026-12-20**.
+
 ## The Tournament Proper — structure (from S16–S17)
 
 - **Double elimination.** All eight teams start in the winners' bracket. A loss drops a team to the losers' bracket; a loss there eliminates it. The losers'-bracket survivor meets the winners'-bracket winner in the final.
@@ -378,6 +397,14 @@ The last loop found the remaining team bases (a **shrine of Tsukiyo** with docks
 - **Yoh Souran** — waited with the *Solar Geon II* at the lava tubes; got the Speakers' autographs.
 - **The kaiju of the Blasted Lands** — a purple manta ray scattering black orbs that bloom into obsidian/basalt forests, and a gargantuan green-ooze behemoth emitting emerald lightning that tramples them (names as heard: "Alru and Toriloa").
 
+### New NPCs — Session 23 (2026-11-22)
+
+- **Syndara** — the Grandmaster / villain. Golden-skinned, stormy blue eyes, glass throne in a rift edged with equations. Grand Judge of the **Tournament of Hungry Ghosts** on his island demiplane; holds an hourglass he calls **Hao Jin's ashes** as the prize. Claims to have taught Hao Jin martial arts and co-dreamed the tournament with her; exiled from every plane by her for an immense time. Healing from his "little tiff with the Ruby Phoenix." Champions: the Lightkeepers. Lair: a lighthouse at the island's far end.
+- **Laruhao** — manic Tian man piping atop a yagura, driving a troop of yokai (the **Dancing Night Parade**) to dance without rest; one of Syndara's enforcers ("the sculptor" told him guests were coming). **Killed by Sovael.**
+- **Syu Tak-nwa** (Lightkeepers) — calm; noticed the party's scry, smiled and waved: *"Hope to see you all soon."*
+- **Ran-to** (Lightkeepers) — *"Well, tell them to stop!"* Ferrok thinks he may turn to the party's side. Cody: "a little blue goblin that body slams you."
+- **Tino** (Tino's Toughest) — alive; critically resisted the party's scry and now knows their rough direction. His team was eliminated by the Speakers to the Wind; why he might be on the island is unknown.
+
 ## Key Locations
 
 - **Isle of Bonmou** ("Danger Island"): remote island hosting the Ruby Phoenix prequalifier. Vast, full of ancient ruins and sites untouched for centuries, deliberately stocked with dangerous wildlife as part of the test. Hao Jin reclaimed it and assigned each of the 32 teams a residence somewhere on it. *(Published AP spells it Bonmu; the GM says "Bonmou.")*
@@ -430,6 +457,7 @@ Near-total roster turnover at the AP transition. Only the players carry over; mo
 - **Replaces**: Tivael (retired to the Azlanti excavation). **Tivael's cousin** — took the phoenix-sealed invitation that was addressed to Tivael.
 - **Level 19 as of S22 (2026-11-15).** Legendary Spellcaster: divine spell DC 45; one 10th-rank slot (Conquering Soldiers / Nullify). Guise of the Smirking Devil (Greater) replaced the Ash Gown.
 - Won the S22 dance-off and **declined the Intercessor title**.
+- S23: killed Laruhao (Syndara's enforcer) and Aolaz B; read the party's Haste scrolls.
 - **See**: `character-sheet.md`
 
 ### Clutch — Guardian — *(Bargrum's player)*
@@ -660,6 +688,13 @@ Near-total roster turnover at the AP transition. Only the players carry over; mo
 - **Cairn Linnorm** (600 HP, AC 44, +39, Will +29) — acid breath 25d6 (DC 44 Reflex) with a delayed drain save; venom; tail with Improved Grab and Trip; Attack of Opportunity (tail only). **Regeneration 15, deactivated by cold iron; weakness cold iron 15.** **Curse of the Crooked Cane** on whoever kills it: DC 42 Will or permanent Enfeebled 2 and a year of aging per day.
 - **Cloudsplitter** (kirin, 500 HP, AC 44, Will +33, Fort +31) — **Pierce the Sky** (rank 9, three thunderbolt arrows, deafens, leaves hazardous lightning lines), fire Breath Weapon 24d6 (DC 43), horn and hoof. **Immune to fire.** Rider's reach counts from its square.
 - **Jin-hae** (phantom; ~570 → ~630 HP) — linked hook swords +38 (Swipe hits two adjacent foes), then a Dragon's Tongue (Major) spear +41/+43 with Lunge (15 ft). Reactive Strike plus a high-level fighter's extra reaction each turn, Savage Criticals (crits on a 19), Whirlwind Attack. Doesn't take precision damage (spirit). **Roaring Applause shut her down.** Her numbers rose twice mid-fight (see the S22 recap).
+
+### Session 23 New Enemies (Ruby Phoenix, Book 4)
+- **Sanzuwu** ×5 (three-legged sun crows; 400 HP, AC 39) — Radiant Blast (8d8 fire + 5d10 sonic burst, Reflex ~DC 39, recharge), Transfixing Sunbeam (Fort, stun), beak/talon. Fly; grow huge mid-flight.
+- **Aolaz** ×3 (metal elephants; 375 HP) — Ultrasonic Blast (150-ft line, Fortitude, stun), trunk with grab (restrains on a crit), rolls into a ball (higher AC) and Tramples at 100 ft. Physical resistance, no weakness, worst save Reflex; no precision damage; unbothered by lava.
+- **Radiant Warden** ×3 (telescope/scrap spider constructs; 400 HP, AC 42) — Radiant Beam lasers (51 force), Radiant Blast 50-ft cone (10d12 force, DC 42 Reflex), hammer with Shove. Physical resistance. Start far away.
+- **Laruhao** (475 HP, AC 44, immune visual) — Piercing Note (51 sonic), fighting fan (crit 77), **Dance, Puppets, Dance!** (troop acts), **Call Dancers** (heals troop up to 150). Behind an invisible wall (AC 10, hardness) on a 15-ft yagura. Worst save Reflex, no weakness.
+- **Dancing Night Parade** (troop; 700 HP, AC 43, **weak area/splash 15**, worst save Reflex) — Wasshoi! Wasshoi! and Seiya! Soiya! bursts, **Riotous Parade** aura (forced dancing: Slowed 1 on a failure), flies. Troops ignore single-target non-damaging effects. Collapsed when Laruhao died.
 
 ### The action-economy lesson from S14
 Three of the five wins were decided by **denying enemy actions, not by damage**:

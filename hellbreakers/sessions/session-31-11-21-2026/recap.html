@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 31 — A Pixie’s Arrow</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+
+:root {
+  --bg-deep: #1d151a;
+  --bg-card: #2a1e24;
+  --bg-card-hover: #342630;
+  --border: #4a3640;
+  --border-bright: #6a4650;
+  --text: #ece4e0;
+  --text-dim: #b4a49c;
+  --text-bright: #faf2ec;
+  --rose: #c03048;
+  --rose-bright: #e04060;
+  --rose-glow: #c0304830;
+  --gold: #c89050;
+  --gold-dim: #9a6c38;
+  --gold-glow: #c8905028;
+  --ember: #d65a28;
+  --ember-glow: #d65a2824;
+  --amber: #e8b560;
+  --amber-glow: #e8b56022;
+  --violet: #8a5aa4;
+  --violet-glow: #8a5aa422;
+  --teal: #4a9088;
+  --teal-glow: #4a908822;
+  --jade: #5a9060;
+  --jade-glow: #5a906022;
+  --rust: #b06030;
+  --rust-glow: #b0603022;
+  --ivory: #d8cab0;
+  --ivory-glow: #d8cab022;
+  --frost: #7aa8c0;
+  --frost-glow: #7aa8c022;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 15% 10%, #c0304814 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 85%, #c8905014 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, #3a2a2e10 0%, transparent 60%);
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 95%, #d65a2812 0%, transparent 45%),
+    radial-gradient(ellipse at 75% 5%, #c0304810 0%, transparent 50%);
+  animation: ember-flicker 9s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes ember-flicker {
+  0%   { opacity: 0.5; }
+  100% { opacity: 0.85; }
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 60px 28px 120px;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 64px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.header::before {
+  content: '\2726';
+  display: block;
+  color: var(--rose);
+  font-size: 20px;
+  margin-bottom: 14px;
+  text-shadow: 0 0 16px var(--rose-glow);
+}
+
+h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-weight: 700;
+  font-size: clamp(30px, 5.5vw, 48px);
+  line-height: 1.2;
+  color: var(--text-bright);
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 24px #c0304818;
+}
+
+.subtitle {
+  font-size: 17px;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 22px;
+  letter-spacing: 0.4px;
+  font-style: italic;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.meta-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 6px 13px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+}
+
+h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 21px;
+  color: var(--text-bright);
+  margin-bottom: 26px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+  position: relative;
+}
+
+h2::before { content: '\2726'; color: var(--rose); margin-right: 10px; font-size: 14px; }
+
+h3 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; color: var(--text-bright); margin-bottom: 12px; letter-spacing: 0.3px; }
+h4 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 16px; color: var(--text-bright); margin-bottom: 10px; letter-spacing: 0.3px; }
+
+section { margin-bottom: 56px; }
+p { margin-bottom: 14px; color: var(--text); }
+ul { margin: 10px 0 18px 22px; }
+li { padding: 7px 0; color: var(--text); }
+strong { color: var(--text-bright); font-weight: 600; }
+em { color: var(--text-dim); font-style: italic; }
+
+.composition-bar { display: flex; height: 14px; border-radius: 3px; overflow: hidden; border: 1px solid var(--border); margin: 20px 0 14px; }
+.comp-seg { height: 100%; }
+.comp-rp { background: var(--violet); }
+.comp-combat { background: var(--rose); }
+.comp-explore { background: var(--teal); }
+.comp-social { background: var(--gold); }
+.comp-loot { background: var(--ember); }
+
+.composition-legend { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.4px; }
+.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+.party-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.char-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--gold-dim); border-radius: 6px; padding: 18px 20px; transition: all 0.2s ease; }
+.char-card:hover { background: var(--bg-card-hover); border-color: var(--border-bright); box-shadow: 0 4px 18px #00000040; }
+.char-name { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; color: var(--text-bright); margin-bottom: 3px; }
+.char-class { font-size: 13px; color: var(--text-dim); margin-bottom: 8px; }
+.char-player { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.2px; padding-top: 8px; border-top: 1px solid var(--border); }
+.char-baijian { border-left-color: var(--ivory); }
+.char-cyrathul { border-left-color: var(--violet); }
+.char-panacea { border-left-color: var(--teal); }
+.char-zanthar { border-left-color: var(--ember); }
+.char-elaine { border-left-color: var(--frost); }
+.char-ren { border-left-color: var(--gold); }
+.char-leoz { border-left-color: var(--rust); }
+.char-baifeng { border-left-color: var(--jade); }
+.char-card .new-badge { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--jade); letter-spacing: 1.2px; }
+
+.summary { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 28px 30px; box-shadow: 0 2px 16px #00000030; }
+.summary p { font-size: 16px; line-height: 1.75; }
+
+.timeline { position: relative; padding-left: 28px; border-left: 2px solid var(--border); }
+.act { position: relative; margin-bottom: 38px; }
+.act::before { content: ''; position: absolute; left: -36px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold-glow); border: 2px solid var(--bg-deep); }
+.act.combat::before { background: var(--rose); box-shadow: 0 0 10px var(--rose-glow); }
+.act.rp::before { background: var(--violet); box-shadow: 0 0 10px var(--violet-glow); }
+.act.explore::before { background: var(--teal); box-shadow: 0 0 10px var(--teal-glow); }
+.act.social::before { background: var(--gold); box-shadow: 0 0 10px var(--gold-glow); }
+.act.mystery::before { background: var(--ember); box-shadow: 0 0 10px var(--ember-glow); }
+.act-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.6px; margin-bottom: 6px; }
+.act-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 20px 24px; }
+.act-card ul { margin-left: 18px; }
+
+.combat-box { background: linear-gradient(135deg, #2a1e24, #32202a); border: 1px solid var(--border); border-left: 3px solid var(--rose); border-radius: 6px; padding: 22px 26px; margin: 20px 0; box-shadow: inset 0 0 24px #c0304814; }
+.combat-box h3 { color: var(--text-bright); }
+.combat-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dim); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: 1.2px; }
+.combat-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0 18px; padding: 14px 16px; background: #160f12; border: 1px solid var(--border); border-radius: 4px; }
+.combat-stat-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 4px; }
+.combat-stat-value { font-size: 14px; color: var(--text-bright); font-weight: 500; }
+.log-warning { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--amber); background: #160f12; border: 1px solid var(--gold-dim); border-radius: 4px; padding: 12px 16px; margin: 14px 0 18px; line-height: 1.6; letter-spacing: 0.3px; }
+
+.spotlight-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.spotlight { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--gold-dim); border-radius: 6px; padding: 22px 26px; transition: all 0.2s ease; }
+.spotlight:hover { background: var(--bg-card-hover); border-color: var(--border-bright); box-shadow: 0 4px 18px #00000040; }
+.spotlight.s-baijian { border-left-color: var(--ivory); }
+.spotlight.s-cyrathul { border-left-color: var(--violet); }
+.spotlight.s-panacea { border-left-color: var(--teal); }
+.spotlight.s-zanthar { border-left-color: var(--ember); }
+.spotlight.s-elaine { border-left-color: var(--frost); }
+.spotlight.s-leoz { border-left-color: var(--rust); }
+.spotlight.s-ren { border-left-color: var(--gold); }
+.spotlight.s-baifeng { border-left-color: var(--jade); }
+.spotlight h4 { font-size: 18px; }
+
+.loot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.loot-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; }
+.loot-item.magical { border-color: var(--gold-dim); background: linear-gradient(135deg, #2a1e24, #2f2418); box-shadow: inset 0 0 20px var(--gold-glow); }
+.loot-name { font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
+.loot-item.magical .loot-name { color: var(--amber); }
+.loot-source { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 8px; }
+.loot-note { font-size: 13px; color: var(--text-dim); }
+
+.xp-banner { margin-top: 20px; padding: 14px 22px; background: var(--bg-card); border: 1px solid var(--gold-dim); border-radius: 6px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: 1.4px; box-shadow: 0 0 20px var(--gold-glow); }
+.xp-banner strong { color: var(--amber); font-size: 16px; font-family: 'Inter', sans-serif; }
+
+blockquote { border-left: 3px solid var(--gold-dim); background: #c0304808; padding: 16px 22px; margin: 14px 0; border-radius: 0 4px 4px 0; color: var(--text); font-style: italic; }
+blockquote strong { font-style: normal; }
+blockquote .attribution { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.4px; margin-top: 8px; font-style: normal; }
+
+.threads { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 24px 28px; }
+.threads ul { margin-left: 20px; list-style: none; padding-left: 0; }
+.threads li { position: relative; padding: 9px 0 9px 26px; }
+.threads li::before { content: '\27A4'; position: absolute; left: 0; color: var(--rose); font-size: 12px; top: 11px; }
+
+.cliffhanger { background: linear-gradient(135deg, #2a1418, #3a181c); border: 1px solid var(--rose); border-left: 4px solid var(--rose); border-radius: 6px; padding: 28px 30px; box-shadow: 0 0 40px var(--rose-glow); position: relative; overflow: hidden; }
+.cliffhanger::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, #d65a2810 0%, transparent 70%); pointer-events: none; }
+.cliffhanger .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--rose-bright); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; display: block; }
+.cliffhanger p { color: var(--text); position: relative; z-index: 1; }
+.cliffhanger .big-line { font-family: 'Cinzel Decorative', serif; font-size: 22px; color: var(--text-bright); line-height: 1.4; margin: 18px 0 10px; display: block; text-shadow: 0 0 20px var(--rose-glow); }
+.cliffhanger .speaker { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.4px; display: block; }
+</style></head>
+
+<body>
+<div class="container">
+<header class="header">
+  <h1>A Pixie’s Arrow</h1>
+  <div class="subtitle">Session 31 · The prisoner dealt with, a new magus at the door, the Fumecrux brought down with the Fae fighting alongside, and a devil in the diabolist’s house</div>
+  <div class="meta-row">
+    <span class="meta-pill">21 Nov 2026</span>
+    <span class="meta-pill">PF2e Remastered</span>
+    <span class="meta-pill">~3h11m</span>
+    <span class="meta-pill">~6:30 → after 7:00 a.m., 15 Pharast 4727 AR</span>
+    <span class="meta-pill">Level 8 · 152 XP</span>
+  </div>
+</header>
+
+<section>
+  <h2>Session Composition</h2>
+  <div class="composition-bar">
+    <div class="comp-seg comp-combat" style="width:55%"></div>
+    <div class="comp-seg comp-social" style="width:20%"></div>
+    <div class="comp-seg comp-explore" style="width:17%"></div>
+    <div class="comp-seg comp-loot" style="width:8%"></div>
+  </div>
+  <div class="composition-legend">
+    <span><span class="legend-dot" style="background:var(--rose)"></span>Two Fights 55%</span>
+    <span><span class="legend-dot" style="background:var(--gold)"></span>Interrogation &amp; Cover Stories 20%</span>
+    <span><span class="legend-dot" style="background:var(--teal)"></span>Sneaking 17%</span>
+    <span><span class="legend-dot" style="background:var(--ember)"></span>Loot 8%</span>
+  </div>
+</section>
+
+<section>
+  <h2>The Party</h2>
+  <div class="party-grid">
+    <div class="char-card char-baifeng"><div class="char-name">Bai Feng</div><div class="char-class">Human (Sovereign Dragonblood) <strong>Exemplar 8</strong> · Champion + Marshal · killed the Instillo with two crits; 61 on the infantry</div><div class="char-player">Pax</div></div>
+    <div class="char-card char-cyrathul"><div class="char-name">Cyrathul</div><div class="char-class">Lunar Dragon Thaumaturge 8 · Draconic Ravager · ran the cover stories; the 46 crit on the sleeping troop</div><div class="char-player">Snowgeen</div></div>
+    <div class="char-card char-panacea"><div class="char-name">Panacea</div><div class="char-class">Catfolk Witch 8 (Paradox of Opposites, Divine) · Medic + Living Nexus · took the Fumecrux to 2 HP; healed everyone</div><div class="char-player">Bog Witch</div></div>
+    <div class="char-card char-zanthar"><div class="char-name">Zanthar Melodune III</div><div class="char-class">Gnome Wizard 8 (generalist) · Blessed One · two more spellbooks; the thrown-maul crit</div><div class="char-player">Scott</div></div>
+    <div class="char-card char-alpha"><div class="char-name">Alpha <em>(new)</em></div><div class="char-class">Elf <strong>Magus 8</strong> · rapier, Arcane Cascade, Dimensional Assault · killed both watchmages</div><div class="char-player">probably Clover</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Session Summary</h2>
+  <div class="log-warning"><strong>📌 Incomplete on purpose.</strong> Pax reloaded Foundry around 18:48, which stopped the chat recorder, and the session wasn’t recorded. <strong>A whole combat before the Fumecrux fight</strong>, and that fight’s Rounds 1–2, are lost. Pax called the session a wrap. <strong>S32 processing should fill these gaps from Kaazz’s opening recap.</strong></div>
+  <div class="log-warning"><strong>Source notes. Roll log only — there is no recording.</strong> OBS stopped at 16:50 after the afternoon RotR session and wasn’t restarted. Everything here comes from the speaker-attributed Foundry export (one header, no double paste). <strong>No roleplay is recorded</strong>, so the spotlights cover only what the dice show. There’s an <strong>80-minute hole (18:48–20:08)</strong>, and the Fumecrux fight’s <strong>Rounds 1–2 aren’t in the export</strong>. <strong>Alpha</strong> is new: an elf magus with Arcane Cascade and Dimensional Assault (Laughing Shadow by the look of it). The player is probably <strong>Clover</strong>, the new name in chat.</div>
+  <div class="summary">
+    <p>The session picked up in the cleared Sereni Manor at about half past six in the morning. <strong>Zanthar</strong> went through the dead researchers’ things and took the Watchmage’s spellbook and the Demonologist’s (<em>Fiendish Hypotheses and Protections from Same</em>). <strong>Bai Feng</strong> and <strong>Cyrathul</strong> then tested the surrendered <strong>Kylix</strong> with Sense Motive. Bai Feng’s 20 exactly met its Deception DC 20. Then Cyrathul’s tail and Bai Feng’s falcata crit killed it. The log doesn’t say why. A run of Deception checks followed (Cyrathul 25, 28 and 32), and then a DC 26 group check that <strong>all four passed</strong>. By 18:48 a fifth PC, <strong>Alpha</strong>, was rolling Perception with the party (a nat 20).</p>
+    <p>The log then goes quiet for eighty minutes, during which there was <strong>at least one more fight that wasn’t captured</strong>, and comes back in the middle of a fight that Foundry rated <strong>Extreme</strong>. On the other side were the <strong>Draconic Fumecrux</strong>, a brimstone specter wearing a young adamantine dragon’s head, a <strong>Line Infantry</strong> troop and <strong>two watchmages</strong>. On the party’s side were the Fae: <strong>pixies</strong> with longbows and a <strong>draxie</strong>. Bai Feng started Round 3 grabbed and Slowed 1, which is what Swallow Whole does. <strong>Panacea’s</strong> Vitality Lash took the dragon head to 2 HP, and <strong>a pixie’s arrow destroyed it</strong>. Bai Feng healed himself and spent a hero point on a <strong>38 crit for 61</strong> on the infantry. The draxie’s dust put the troop to sleep and Cyrathul’s jaws crit for 46. <strong>Alpha</strong> killed one watchmage with Gouging Claw bleed and a rapier hit, and ended the fight with a <strong>nat 20</strong> on the other.</p>
+    <p>Deeper in the manor, Alpha slipped past an <strong>instillo</strong>, a docent devil of Hell’s schools. Cyrathul’s Battle Cry crit left it Frightened 2. It sealed Cyrathul in <strong>Containment</strong>: his hero-point reroll came up a <strong>nat 1</strong>. Bai Feng crit it for 44, Zanthar’s Lightning Bolt went through Bai Feng as well for 30, and in Round 3 <strong>Bai Feng crit it again for 60</strong>, and it died. It dropped a +1 striking light mace.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Timeline</h2>
+  <div class="timeline">
+    <div class="act social">
+      <div class="act-label">Act I · Social · The researchers’ room, ~6:30 a.m.</div>
+      <div class="act-card">
+        <h3>The Prisoner</h3>
+<ul>
+<li><strong>Zanthar</strong> looted the Watchmage’s spellbook and the Demonologist’s, <em>Fiendish Hypotheses and Protections from Same</em>. A zealot’s half plate went to the stash.</li>
+<li><strong>Sense Motive on the Kylix</strong>: <strong>Bai Feng</strong> 20 against its Deception DC 20, a success with nothing to spare. <strong>Cyrathul</strong> 18.</li>
+<li><strong>The Kylix died.</strong> Cyrathul’s tail hit for 14 and Bai Feng’s falcata crit (26) for 41, and its HP ran out. It had been lying prone and Frightened 2 since its S30 surrender. What it said isn’t in the log.</li>
+<li>Zanthar Stealth 29, Bai Feng Perception 25, Panacea Seek 21.</li>
+</ul>
+      </div>
+    </div>
+    <div class="act social">
+      <div class="act-label">Act II · Social · Cover stories, 6:30–7:00 a.m.</div>
+      <div class="act-card">
+        <h3>The DC 26 Check</h3>
+<ul>
+<li><strong>Cyrathul</strong> made three Deception checks in five minutes: 25, 28, 32. <strong>Zanthar</strong> 22.</li>
+<li><strong>Group check at DC 26</strong>: Zanthar <strong>Deception 30</strong>, Cyrathul <strong>Diplomacy 30</strong>, Panacea <strong>Diplomacy 27</strong>, Bai Feng <strong>Diplomacy 26</strong> exactly. All four succeeded. The GM posted Thievery at DC 26 as well, and nobody rolled it.</li>
+<li>Panacea and Zanthar each cast <strong>Message</strong> (500 ft).</li>
+<li><strong>Alpha’s first roll</strong>: Perception, nat 20 (32). Bai Feng 33, Cyrathul’s Seek 32, Zanthar Stealth 30.</li>
+</ul>
+      </div>
+    </div>
+    <div class="act combat">
+      <div class="act-label">Act III · Combat · In front of the manor</div>
+      <div class="act-card">
+        <h3>The Fumecrux</h3>
+<ul>
+<li><strong>Rounds 1–2 are missing</strong> from the log. By late Round 2 the Fumecrux was at 14/140. Zanthar was at 50, Bai Feng 82, Panacea 43.</li>
+<li><strong>Panacea</strong>: Battle Medicine on Zanthar (+21), then <strong>Vitality Lash</strong>, which left the Fumecrux at 2 HP.</li>
+<li><strong>Bai Feng</strong> began Round 3 <strong>grabbed and Slowed 1</strong>, almost certainly swallowed. An <strong>allied pixie’s arrow destroyed the Fumecrux</strong>, and he came out prone.</li>
+<li><strong>Bai Feng</strong>: Lay on Hands (+24), then a <strong>hero-pointed 38 crit for 61</strong> on the Line Infantry. He crit-saved a watchmage’s <strong>Command</strong> (38).</li>
+<li>The <strong>draxie’s dust</strong> put the troop to sleep. <strong>Cyrathul</strong>: jaws <strong>crit for 46</strong>, then claws for 22 and 21.</li>
+<li><strong>Alpha</strong>: Gouging Claw spellstrike <strong>crit</strong> (30 + 26 with bleed). The bleed left that watchmage at 4 HP, and her rapier killed it.</li>
+<li><strong>Zanthar’s</strong> thrown maul crit (24, prone) and <strong>Panacea’s</strong> Divine Lance crit (20) set up <strong>Alpha’s nat 20</strong> on the second watchmage. <strong>120 XP.</strong></li>
+</ul>
+      </div>
+    </div>
+    <div class="act explore">
+      <div class="act-label">Act IV · Exploration · Patching up and going deeper</div>
+      <div class="act-card">
+        <h3>The Quiet Between</h3>
+<ul>
+<li><strong>Bai Feng</strong>: No Scar but This twice (20, 18).</li>
+<li><strong>Panacea</strong>: Treat Wounds on Alpha (24) and <strong>Life Boost</strong> on her. Clover: <em>“Panacea you are the most powerful witch ive ever encountered thank you for your blessing.”</em></li>
+<li>Bai Feng moved two watchmages’ gear and a spellbook to the stash. Loot cards: an <strong>Hourglass Talisman</strong> (brass, black sand) and an <strong>everlight crystal</strong>.</li>
+<li>Everyone Sought. <strong>Alpha’s Sneak (29) beat the instillo’s Perception DC 26</strong>; Cyrathul Sneak 24; Zanthar Stealth 30.</li>
+</ul>
+      </div>
+    </div>
+    <div class="act combat">
+      <div class="act-label">Act V · Combat · Deeper in the manor</div>
+      <div class="act-card">
+        <h3>The Docent Devil</h3>
+<ul>
+<li><strong>Cyrathul’s Battle Cry</strong>: Demoralize <strong>crit (38)</strong>, and the instillo started at Frightened 2.</li>
+<li>It sealed <strong>Cyrathul</strong> in <strong>Containment</strong>. His hero-point reroll was a <strong>nat 1</strong>: 25 against DC 24, still a failure.</li>
+<li><strong>Cyrathul’s</strong> second hero point turned Exploit Vulnerability into a crit (34). He crit-saved its <strong>Laughing Fit</strong> (35).</li>
+<li><strong>Bai Feng</strong>: <strong>Raise the Walls</strong> for himself and Alpha. Round 2 crit for <strong>44</strong> (holy weakness).</li>
+<li><strong>Zanthar’s Lightning Bolt</strong>: 15 to the devil, and <strong>30 to Bai Feng</strong>, who was in the line. Clover: <em>“he ate that for breakfast.”</em></li>
+<li><strong>Bai Feng’s</strong> Round 3 crit: <strong>60. The instillo is dead.</strong> 32 XP. It dropped a +1 striking light mace, identified by Bai Feng’s Religion crit (33).</li>
+</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Combat Encounters</h2>
+  <div class="combat-box">
+    <h3>Encounter 1 — The Fumecrux</h3>
+    <div class="combat-meta">Extreme → Moderate · 4 rounds (1–2 not logged) · 120 XP</div>
+    <div class="combat-stats">
+      <div><div class="combat-stat-label">Enemies</div><div class="combat-stat-value"><strong>Draconic Fumecrux</strong> (level 9 undead: 140 HP, AC 27, Swallow Whole, Grab, Frightful Presence, boulder breath) · <strong>Line Infantry</strong> troop (level 6: 96 HP, AC 24, weak area/splash 5) · <strong>2 × Watchmage</strong> (~70 HP, AC 20–21)</div></div>
+      <div><div class="combat-stat-label">Allies</div><div class="combat-stat-value">The Fae: <strong>pixies</strong> (longbows) and a <strong>draxie</strong></div></div>
+      <div><div class="combat-stat-label">Kills</div><div class="combat-stat-value"><strong>Alpha 2</strong> (both watchmages) · <strong>an allied pixie</strong> (the Fumecrux, after Panacea’s Vitality Lash). The troop was down two segments when the fight ended.</div></div>
+      <div><div class="combat-stat-label">Hero points</div><div class="combat-stat-value">Bai Feng ×1 (4 → 19, crit)</div></div>
+    </div>
+    <p><strong>Rounds 1 and 2 aren’t in the log.</strong> By late Round 2: Fumecrux 14/140, Zanthar 50/88, Bai Feng 82/120, Panacea 43/80.</p>
+    <h4>Round 2 (end)</h4>
+<ul>
+<li><strong>Panacea</strong>: Battle Medicine on Zanthar (+21). <strong>Vitality Lash</strong>: the Fumecrux saved (32), took 12, and was left at <strong>2 HP</strong>.</li>
+</ul>
+    <h4>Round 3 — The Dragon Head Falls</h4>
+<ul>
+<li><strong>Bai Feng</strong> started the round Restrained, Grabbed, Immobilized, Off-Guard and <strong>Slowed 1</strong>, the conditions Swallow Whole applies.</li>
+<li><strong>Alpha</strong>: Spellstrike (Gouging Claw) on watchmage A, rapier <strong>crit (33)</strong> for 30, and Gouging Claw for <strong>26 with bleed</strong>.</li>
+<li><strong>Line Infantry</strong>: Bolt Salvo. Zanthar crit-saved (34); Panacea and Cyrathul saved and took 3 each.</li>
+<li><strong>Pixie</strong>: longbow hit (25 vs 25). <strong>The Fumecrux is destroyed.</strong> Its second arrow missed.</li>
+<li><strong>Bai Feng</strong>, free and prone: <strong>Lay on Hands</strong> on himself (+24). Strike on the infantry: nat 4 (23), <strong>hero point → nat 19, 38, crit for 61</strong>.</li>
+<li><strong>Watchmage B</strong>: <strong>Command</strong> on Bai Feng. He crit-saved (38).</li>
+<li><strong>Pixie</strong>: two arrows into watchmage B (6, 9; 18 applied), one miss.</li>
+<li><strong>Line Infantry</strong>: Clash of Steel. Bai Feng saved (28) and took 3.</li>
+<li><strong>Draxie</strong>: <strong>Draxie Dust</strong>. The troop failed its Will save (12 vs 19), unconscious and blinded.</li>
+<li><strong>Cyrathul</strong>: jaws <strong>crit (37) for 46</strong> (3 segments left), claw 22 (2 segments), claw 21.</li>
+<li><strong>Zanthar</strong>: Floating Flame on the troop, which also caught <strong>Cyrathul</strong> (saved, 6).</li>
+<li><strong>Pixie</strong>: three misses, then a shortsword hit for 9.</li>
+<li><strong>Zanthar</strong>: <strong>Hand of the Apprentice</strong> with his maul on watchmage B, <strong>crit (31) for 24</strong>; it failed its Fortitude save and fell prone.</li>
+<li><strong>Watchmage A</strong>: 10 bleed, down to <strong>4 HP</strong>. <strong>Alpha</strong>: rapier hit (30). <strong>Killed.</strong></li>
+<li><strong>Panacea</strong>: Battle Medicine on herself (+24). <strong>Divine Lance crit (30)</strong> for 20 on watchmage B, leaving it at 8.</li>
+</ul>
+    <h4>Round 4</h4>
+<ul>
+<li><strong>Alpha</strong>: rapier <strong>nat 20 (38)</strong>, flanking, for 27. <strong>Watchmage B killed.</strong> The GM ended the fight.</li>
+</ul>
+    <p style="color:var(--gold)"><strong>120 XP</strong></p>
+  </div>
+
+  <div class="combat-box">
+    <h3>Encounter 2 — The Instillo</h3>
+    <div class="combat-meta">Trivial (Foundry) · 3 rounds · 32 XP</div>
+    <div class="combat-stats">
+      <div><div class="combat-stat-label">Enemy</div><div class="combat-stat-value"><strong>Instillo</strong> (level 8 docent devil: 135 HP, AC 26, <strong>weak holy 8</strong>, resist physical 8, immune fire; Containment, Laughing Fit, Suggestion, Paralyze)</div></div>
+      <div><div class="combat-stat-label">Initiative</div><div class="combat-stat-value">Instillo 26 · Bai Feng 24 · Zanthar 21 · Alpha 21 · Panacea 16 · Cyrathul 14 (nat 1)</div></div>
+      <div><div class="combat-stat-label">Kills</div><div class="combat-stat-value"><strong>Bai Feng 1</strong></div></div>
+      <div><div class="combat-stat-label">Hero points</div><div class="combat-stat-value">Cyrathul ×2 (Containment save — nat 1 on the reroll; Exploit Vulnerability 4 → 5+10, crit)</div></div>
+    </div>
+    <p><strong>Opening.</strong> Alpha’s Sneak (29 vs DC 26) got her there undetected. <strong>Cyrathul’s Battle Cry</strong>: Demoralize <strong>crit (38)</strong>, Frightened 2.</p>
+    <h4>Round 1</h4>
+<ul>
+<li><strong>Instillo</strong>: <strong>Containment</strong> on Cyrathul. Reflex 18; hero point; reroll <strong>nat 1</strong>: 1 + 14 + 10 = 25 against DC 24, which the nat 1 dropped to a <strong>failure</strong>. He was sealed in.</li>
+<li><strong>Bai Feng</strong>: <strong>Raise the Walls</strong> (+1 AC and Reflex for him and Alpha), then a falcata hit (34).</li>
+<li><strong>Alpha</strong>: Spellstrike (Needle Darts) <strong>missed on a nat 2</strong>; Arcane Cascade.</li>
+<li><strong>Zanthar</strong>: Telekinetic Projectile. <strong>Panacea</strong>: Needle Darts. <strong>Cyrathul</strong>: jaws hit (34); Exploit Vulnerability 23 → <strong>hero point, crit (34)</strong>.</li>
+<li>None of this round’s damage reached the instillo’s HP. Its 62/135 later is exactly Round 2’s three hits.</li>
+</ul>
+    <h4>Round 2</h4>
+<ul>
+<li><strong>Instillo</strong>: <strong>Laughing Fit</strong> on Cyrathul. He crit-saved (35).</li>
+<li><strong>Cyrathul</strong>: tail hit (29) for 23.</li>
+<li><strong>Bai Feng</strong>: falcata <strong>crit (37), 44</strong>.</li>
+<li><strong>Alpha</strong>: <strong>Dimensional Assault</strong>, rapier hit, 6 after resistance; Shield cantrip.</li>
+<li><strong>Zanthar</strong>: <strong>Lightning Bolt</strong> (30). The instillo saved (15). <strong>Bai Feng was in the line, failed (19), and took 30.</strong></li>
+<li><strong>Panacea</strong>: Life Boost. <strong>Cyrathul</strong>: jaws hit (20, which doesn’t show on the devil’s HP), two claw misses.</li>
+</ul>
+    <h4>Round 3</h4>
+<ul>
+<li><strong>Bai Feng</strong>: falcata <strong>crit (37), 52 + 8 holy = 60</strong>. <strong>The instillo is dead.</strong></li>
+</ul>
+    <p style="color:var(--gold)"><strong>32 XP</strong></p>
+  </div>
+</section>
+
+<section>
+  <h2>Character Spotlight</h2>
+  <div class="log-warning">Roll log only, so these cover what the dice show. The roleplay is missing from the source.</div>
+  <div class="spotlight-grid">
+    <div class="spotlight s-baifeng">
+      <h4>Bai Feng · The Second Swing</h4>
+<ul>
+<li><strong>Killed the instillo</strong> with a 60-damage crit after a 44 crit the round before. His falcata is holy, and the devil was weak to holy.</li>
+<li>Came out of the Fumecrux prone, healed himself, and spent his one hero point on the next swing: <strong>4 → 19, a 38 crit for 61</strong>. In chat Clover had just written <em>“hey so bai feng is like stronggg.”</em></li>
+<li>Crit-saved a watchmage’s Command (38). Used Raise the Walls for himself and the new magus.</li>
+<li>Took Zanthar’s Lightning Bolt for 30 on the way to the devil.</li>
+<li>Matched the Kylix’s Deception DC exactly, and the falcata finished it. Made the group Diplomacy on the nose. Named the devil’s mace with a Religion crit.</li>
+</ul>
+    </div>
+    <div class="spotlight s-cyrathul">
+      <h4>Cyrathul · The Silver Tongue and the Jaws</h4>
+<ul>
+<li><strong>Ran the talking</strong>: Deception 25, 28, 32, and Diplomacy 30 on the group check.</li>
+<li>Crit the sleeping troop for <strong>46</strong> and took it down two segments in one turn.</li>
+<li><strong>Battle Cry crit</strong> on the devil, then the worst luck of the night: a hero-point reroll into a <strong>nat 1</strong> that sealed him in Containment. His second hero point became an Exploit Vulnerability crit. He crit-saved its Laughing Fit.</li>
+<li>Took 6 from Zanthar’s Floating Flame.</li>
+</ul>
+    </div>
+    <div class="spotlight s-panacea">
+      <h4>Panacea · The Party’s Medic</h4>
+<ul>
+<li>Her <strong>Vitality Lash took the Fumecrux from 14 to 2</strong>, setting up the pixie’s kill.</li>
+<li>Divine Lance <strong>crit</strong> for 20 on the prone watchmage.</li>
+<li>Did nearly all the healing: Battle Medicine (21, 24), Treat Wounds on Alpha, and two Life Boosts.</li>
+<li>Diplomacy 27 on the group check. Told the new player about Serrafina: <em>“yes she is a two headed human.”</em></li>
+</ul>
+    </div>
+    <div class="spotlight s-zanthar">
+      <h4>Zanthar Melodune III · The Collector</h4>
+<ul>
+<li>Took <strong>two more spellbooks</strong>, including the Demonologist’s <em>Fiendish Hypotheses and Protections from Same</em>.</li>
+<li><strong>Deception 30</strong> on the group check; Stealth 29 and 30.</li>
+<li>Thrown-maul <strong>crit</strong> on watchmage B (24, prone). Floating Flame on the troop. Crit-saved the Bolt Salvo.</li>
+<li>His Lightning Bolt hit the devil for 15, and Bai Feng for 30.</li>
+</ul>
+    </div>
+    <div class="spotlight s-alpha">
+      <h4>Alpha · Two Watchmages <em>(new)</em></h4>
+<ul>
+<li><strong>First session.</strong> An elf magus with a rapier and Arcane Cascade.</li>
+<li><strong>Gouging Claw spellstrike crit</strong> for 30 + 26 with bleed. The bleed left the first watchmage at 4 HP, and her rapier finished it.</li>
+<li><strong>A nat 20 killed the second watchmage</strong> and ended the fight.</li>
+<li>Sneaked past the instillo (29 vs 26) and opened that fight with Dimensional Assault.</li>
+<li>In chat (probably Clover): <em>“wait… why is there a dragon in the hellbreakers again???”</em></li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Loot</h2>
+  <div class="loot-grid">
+    <div class="loot-item magical"><div class="loot-name"><strong>Watchmage’s spellbook</strong></div><div class="loot-source">S30’s Watchmage</div><div class="loot-note">Zanthar.</div></div>
+    <div class="loot-item magical"><div class="loot-name"><strong><em>Fiendish Hypotheses and Protections from Same</em></strong></div><div class="loot-source">The Demonologist</div><div class="loot-note">Spellbook. Zanthar.</div></div>
+    <div class="loot-item"><div class="loot-name">Half plate</div><div class="loot-source">A Zealot of Asmodeus</div><div class="loot-note">Party stash.</div></div>
+    <div class="loot-item"><div class="loot-name">Unusual Longspear</div><div class="loot-source">The Demonologist</div><div class="loot-note">Card shown at the top of the log.</div></div>
+    <div class="loot-item magical"><div class="loot-name"><strong>Two watchmages’ kit</strong></div><div class="loot-source">Encounter 1</div><div class="loot-note">A spellbook, 2 × leather armor, shortbows, 20 arrows. Party stash.</div></div>
+    <div class="loot-item magical"><div class="loot-name"><strong>Hourglass Talisman</strong></div><div class="loot-source">—</div><div class="loot-note">A small brass hourglass of black sand. Not identified in the log.</div></div>
+    <div class="loot-item magical"><div class="loot-name"><strong>Everlight crystal</strong></div><div class="loot-source">—</div><div class="loot-note">Shown by Bai Feng.</div></div>
+    <div class="loot-item magical"><div class="loot-name"><strong>+1 striking light mace</strong></div><div class="loot-source">The instillo</div><div class="loot-note">Identified with Bai Feng’s Religion crit (33).</div></div>
+  </div>
+  <div class="xp-banner">Experience · 120 the Fumecrux · 32 the instillo = <strong>152 XP each</strong> (logged)</div>
+</section>
+
+<section>
+  <h2>Memorable Quotes</h2>
+  <div class="log-warning">Roll log only. These are the only words in it, all typed in Foundry chat.</div>
+  <blockquote><strong>Clover</strong> <em>(chat)</em>: “hey so bai feng is like stronggg”
+    <span class="attribution">Seconds before Bai Feng’s hero-pointed 38 crit for 61</span></blockquote>
+  <blockquote><strong>Clover</strong> <em>(chat)</em>: “wait ,… why is there a dragon in the hellbreakers again???!?!?” — <strong>Bai Feng</strong> <em>(Pax)</em>: “the dragon got bored”
+    <span class="attribution">Round 3 of the Fumecrux fight</span></blockquote>
+  <blockquote><strong>Clover</strong>: “did panacea say her familiar is a human&gt;!” — <strong>Bog Witch</strong>: “yes she is a two headed human” — <strong>Clover</strong>: “i didnt know they come in those shapes”
+    <span class="attribution">Serrafina, introduced</span></blockquote>
+  <blockquote><strong>Clover</strong>: “Panacea you are the most powerful witch ive ever encountered thank you for your blessing” — <strong>Bog Witch</strong>: “&lt;3&lt;3”
+    <span class="attribution">After Panacea’s Treat Wounds on Alpha</span></blockquote>
+  <blockquote><strong>Clover</strong>: “he ate that for breakfast”
+    <span class="attribution">A minute after Zanthar’s Lightning Bolt went through Bai Feng for 30</span></blockquote>
+</section>
+
+<section>
+  <h2>Open Threads</h2>
+  <div class="threads">
+<ul>
+<li><strong>Sephone Haugini</strong> still hasn’t been seen. Her book said <em>“Saringallow”</em> for the 16th — tomorrow.</li>
+<li><strong>The instillo</strong>: a devil that teaches conquered peoples to be ashamed of where they come from, in a diabolist’s manor where a hellish summoning was being worked on. Who brought it, and was it alone?</li>
+<li><strong>The Kylix</strong> is dead. What it said under questioning isn’t in the log.</li>
+<li><strong>The camp</strong>: the Fumecrux, the infantry and two watchmages are gone. The ~50 tents aren’t accounted for. The Fae fought for the party.</li>
+<li><strong>Alpha</strong>: who she is and how she joined the League isn’t in the log.</li>
+<li><strong>The Hourglass Talisman</strong>: unidentified.</li>
+<li><strong>Alceo</strong>: the armies reach High Fort around 18 Pharast.</li>
+<li><strong>Schedule</strong>: no game the weekend after Thanksgiving.</li>
+</ul>
+  </div>
+</section>
+
+<section class="pax-notes">
+  <h2>Pax’s Notes — Bai Feng’s Journal</h2>
+  <p class="pax-intro">Private notes, observations, and things to think about. Pax’s notes only — not shared with the rest of the party.</p>
+  <h3>What Bai Feng did this session</h3>
+<ul>
+<li>Read the <strong>Kylix</strong>. Barely. Then it died on my blade.</li>
+<li>The DC 26 group check: Diplomacy 26. Enough.</li>
+<li>Inside the dragon-head thing, grabbed and slowed. A pixie’s arrow ended it. Not mine.</li>
+<li>Laid hands on myself. Then the troop: <strong>61</strong>.</li>
+<li>Shrugged off the watchmage’s Command.</li>
+<li>Raised the walls for Alpha.</li>
+<li>Devil: <strong>44</strong>, then <strong>60</strong>. Holy edge. It didn’t get a fourth round.</li>
+<li>Took Zanthar’s lightning for 30. He’ll hear about it.</li>
+<li>Named the devil’s mace.</li>
+</ul>
+  <h3>Things Bai Feng knows that the party does not</h3>
+<ul>
+<li>Nothing the log shows.</li>
+</ul>
+  <h3>What Bai Feng is thinking about</h3>
+<ul>
+<li>The new one, <strong>Alpha</strong>: fast, quiet, kills casters. Shield her with the walls and she does the rest.</li>
+<li>Lightning comes in lines. Stand off the line.</li>
+<li>Devils and holy steel. Keep the falcata on them.</li>
+</ul>
+  <h3>Open questions for next session</h3>
+<ul>
+<li>Where is <strong>Sephone</strong>? Saringallow is tomorrow.</li>
+<li>Why was a devil teacher here, and what was it teaching?</li>
+<li>What does the hourglass do?</li>
+<li>The camp. How many are left?</li>
+</ul>
+</section>
+
+</div>
+
+<style>
+.pax-notes { background: #3a2a30; border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 6px; padding: 26px 30px; box-shadow: inset 0 0 32px var(--gold-glow), 0 4px 20px #00000040; }
+.pax-notes h2 { border-bottom: none; padding-bottom: 0; margin-bottom: 18px; }
+.pax-notes .pax-intro { color: var(--text-dim); border-bottom: 1px dashed var(--border-bright); padding-bottom: 14px; margin-bottom: 18px; }
+.pax-notes h3 { color: var(--amber); margin-top: 22px; }
+.pax-notes h3:first-of-type { margin-top: 0; }
+.pax-notes ul { margin-left: 20px; }
+.pax-notes li { color: var(--text); }
+.char-alpha { border-left-color: var(--gold); }
+.spotlight.s-alpha { border-left-color: var(--gold); }
+code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; color: var(--amber); background: #160f12; padding: 1px 5px; border-radius: 3px; }
+</style>
+</body>
+</html>
