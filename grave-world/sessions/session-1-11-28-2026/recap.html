@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 1 — The Station in the Seam</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+
+:root {
+  --bg-deep: #0b0f17;
+  --bg-card: #141b27;
+  --bg-card-hover: #1c2535;
+  --border: #2a3548;
+  --border-bright: #3c4a62;
+  --text: #e2e8f2;
+  --text-dim: #9aa8bd;
+  --text-bright: #f6f9ff;
+  --shadow: #8c5ce0;
+  --shadow-bright: #a07cf0;
+  --shadow-glow: #8c5ce030;
+  --gold: #e8b84c;
+  --gold-dim: #b08a30;
+  --gold-glow: #e8b84c28;
+  --blood: #e0505c;
+  --blood-glow: #e0505c24;
+  --silver: #a8b8cc;
+  --silver-glow: #a8b8cc22;
+  --teal: #38c8e8;
+  --teal-glow: #38c8e822;
+  --ember: #e8803c;
+  --ember-glow: #e8803c22;
+  --jade: #4cc08a;
+  --jade-glow: #4cc08a22;
+  --azure: #4c8ee8;
+  --azure-glow: #4c8ee822;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 15% 10%, #38c8e814 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 85%, #8c5ce014 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, #1a223210 0%, transparent 60%);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 95%, #8c5ce012 0%, transparent 45%),
+    radial-gradient(ellipse at 75% 5%, #38c8e812 0%, transparent 50%);
+  animation: shadow-pulse 12s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes shadow-pulse {
+  0%   { opacity: 0.4; }
+  100% { opacity: 0.8; }
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 60px 28px 120px;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 64px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.header::before {
+  content: '✦';
+  display: block;
+  color: var(--teal);
+  font-size: 20px;
+  margin-bottom: 14px;
+  text-shadow: 0 0 16px var(--teal-glow);
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 5.5vw, 46px);
+  line-height: 1.2;
+  color: var(--text-bright);
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 24px #38c8e818;
+}
+
+.subtitle {
+  font-size: 17px;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 22px;
+  letter-spacing: 0.4px;
+  font-style: italic;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.meta-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 4px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--text-bright);
+  margin: 56px 0 24px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 0.3px;
+}
+
+h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--gold);
+  margin: 28px 0 14px;
+}
+
+h4 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-bright);
+  margin: 20px 0 10px;
+}
+
+p { margin-bottom: 12px; }
+ul { padding-left: 24px; margin-bottom: 14px; }
+li { margin-bottom: 8px; }
+
+.composition-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.comp-seg { height: 100%; }
+.comp-combat { background: var(--blood); }
+.comp-rp { background: var(--azure); }
+.comp-explore { background: var(--jade); }
+.comp-social { background: var(--gold); }
+.comp-loot { background: var(--ember); }
+
+.composition-legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  font-size: 11px;
+  color: var(--text-dim);
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.party-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.char-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  border-left: 3px solid var(--shadow);
+}
+
+.char-darmacius { border-left-color: var(--shadow-bright); }
+.char-aigis { border-left-color: var(--teal); }
+.char-vax { border-left-color: var(--jade); }
+.char-kez { border-left-color: var(--gold); }
+.char-hudat { border-left-color: var(--ember); }
+
+.char-name { font-weight: 600; color: var(--text-bright); font-size: 15px; }
+.char-class { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
+.char-player { font-size: 11px; color: var(--text-dim); margin-top: 4px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
+
+.summary {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 40px;
+}
+
+.summary p { color: var(--text); }
+
+.timeline {
+  border-left: 2px solid var(--border);
+  padding-left: 0;
+  margin-left: 20px;
+  margin-bottom: 40px;
+}
+
+.act {
+  position: relative;
+  margin-bottom: 32px;
+  padding-left: 32px;
+}
+
+.act::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--bg-deep);
+}
+
+.act.combat::before { background: var(--blood); border-color: var(--blood); }
+.act.rp::before { background: var(--azure); border-color: var(--azure); }
+.act.explore::before { background: var(--jade); border-color: var(--jade); }
+.act.social::before { background: var(--gold); border-color: var(--gold); }
+.act.mystery::before { background: var(--shadow); border-color: var(--shadow); }
+
+.act-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.act-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.act-card h3 { margin-top: 0; }
+
+.combat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blood);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.combat-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.spotlight-grid { margin-bottom: 40px; }
+
+.spotlight {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-left: 3px solid var(--shadow);
+}
+
+.s-darmacius { border-left-color: var(--shadow-bright); }
+.s-aigis { border-left-color: var(--teal); }
+.s-vax { border-left-color: var(--jade); }
+.s-kez { border-left-color: var(--gold); }
+.s-hudat { border-left-color: var(--ember); }
+
+.loot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.loot-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.loot-item.magical { border-left: 3px solid var(--gold); }
+
+.loot-name { font-weight: 600; color: var(--text-bright); font-size: 14px; }
+.loot-source { font-size: 11px; color: var(--text-dim); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+.loot-note { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+.xp-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}
+.xp-banner strong { color: var(--gold); }
+
+blockquote {
+  border-left: 3px solid var(--shadow);
+  margin: 16px 0;
+  padding: 12px 20px;
+  background: var(--bg-card);
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text);
+}
+
+blockquote strong { color: var(--gold); font-style: normal; }
+
+.attribution {
+  display: block;
+  font-size: 12px;
+  color: var(--text-dim);
+  font-style: normal;
+  margin-top: 6px;
+}
+
+.threads ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.threads li {
+  padding-left: 24px;
+  position: relative;
+}
+
+.threads li::before {
+  content: '➤';
+  position: absolute;
+  left: 0;
+  color: var(--blood);
+}
+
+.cliffhanger {
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 28px;
+  text-align: center;
+  margin-top: 40px;
+  background: linear-gradient(135deg, var(--bg-card) 0%, #1a1a12 100%);
+}
+
+.cliffhanger .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.cliffhanger p { color: var(--text); margin: 12px 0; }
+
+.cliffhanger .big-line {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(18px, 4vw, 28px);
+  color: var(--gold);
+  margin: 16px 0;
+  letter-spacing: 4px;
+}
+
+.cliffhanger .speaker {
+  font-size: 12px;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.combat-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px 20px;
+  background: #0e1420;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin: 14px 0 18px;
+}
+.combat-stats > div { display: flex; flex-direction: column; gap: 2px; }
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-dim);
+}
+.stat-value { font-size: 14px; color: var(--text-bright); font-weight: 500; line-height: 1.45; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<header class="header">
+  <h1>The Station in the Seam</h1>
+  <div class="subtitle">Session 1 · A dwarven mining contract, a ship from the Free Captains, an asteroid that was sealed shut on purpose, and elebrian dead whispering a lost world's name</div>
+  <div class="meta-row">
+    <span class="meta-pill">2026-11-28</span>
+    <span class="meta-pill">Starfinder 2e</span>
+    <span class="meta-pill">3h 45m (incl. session zero)</span>
+    <span class="meta-pill">Absalom Station → the Diaspora</span>
+    <span class="meta-pill">Level 1</span>
+    <span class="meta-pill">5 PCs</span>
+    <span class="meta-pill">3 fights · 3 wins</span>
+  </div>
+</header>
+
+<div class="composition-bar">
+  <div class="comp-seg comp-social" style="flex:27"></div>
+  <div class="comp-seg comp-rp" style="flex:20"></div>
+  <div class="comp-seg comp-explore" style="flex:23"></div>
+  <div class="comp-seg comp-combat" style="flex:26"></div>
+  <div class="comp-seg comp-loot" style="flex:4"></div>
+</div>
+<div class="composition-legend">
+  <span><span class="legend-dot comp-social"></span>Session zero · rules, intros</span>
+  <span><span class="legend-dot comp-rp"></span>Amazi, the boardroom, the Drift</span>
+  <span><span class="legend-dot comp-explore"></span>The Diaspora run, the station</span>
+  <span><span class="legend-dot comp-combat"></span>Rats, scamps, zombies</span>
+  <span><span class="legend-dot comp-loot"></span>Credits, grenades, pistols</span>
+</div>
+
+<h2>The Crew of the Nova Rush</h2>
+<div class="party-grid">
+  <div class="char-card char-darmacius">
+    <div class="char-name">Darmacius</div>
+    <div class="char-class">Elebrian (Gap-touched) Witchwarper · Analyst</div>
+    <div class="char-player">Pax · magic officer · "My people."</div>
+  </div>
+  <div class="char-card char-kez">
+    <div class="char-name">Kez</div>
+    <div class="char-class">Vlaka (Cyborg) Envoy · Infosphere Director</div>
+    <div class="char-player">Anna · captain · "Get 'em, boys!"</div>
+  </div>
+  <div class="char-card char-aigis">
+    <div class="char-name">AIGIS-7 &amp; T.U.R.R.E.T</div>
+    <div class="char-class">Android (Networked) Mechanic</div>
+    <div class="char-player">Sam · engineer · 3 kills</div>
+  </div>
+  <div class="char-card char-vax">
+    <div class="char-name">Vax Vinsmoke</div>
+    <div class="char-class">Ysoki (Tunnel Rat) Mystic · Healing</div>
+    <div class="char-player">Kelsie · pilot · "I got this guys, watch this"</div>
+  </div>
+  <div class="char-card char-hudat">
+    <div class="char-name">HuDat</div>
+    <div class="char-class">Skittermander (Gap-touched) Operative · Sniper</div>
+    <div class="char-player">Jesse · gunner · 3 kills</div>
+  </div>
+</div>
+
+<h2>Session Zero</h2>
+<div class="summary">
+<p><strong>The campaign.</strong> It runs levels 1 to 20: <em>Guilt of the Grave World</em> for levels 1–5, then <em>Secrets of the Swarm</em>, then homebrew stand-alone adventures with planet-hopping. Sessions are weekly on Saturdays at 11 a.m. Pacific, 3.5 to 4.5 hours aiming for 4, with a break around the two-hour mark. Cody expects 35 to 45 sessions, has run Grave World to completion "a couple times," and plans a level about every two sessions through the APs. Most of the table came straight from his <strong>Revenge of the Runelords</strong>, which "we just finished up last week." Stalwart's player stepped away the day before, so the party is five for now.</p>
+<p><strong>Content.</strong> Bugs, blood and gore will feature heavily, along with acts by some factions that are genocidal or terroristic. Animal suffering isn't dwelt on, and there's no on-screen violence against children. The hard lines are no sexual violence, and the PCs will never be asked to take part in torture. Romance is fine with consent, with a fade to black.</p>
+<p><strong>Homebrew.</strong> Rings of magic might for casters from level 5. An 8-hour rest restores everything. Weapons are drawn and reactions are ready at the start of combat unless you're ambushed. <strong>Epic hero points: 3 per session.</strong> You don't drop held items when knocked unconscious. Persistent effects end after combat. Specific items can have their runes or upgrades swapped. Uncommon items count as +5 levels and rare items +10. Champion, Exemplar and Guardian dedications, giant-instinct barbarian and <em>Garden of Healing</em> are restricted.</p>
+<p><strong>The way in.</strong> The party came in as freelancers with friends in the Free Captains: <em>"We just happen to know pirates. We're pirate adjacent."</em></p>
+</div>
+
+<h2>Session Summary</h2>
+<div class="summary">
+<p><strong>A job from the dwarves.</strong> The party's Free Captains friends introduced them to <strong>Amazi</strong>, a mutual friend of Ulrikka Clanholdings: a teal skittermander with a swoop of crimson fur who never gets off their comm unit. Over pastries at <strong>Rosenarte</strong> in Drifter's End (Kez ordered two once she heard Amazi was paying), Amazi set them up with <strong>Ulrikka Clanholdings</strong>, the dwarf-run mining conglomerate. One of its probes picked up a strange signal from an asteroid deep in the <strong>Diaspora</strong>. On the tram to <strong>Blue Rise Tower</strong> in <strong>Jatembe Park</strong>, Kez slotted Mining Lore into her cyborg Skill Download, ran Open-Source Research on the company, picked out the vice president <strong>Belenzi Shadraz</strong> as the negotiator and Sized her Up. She also set up a private comm channel for the team. In the black-marble boardroom, Kez ran the meeting for the party while everyone else signed the NDAs. AIGIS flipped to the last page, Darmacius read every word and signed without caring, and Vax watched Kez read it, then signed. The signal is <strong>a single line of corrupted Eoxian technomagical code repeating over and over</strong>. AIGIS got it sent to his comm and found it isn't unreadable so much as broken. Belenzi offered 600 credits for the party plus salvage rights. Kez countered with a thousand. Rebek Shadraz smiled at the nerve, kept the price "for now" and promised to reopen talks if the job proves bigger. Kez closed it out: <em>"And the cred sticks, please. Half up front."</em></p>
+<p><strong>The Nova Rush.</strong> The Free Captains have given the party a ship, the <strong>Nova Rush</strong>, run by a cheerful skittermander-faced ship AI called <strong>Captain Concierge</strong>. Its onboarding program sorted out the crew: <strong>Kez captain</strong>, <strong>AIGIS engineer</strong>, <strong>HuDat gunner</strong>, <strong>Darmacius magic officer</strong> (after a failed Arcana check: <em>"I haven't had enough coffee, but I'll handle it"</em>) and <strong>Vax pilot</strong>. Two days in the Drift followed. AIGIS decided the code is a fragment of some larger message. Darmacius organised his notes. HuDat stared out a porthole wondering whether "Eoxian" meant undead, and test-fired the guns. Kez lost herself in research and in chess played by breath and scent. Vax formed a <strong>Mystic Bond</strong> with everyone. HuDat had the ship swept for trackers, and it was clean.</p>
+<p><strong>Into the Diaspora.</strong> The run to the asteroid was a seven-stage starship skill challenge. The pre-flight pep talk fizzled (Darmacius: <em>"We are not calm at all… I feel disturbance"</em>), but AIGIS plotted the course, Vax dodged a rogue asteroid, and HuDat threaded the boulder field and shot a path through the debris cloud. The target turned out to be <strong>two asteroid halves fused along a seam</strong>, and Vax's critical Nature check cut a fissure into it. Inside the seam sat an old <strong>space station wedged between the halves</strong>. <strong>Darmacius and AIGIS both critically succeeded</strong> on reading it: a magical ritual had placed the halves above and below the station, deliberately leaving only the docking port visible, then fused them shut.</p>
+<p><strong>The station.</strong> Four <strong>scrap rats</strong> boiled out of the airlock and died in two rounds. In a briefing room full of seats with silver crowns hanging on the armrests, a flickering projector spat out three <strong>hardlight scamps</strong>, which also went down in two rounds. In three of the seats sat <strong>desiccated elebrian corpses wearing the crowns</strong> (Darmacius: <em>"My people."</em>). AIGIS identified the crowns as long-range telepathic links into the station's comms. Kez coaxed centuries-old footage out of the projector: elebrians, static, and one word repeated, <strong>IOVO</strong>. Everyone knew the name: <strong>one of the two planets whose destruction formed the Diaspora</strong>. Kez's research added that it was home to elebrians and sarcesians. The Gap erased it, and only a few very old necrovites remember. In the bunk room were three <strong>cybernetic zombies</strong>, enlarged-cranium dead with laser pistols fused where their hands should be. Darmacius's sustained quantum field gave him a free Recall Knowledge check that found their <strong>weaknesses to slashing and electricity</strong>, and the party's damage types swung to match: his Injury Echo <strong>cut one in half for 20</strong>, Vax's slashing Ricochet hit for 16, and AIGIS swapped T.U.R.R.E.T's head for a volt thrower and blew the last one apart.</p>
+</div>
+
+<h2>Timeline</h2>
+<div class="timeline">
+
+  <div class="act social">
+    <div class="act-label">Act I · Social · Absalom Station</div>
+    <div class="act-card">
+      <h3>"Lots of NDAs. Always lots of NDAs."</h3>
+      <ul>
+        <li><strong>Amazi</strong> meets the party at <strong>Rosenarte</strong> in Drifter's End and pays. Kez orders two pastries.</li>
+        <li>Advice on dwarves: blunt, offers up front, and Ulrikka wants to know who it's hiring. Darmacius: <em>"I don't usually like talking, but I guess that's just how it is in this world."</em></li>
+        <li><strong>HuDat</strong> checks the café for eavesdroppers and asks about secure comms. <strong>Kez</strong> sets up a team comm channel "in her head" (HuDat: <em>"Oh, you're a leader. Good. You take care of the details."</em>).</li>
+        <li>On the tram, Kez uses <strong>Skill Download</strong> (Mining Lore), <strong>Open-Source Research</strong> (18) and <strong>Size Up</strong> on <strong>Belenzi Shadraz</strong>. Ulrikka is dwarven-clan-run, based at <strong>Star Citadel Theodrain</strong>, and one of the more honourable Pact Worlds corporations. HuDat watches the crowds for tails.</li>
+        <li>Kez posts everything to the channel: <em>"I'm not a secretive information broker. I find out information and then pass it along."</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act rp">
+    <div class="act-label">Act II · Roleplay · Blue Rise Tower</div>
+    <div class="act-card">
+      <h3>"And the cred sticks, please. Half up front."</h3>
+      <ul>
+        <li>In the boardroom: <strong>Rebek</strong> and <strong>Belenzi Shadraz</strong> (the executives, husband and wife), <strong>Helmut Navdeep</strong> (a non-binary dwarf technician) and <strong>Watson Watskers</strong> (an orc lawyer in a red-and-purple suit).</li>
+        <li>Kez folds up her cane, sits without fuss, and asks for the NDAs in tactile form. <strong>AIGIS</strong> flips to the last page and signs; <strong>Darmacius</strong> reads all of it and signs; <strong>Vax</strong> watches Kez read it, then <em>"uh-huh, and I totally read it,"</em> and signs.</li>
+        <li><strong>The job</strong>: find the signal's source and contain anything hazardous. The signal is corrupted <strong>Eoxian technomagical code</strong>. AIGIS: <em>"Can you transfer me the code? I'd like to analyze it myself, personally."</em> His Computers 22 shows it's warped, not unreadable.</li>
+        <li><strong>The pay</strong>: 600 credits plus salvage rights. Kez counters with 1,000. Rebek smiles and keeps it at 600 "for now," with talks to reopen if the job grows. The deal comes with danger bonuses, supplies, and half up front.</li>
+        <li>300 credits split <strong>60 each</strong>. Shopping: Kez buys an arc pistol and batteries, and the party learns AIGIS can recharge any battery.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act explore">
+    <div class="act-label">Act III · Exploration · The Nova Rush &amp; the Drift</div>
+    <div class="act-card">
+      <h3>"I haven't had enough coffee, but I'll handle it"</h3>
+      <ul>
+        <li>The Free Captains' gift ship, with <strong>Captain Concierge</strong> as its AI. Onboarding checks assign <strong>Captain Kez</strong> (Intimidation 24), <strong>Engineer AIGIS</strong> (Crafting), <strong>Gunner HuDat</strong> (attack 24), <strong>Magic Officer Darmacius</strong> (a failed Arcana check, even rerolled) and <strong>Pilot Vax</strong> (<em>"I got this guys, watch this"</em>).</li>
+        <li>Two days in the Drift. AIGIS rebuilds the code as a broken piece of a larger message. Darmacius organises his notes and practises his magic. Kez's search shows the region is unexplored.</li>
+        <li>Kez and Darmacius play chess, Kez reading by breath and scent (Cody: <em>"Kez can smell when you do an en passant"</em>). Darmacius is the slow player.</li>
+        <li>Vax plays chess, shoots the guns with HuDat, goes over code with AIGIS, and forms a <strong>Mystic Bond</strong> with everyone.</li>
+        <li>HuDat: <em>"Let me explain something about paranoia. You should stop thinking I'm reasonable."</em> AIGIS sweeps the ship, and there are no trackers.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act explore">
+    <div class="act-label">Act IV · Exploration · The Diaspora</div>
+    <div class="act-card">
+      <h3>A seven-stage starship skill challenge</h3>
+      <ul>
+        <li><strong>Seat check</strong>: Kez's Diplomacy failed even with a reroll, and the crew is rattled (Darmacius: <em>"We are not calm at all."</em>).</li>
+        <li><strong>Astrogation</strong>: AIGIS succeeds with Physical Science. <strong>Rogue asteroid</strong>: Vax succeeds with Survival.</li>
+        <li><strong>Fancy flying</strong>: HuDat's Piloting gets them through by the skin of their teeth. <strong>Debris cloud</strong>: HuDat's shot clears the path.</li>
+        <li><strong>The seam</strong>: two asteroid halves fused together. Vax <strong>critically succeeds</strong> on Nature and cuts a fissure large enough for the ship.</li>
+        <li><strong>Surprise discovery</strong>: a station wedged between the halves. <strong>Darmacius (Arcana 25) and AIGIS (Physical Science, natural 20) critically succeed</strong>: a ritual placed and fused the halves around the station on purpose, leaving only the dock visible.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act combat">
+    <div class="act-label">Act V · Combat · The airlock</div>
+    <div class="act-card">
+      <h3>"Um, the new friends. Oh, yes. No, no, no. They're nasties."</h3>
+      <ul>
+        <li>Antique wheel-lock airlocks, standard gravity and air. Darmacius keeps Detect Magic up, and Kez scans for hazards: it's mechanical and untampered, and the signal is coming from the back of the station.</li>
+        <li>HuDat volunteers to open the door: <em>"I'll do it if we don't have a rush of volunteers."</em></li>
+        <li><strong>Four scrap rats.</strong> HuDat deletes A, Vax's Ricochet finishes B after Darmacius's Injury Echo, and Kez crits D for 16.</li>
+        <li>Darmacius's Debris Zone pins C in the middle of the party. It throws a frag grenade, and AIGIS's Pinpoint Shot ends it.</li>
+        <li>Loot: <strong>3 frag grenades</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act combat">
+    <div class="act-label">Act VI · Combat · The briefing room</div>
+    <div class="act-card">
+      <h3>"Really hates me, huh?"</h3>
+      <ul>
+        <li>Auditorium seats with silver crowns. AIGIS at the door: <em>"I can hear something, but I don't think it's alive. Or sentient, at least."</em></li>
+        <li>The projector flickers faster and faster and releases hardlight bats. Kez: <em>"I'm not seeing it, but I'm hearing something very strange."</em></li>
+        <li><strong>Three hardlight scamps.</strong> Kez's Digital Assessment, Darmacius's plasma-cannon Area Fire across two, and AIGIS fighting from greater cover behind T.U.R.R.E.T.</li>
+        <li>Scamp B beams Darmacius twice for 6 each. His Needle Darts burst it in a shower of hard light.</li>
+        <li>HuDat finishes C with Kez's +1; AIGIS's Pinpoint Shot finishes A.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act mystery">
+    <div class="act-label">Act VII · Mystery · The crowns &amp; the footage</div>
+    <div class="act-card">
+      <h3>IOVO</h3>
+      <ul>
+        <li>In three of the seats, <strong>desiccated elebrians</strong> still wearing the crowns. Darmacius: <em>"My people."</em></li>
+        <li>AIGIS: the crowns were long-range <strong>telepathic links</strong> into the station's comm system.</li>
+        <li>Kez gets the projector running (a reroll, 5 → 20): centuries-old footage of elebrians, heavy static, and one word, <strong>IOVO</strong>. Darmacius: <em>"Does any of us recognize that word?"</em></li>
+        <li><strong>Iovo</strong>: one of the two planets destroyed to form the Diaspora. Kez's research adds that it was a home of the elebrians and the sarcesians.</li>
+        <li>AIGIS asks how long ago: the <strong>Gap</strong> erased it, and only a few very old necrovites remember. Darmacius: <em>"Maybe we'll find out more as we go."</em></li>
+        <li>Darmacius is offered a hug, and the conversation turns into Vax and HuDat arguing about the Gap and getting lost in a joke about pi.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act combat">
+    <div class="act-label">Act VIII · Combat · The bunk room</div>
+    <div class="act-card">
+      <h3>"That is a chunky weakness"</h3>
+      <ul>
+        <li>Footsteps behind the door. Darmacius: <em>"Zombies! You guys want to step in? Nope. No one wants to step in."</em></li>
+        <li><strong>Three cybernetic zombies</strong>: enlarged craniums, machinery fused into the flesh, laser pistols for hands.</li>
+        <li>Darmacius's second free Recall Knowledge finds <strong>weaknesses to slashing and electricity</strong>, with Will the lowest save.</li>
+        <li>His slashing <strong>Injury Echo</strong> is critically failed: 20 damage, and zombie B is cut in half. Vax's slashing Ricochet hits for 16.</li>
+        <li>HuDat rerolls a natural 1 into a natural 19 for a critical 16. AIGIS swaps the turret to a <strong>volt thrower</strong> and lands a critical for 22 to finish it.</li>
+        <li>Loot: 3 laser pistols and 3 batteries. Kez hands one pistol to Vax: <em>"It's a little old, but… it's still got some fire in it."</em></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<h2>Combat Encounters</h2>
+
+<div class="combat-box">
+  <div class="combat-meta">Fight 1 · The Airlock · 4 × scrap rat (level −1, 10 HP, AC 14) · 2 rounds</div>
+  <div class="combat-stats">
+    <div><span class="stat-label">Initiative</span><span class="stat-value">Rat C 26 · Rat D 23 · Rat A 23 · Rat B 21 · AIGIS 20 · HuDat 17 · Darmacius 15 · Vax 15 · Kez 8</span></div>
+    <div><span class="stat-label">Kills</span><span class="stat-value">HuDat (A) · Vax (B) · AIGIS (C) · Kez (D)</span></div>
+    <div><span class="stat-label">Damage taken</span><span class="stat-value">HuDat 10 · Kez 6 · AIGIS 3 · Vax 3 · Darmacius 3</span></div>
+    <div><span class="stat-label">Hero points</span><span class="stat-value">AIGIS (chaingun, 4 → 4)</span></div>
+  </div>
+  <p><em>Kez's first click rolled a plain Computers check for 8, which Cody used. Her real initiative of 23 came in a moment later.</em></p>
+  <h4>Round 1 — "This one's fried"</h4>
+  <ul>
+    <li><strong>Rat C</strong> failed two Tumble Throughs against HuDat, then hit HuDat with its tail for 4.</li>
+    <li><strong>Rat D</strong> Tumbled through AIGIS on a natural 20 and missed Vax twice.</li>
+    <li><strong>Rat A</strong> failed two Tumble Throughs against HuDat and missed AIGIS. HuDat's Elusive Target fired by mistake; it was AIGIS who'd been attacked.</li>
+    <li><strong>Rat B</strong> Tumbled through AIGIS and <strong>crit Kez for 6</strong> (<em>"Always doing that to the vlaka"</em>).</li>
+    <li><strong>AIGIS</strong> deployed T.U.R.R.E.T and missed D, including the reroll. Recall Knowledge: beasts in metal shells, best save Reflex, worst Will, and <strong>they build frag grenades</strong>.</li>
+    <li><strong>HuDat</strong> Aimed and hit A for 5 and then 10. <strong>Rat A dead.</strong></li>
+    <li><strong>Darmacius</strong> cast Debris Zone (free Recall Knowledge: not mindless) and hit B with a piercing <strong>Injury Echo</strong> for 7.</li>
+    <li><strong>Vax</strong> used Transfer Vitality to heal Kez for 6, then Ricochet on B and D. B took 3. <strong>Rat B dead.</strong></li>
+    <li><strong>Kez</strong>: <em>"Get 'em, boys!"</em> A two-action Get 'Em and a <strong>laser critical for 16</strong>. <strong>Rat D dead.</strong> She readied an Aid for HuDat.</li>
+  </ul>
+  <h4>Round 2 — The grenade</h4>
+  <ul>
+    <li><strong>Rat C</strong> tried to Step back, but Darmacius pointed out you can't Step in difficult terrain. It pulled a frag grenade instead (Area Fire, DC 13). <strong>HuDat failed and took 6</strong>; AIGIS, Vax and Darmacius took 3 each. Darmacius cast <strong>Warp Probability</strong> on his save. The rat's tail missed HuDat.</li>
+    <li><strong>AIGIS</strong> used Modify for Pinpoint Shot (+INT damage) and hit C for 11. <strong>Rat C dead.</strong></li>
+  </ul>
+  <p><em>Afterwards</em>: Vax used a two-action Infusion on HuDat (+7, <em>"because ones are always possible"</em>), Refocused, then used a three-action Infusion on everyone (+1 each). Three frag grenades (Glitching 1) went to the stash.</p>
+</div>
+
+<div class="combat-box">
+  <div class="combat-meta">Fight 2 · The Briefing Room · 3 × hardlight scamp (16 HP, AC 15) · 2 rounds</div>
+  <div class="combat-stats">
+    <div><span class="stat-label">Initiative</span><span class="stat-value">Kez 22 · Scamp B 19 · HuDat 19 · Darmacius 17 · AIGIS 17 · Scamp C 16 · Vax 15 · Scamp A 7</span></div>
+    <div><span class="stat-label">Kills</span><span class="stat-value">HuDat (C) · Darmacius (B) · AIGIS (A)</span></div>
+    <div><span class="stat-label">Damage taken</span><span class="stat-value">Darmacius 12 · Vax 4 · Kez 2 · AIGIS 2 · HuDat 2</span></div>
+    <div><span class="stat-label">Hero points</span><span class="stat-value">AIGIS (chaingun, 2 → 1)</span></div>
+  </div>
+  <h4>Round 1 — Digital Assessment</h4>
+  <ul>
+    <li><strong>Kez</strong> used a two-action <strong>Digital Assessment</strong> (21: constructs with the tech trait, best save Reflex, worst Fortitude). Lead by Example hit C for 1 and gave the team <strong>+1 circumstance AC against C</strong>. C passed the DC 16 Fortitude tech save. She Strode back into the corridor.</li>
+    <li><strong>Scamp B</strong> beamed Darmacius for <strong>6 (max)</strong>; the second shot missed.</li>
+    <li><strong>HuDat</strong> Aimed at A and missed twice.</li>
+    <li><strong>Darmacius</strong> cast Debris Zone (free Recall Knowledge: they Freeze and cast Ricochet) and fired the <strong>plasma cannon (Area Fire)</strong>: <strong>7 to A and B</strong>, both of which failed.</li>
+    <li><strong>AIGIS</strong> deployed T.U.R.R.E.T as a <strong>Shielded Turret</strong> and took <strong>greater cover</strong> (AC 22). His chaingun missed, including the reroll.</li>
+    <li><strong>Scamp C</strong> cast Ricochet at Vax (4) and Kez (2).</li>
+    <li><strong>Vax</strong> used Transfer Vitality to heal Darmacius for 6, then Ricochet: 2 each to A and B.</li>
+    <li><strong>Scamp A</strong> missed AIGIS twice behind cover.</li>
+  </ul>
+  <h4>Round 2 — Hard light everywhere</h4>
+  <ul>
+    <li><strong>Kez</strong> used a two-action Get 'Em on C and hit it for <strong>6</strong>, then readied an Aid.</li>
+    <li><strong>Scamp B</strong> beamed Darmacius again for <strong>6</strong> (<em>"Really hates me, huh?"</em>), then used Ricochet on AIGIS and HuDat for 2 each.</li>
+    <li><strong>HuDat</strong> Aimed and hit C for 8, plus 1 from Kez's Get 'Em. <strong>Scamp C dead.</strong></li>
+    <li><strong>Darmacius</strong> cast <strong>Needle Darts</strong> on B for 8. <strong>Scamp B dead</strong>, in a shower of hard light.</li>
+    <li><strong>AIGIS</strong> used Pinpoint Shot on A for 10. <strong>Scamp A dead.</strong></li>
+  </ul>
+  <p><em>Afterwards</em>: Vitality Network healing (6 to Darmacius, 2 to AIGIS), a <strong>critical Treat Wounds</strong> on HuDat, a Refocus, then 2 to Kez and 6 to Vax himself. Everyone ended at full HP.</p>
+</div>
+
+<div class="combat-box">
+  <div class="combat-meta">Fight 3 · The Bunk Room · 3 × cybernetic zombie (40 HP, AC 12, weak to slashing &amp; electricity) · 3 rounds</div>
+  <div class="combat-stats">
+    <div><span class="stat-label">Initiative</span><span class="stat-value">HuDat 26 · Zombie C 19 · Zombie B 16 · AIGIS 15 · Kez 15 · Darmacius 10 · Vax 9 · Zombie A 8</span></div>
+    <div><span class="stat-label">Kills</span><span class="stat-value">HuDat (C) · Darmacius (B) · AIGIS (A)</span></div>
+    <div><span class="stat-label">Damage taken</span><span class="stat-value">HuDat 3 (healed the same round)</span></div>
+    <div><span class="stat-label">Hero points</span><span class="stat-value">Darmacius (init 7 → 10) · Vax (init 12 → 9) · HuDat (nat 1 → nat 19)</span></div>
+  </div>
+  <h4>Round 1 — "They're chunky"</h4>
+  <ul>
+    <li><strong>HuDat</strong> Aimed and hit C for 7; the MAP shot missed.</li>
+    <li><strong>Zombie C</strong> punched HuDat for 3. <strong>Zombie B</strong> shot at Vax twice and missed both, the second on a natural 1.</li>
+    <li><strong>AIGIS</strong> deployed the turret and hit C with the chaingun for <strong>8 (max)</strong>.</li>
+    <li><strong>Kez</strong> used a two-action Get 'Em on C and hit it for <strong>7</strong>, then readied an Aid.</li>
+    <li><strong>Darmacius</strong> cast Debris Zone (free Recall Knowledge: the tech trait only) and used <strong>Area Fire</strong> on B and C for 5 each.</li>
+    <li><strong>Vax</strong> used Transfer Vitality to heal HuDat for 3, then Ricochet: B took 2 and C took 4.</li>
+    <li><strong>Zombie A</strong> critically missed AIGIS, then hit T.U.R.R.E.T for 4, which hardness 5 absorbed.</li>
+  </ul>
+  <h4>Round 2 — The weakness</h4>
+  <ul>
+    <li><strong>HuDat</strong> hit C for 8 plus Kez's +1, exactly what it had left. <strong>Zombie C dead.</strong> (Cody: <em>"Every plus one matters."</em>)</li>
+    <li><strong>Zombie B</strong> punched at HuDat twice and missed. HuDat used <strong>Elusive Target</strong> to Step away.</li>
+    <li><strong>AIGIS</strong> used Modify and hit B for <strong>10</strong>. <strong>Kez</strong> used Get 'Em on B and hit it for 4.</li>
+    <li><strong>Darmacius</strong> sustained the field for a free Recall Knowledge: <strong>mindless, weak to slashing and electricity, Will the lowest save</strong>. He cast <strong>Injury Echo (slashing)</strong>, which B critically failed: 5 doubled plus the weakness, <strong>20 damage</strong>, and it's cut in half. <strong>Zombie B dead</strong>; its Self-Destruct caught no one.</li>
+    <li><strong>Vax</strong> used <strong>Ricochet (slashing)</strong> on A, which failed its save: 6 plus the weakness, <strong>16</strong> (<em>"That is a chunky weakness"</em>).</li>
+    <li><strong>Zombie A</strong> punched at Vax twice and missed both, the second on a natural 1.</li>
+  </ul>
+  <h4>Round 3 — Volt thrower</h4>
+  <ul>
+    <li><strong>HuDat</strong> rolled a natural 1, then rerolled it with a hero point to a natural 19: a <strong>critical for 16</strong>.</li>
+    <li><strong>AIGIS</strong> used Modify to swap the turret's head for an overcharged <strong>volt thrower</strong> and landed a <strong>critical for 22</strong>. <strong>Zombie A destroyed.</strong></li>
+  </ul>
+  <p style="color: var(--gold);">Kill tally: HuDat 3 · AIGIS 3 · Darmacius 2 · Kez 1 · Vax 1. No XP announced; Cody expects level 2 next session.</p>
+</div>
+
+<h2>Character Spotlight</h2>
+<div class="spotlight-grid">
+
+  <div class="spotlight s-darmacius">
+    <h4>Darmacius · the Analyst</h4>
+    <ul>
+      <li><strong>Here for the signal (the money is a bonus).</strong> <em>"I don't usually like talking, but I guess that's just how it is in this world."</em> He reads every word of the NDA, signs it without caring, and wants the information on the signal. On the pay: <em>"It's money. Money is good to me."</em> In the Drift he organises his notes and practises his magic.</li>
+      <li><strong>Read the station right.</strong> His Arcana critical success (25) is half of the session's biggest discovery: the asteroid was placed and fused around the station by a ritual, on purpose.</li>
+      <li><strong>Elebrians, everywhere.</strong> He recognises the corpses (<em>"My people."</em>) and points out elebrians in the footage. He pushes the thread (<em>"Does any of us recognize that word?"</em>) and, once the Gap is named as the reason nobody knows: <em>"Maybe we'll find out more as we go."</em></li>
+      <li><strong>The engine behind the zombie kill.</strong> He opened every fight with the quantum field and Debris Zone and took the Analyst field's free Recall Knowledge checks. They found the zombies' <strong>weaknesses to slashing and electricity</strong>, and then he cut one in half with a slashing Injury Echo for 20. Kez: <em>"Thanks for learning that."</em></li>
+      <li><strong>Combat</strong>: Area Fire across two scamps, the Needle Darts that burst scamp B, and the Debris Zone ruling that pinned the grenade rat. <strong>Kills: scamp B, zombie B.</strong> He took 12 from scamp B (<em>"Really hates me, huh?"</em>).</li>
+      <li><strong>Comedy</strong>: magic officer by default (<em>"I haven't had enough coffee, but I'll handle it… I need to boost my magic with coffee"</em>), a slow chess player, and at the bunk-room door: <em>"Zombies! You guys want to step in? Nope."</em></li>
+    </ul>
+  </div>
+
+  <div class="spotlight s-kez">
+    <h4>Kez · the Captain</h4>
+    <ul>
+      <li><strong>Ran the whole negotiation.</strong> She prepared on the tram with Skill Download, Open-Source Research and Size Up on the right executive. In the room she pressed on the danger (<em>"danger, of course, does come with a price"</em>), an expense account, the timeline, the upfront payment and a counter of 1,000. She came away with half up front, danger bonuses and the right to reopen talks, checked with the team on comms, and closed with <em>"And the cred sticks, please. Half up front."</em></li>
+      <li><strong>Information wants to be free.</strong> She runs the team comm channel, and every finding goes onto it: <em>"I'm not a secretive information broker. I find out information and then pass it along."</em> That includes the Ulrikka background, the unexplored region, the projector footage and Iovo.</li>
+      <li><strong>Playing a blind Vlaka with real texture.</strong> Her cane folds away, she asks for tactile NDAs, she "can almost smell the age" of the airlock, and she reads chess by breath and scent. Of the scamps: <em>"I'm not seeing it, but I'm hearing something very strange,"</em> and their Ricochet was <em>"which I didn't see, but I certainly felt."</em> Of the salvaged pistol: <em>"It's still got some fire in it."</em></li>
+      <li><strong>Combat</strong>: <em>"Get 'em, boys!"</em> A two-action Get 'Em nearly every turn, plus Digital Assessment against the scamps (+1 AC for the team). A <strong>critical for 16</strong> deleted rat D. Her +1 damage was exactly the last hit point on <strong>both scamp C and zombie C</strong>.</li>
+      <li><strong>Captain of the Nova Rush</strong> by Intimidation 24, and she signed off on the roster: <em>"I think it's a good team."</em></li>
+    </ul>
+  </div>
+
+  <div class="spotlight s-aigis">
+    <h4>AIGIS-7 · the Engineer</h4>
+    <ul>
+      <li><strong>Wants the code.</strong> He flips to the last page to sign, then: <em>"Can you transfer me the code? I'd like to analyze it myself, personally."</em> His Computers 22 established that it's corrupted rather than gibberish (he speaks Eoxian, but that isn't the problem), and he spent the Drift rebuilding it as a fragment of something larger.</li>
+      <li><strong>Natural 20 on the station.</strong> His Physical Science critical success matched Darmacius's on how the asteroid was sealed. He also plotted the astrogation course and swept the ship for trackers.</li>
+      <li><strong>The careful one at doors.</strong> <em>"I can hear something, but I don't think it's alive. Or sentient, at least."</em> At the next door: <em>"Good. Time for the breach team."</em> He worked out that the crowns were telepathic comm links.</li>
+      <li><strong>The archaeologist.</strong> From session zero: <em>"being with pirates has its benefits."</em> He asked the question that drew out the necrovite lore: <em>"Do we know exactly how long it's been since the planet was destroyed?"</em></li>
+      <li><strong>T.U.R.R.E.T.'s debut.</strong> Shielded Turret and greater cover, Modify for Pinpoint Shot, and in the last fight the turret head retracts and an overcharged stun gun comes out for a <strong>22-damage critical</strong> on the electricity weakness. <strong>Kills: rat C, scamp A, zombie A.</strong></li>
+      <li><strong>Helpful at the table</strong>: he read out Get 'Em's rules for Kez, explained Vitality Network refocusing to Vax, and offered to service Vax's salvaged pistol with his exocortex kit.</li>
+    </ul>
+  </div>
+
+  <div class="spotlight s-vax">
+    <h4>Vax Vinsmoke · the Pilot</h4>
+    <ul>
+      <li><strong>Bonded the crew.</strong> At the signing he copied Kez: <em>"uh-huh, and I totally read it,"</em> and signed. In the Drift: <em>"playing chess, shooting the guns with HuDat, going over code with AIGIS, just trying to make a mystic bond with everyone."</em> He knows everyone's HP, and he kept it topped up.</li>
+      <li><strong>Flew the Nova Rush.</strong> <em>"I got this guys, watch this."</em> He steered round the rogue asteroid and <strong>critically succeeded on Nature</strong> to cut into the seam, which is how the party got inside at all.</li>
+      <li><strong>The healer.</strong> Transfer Vitality on the same turn as a Ricochet (<em>"With healing and the same turn. That's pretty cool"</em>), Infusions between fights, and a <strong>critical Treat Wounds</strong>. Cody allows Treat Wounds plus Refocus for a Healing Mystic for now, and will monitor it.</li>
+      <li><strong>Combat</strong>: his Ricochet finished rat B, and he switched to slashing for a 16-damage zombie hit (<em>"That is a chunky weakness"</em>). <strong>Kill: rat B.</strong> Kez gave him a backup gun (<em>"This is really cool"</em>).</li>
+      <li><strong>The pitch</strong>: a bioluminescent blue ysoki <em>"here to heal the party and generally preach about the green in a nasally tone,"</em> looking for things of the natural world hanging on wherever he finds them.</li>
+    </ul>
+  </div>
+
+  <div class="spotlight s-hudat">
+    <h4>HuDat · the Gunner</h4>
+    <ul>
+      <li><strong>The healthy paranoid.</strong> HuDat scanned the café for eavesdroppers, asked about secure comms, and watched the tram crowds for tails. In the Drift: <em>"Let me explain something about paranoia. You should stop thinking I'm reasonable… I'm not saying I'm giving it back. I'm just saying, should we check for any stray signals?"</em></li>
+      <li><strong>The thinker at the porthole.</strong> They wondered whether "Eoxian" meant undead, and whether the signal predates the destruction of the planets that made the Diaspora. Two rooms later, the station was full of the dead.</li>
+      <li><strong>Cheery, and first through the door.</strong> A <em>"very cheery Skittermander,"</em> not Jesse's usual kind of character. Facing four mechanical rats: <em>"Oh, geez. I think this is my worst nightmare. Um, the new friends. Oh, yes. No, no, no. They're nasties."</em> In a party with no frontliner, HuDat volunteered to open the airlock.</li>
+      <li><strong>Combat</strong>: Aim on every turn. Two hits deleted rat A (<em>"This character apparently likes to just hit the number"</em>). A natural 1 rerolled into a natural 19 for a critical 16. Elusive Target got them out of reach. <strong>Kills: rat A, scamp C, zombie C.</strong></li>
+      <li><strong>Gunner of the Nova Rush</strong>, and their Piloting got the ship through the boulder field.</li>
+    </ul>
+  </div>
+
+</div>
+
+<h2>Loot &amp; Rewards</h2>
+<div class="loot-grid">
+  <div class="loot-item magical">
+    <div class="loot-name">The Nova Rush</div>
+    <div class="loot-source">The Free Captains</div>
+    <div class="loot-note">The party's own ship, with Captain Concierge, a skittermander-faced AI.</div>
+  </div>
+  <div class="loot-item">
+    <div class="loot-name">300 credits</div>
+    <div class="loot-source">Ulrikka Clanholdings · half up front</div>
+    <div class="loot-note">Split 60 each. The other 300 comes on completion, plus danger bonuses.</div>
+  </div>
+  <div class="loot-item">
+    <div class="loot-name">Salvage rights</div>
+    <div class="loot-source">The contract</div>
+    <div class="loot-note">Everything except the mining goods.</div>
+  </div>
+  <div class="loot-item">
+    <div class="loot-name">3 × frag grenade (commercial)</div>
+    <div class="loot-source">Scrap rat nest</div>
+    <div class="loot-note">Glitching 1. Party stash.</div>
+  </div>
+  <div class="loot-item">
+    <div class="loot-name">3 × laser pistol (integrated commercial)</div>
+    <div class="loot-source">Cybernetic zombies</div>
+    <div class="loot-note">One went to Vax as a backup gun.</div>
+  </div>
+  <div class="loot-item">
+    <div class="loot-name">3 × commercial battery</div>
+    <div class="loot-source">Cybernetic zombies</div>
+    <div class="loot-note">Vax took one.</div>
+  </div>
+</div>
+<div class="xp-banner">Experience · no XP announced · Cody expects <strong>level 2 next session</strong></div>
+
+<h2>Memorable Quotes</h2>
+
+<blockquote><strong>Darmacius:</strong> "I don't usually like talking, but I guess that's just how it is in this world."<span class="attribution">To Amazi, on hearing the job starts with an interview.</span></blockquote>
+<blockquote><strong>Darmacius:</strong> "I haven't had enough coffee, but I'll handle it."<span class="attribution">Assigned magic officer by the Nova Rush after failing the Arcana check.</span></blockquote>
+<blockquote><strong>Darmacius:</strong> "My people."<span class="attribution">On seeing the elebrian corpses in the briefing room.</span></blockquote>
+<blockquote><strong>Kez:</strong> "And the cred sticks, please. Half up front."<span class="attribution">Closing the deal with Ulrikka Clanholdings.</span></blockquote>
+<blockquote><strong>Kez:</strong> "I just want to make it clear, I'm not a secretive information broker. I find out information and then pass it along."<span class="attribution">After posting her tram research to the team channel.</span></blockquote>
+<blockquote><strong>Kez:</strong> "Get 'em, boys!"<span class="attribution">Her rallying call when she used Get 'Em on a scrap rat, and again on zombie C.</span></blockquote>
+<blockquote><strong>AIGIS-7:</strong> "Can you transfer me the code? I'd like to analyze it myself, personally."<span class="attribution">To Helmut Navdeep in the boardroom.</span></blockquote>
+<blockquote><strong>AIGIS-7:</strong> "I can hear something, but I don't think it's alive. Or sentient, at least."<span class="attribution">Listening at the briefing-room door.</span></blockquote>
+<blockquote><strong>Vax:</strong> "I got this guys, watch this."<span class="attribution">Taking the Nova Rush's controls for the Piloting check.</span></blockquote>
+<blockquote><strong>Vax:</strong> "That is a chunky weakness."<span class="attribution">After his slashing Ricochet hit a zombie for 16.</span></blockquote>
+<blockquote><strong>HuDat:</strong> "Let me explain something about paranoia. You should stop thinking I'm reasonable."<span class="attribution">Insisting the gifted ship be swept for trackers.</span></blockquote>
+<blockquote><strong>HuDat:</strong> "Oh, geez. I think this is my worst nightmare. Um, the new friends. Oh, yes. No, no, no. They're nasties. They're nasties."<span class="attribution">Their first turn against the scrap rats.</span></blockquote>
+<blockquote><strong>Cody (DM):</strong> "You know what they say about Pathfinder, every plus one matters."<span class="attribution">After Kez's +1 from Get 'Em was exactly zombie C's last hit point.</span></blockquote>
+
+<h2>Open Threads</h2>
+<div class="threads">
+  <ul>
+    <li><strong>The signal</strong>: corrupted Eoxian technomagical code, a fragment of a larger message, coming from the back of the station.</li>
+    <li><strong>Iovo</strong>: one of the two planets destroyed to form the Diaspora, home to elebrians and sarcesians, and erased by the Gap. The footage on this station repeats its name.</li>
+    <li><strong>Who sealed the station?</strong> A precise, powerful ritual placed and fused the asteroid halves to hide it.</li>
+    <li><strong>The crowns</strong>: long-range telepathic links into the station's comms, worn by the elebrian dead.</li>
+    <li><strong>The cybernetic zombies</strong>: enlarged-cranium dead fused with weapons and machinery, "not like cyborgs… almost as if they were unnaturally fused."</li>
+    <li><strong>The renegotiation</strong>: Rebek said talks reopen if the job proves more involved. With undead and a magically sealed station, it has.</li>
+    <li><strong>Star Citadel Theodrain</strong>: Ulrikka's Diaspora headquarters, where the party can report in or call for help.</li>
+    <li><strong>No frontliner</strong>: the whole party is ranged or backline (Kez: <em>"why do we want to be on the front lines?"</em>).</li>
+  </ul>
+</div>
+
+<div class="cliffhanger">
+  <span class="label">To be continued</span>
+  <p>The signal is still deeper in, at the back of a station someone sealed inside an asteroid, among the elebrian dead.</p>
+  <div class="big-line">IOVO</div>
+  <span class="speaker">The one word that survived the static</span>
+</div>
+
+<style>
+.pax-notes {
+  margin-top: 64px;
+  background: linear-gradient(135deg, #141b27 0%, #18142a 100%);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--shadow-bright);
+  border-radius: 8px;
+  padding: 28px;
+}
+.pax-notes h2 { margin-top: 0; border-bottom-color: var(--border); }
+.pax-notes .pax-intro {
+  font-style: italic;
+  color: var(--text-dim);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px dashed var(--border);
+}
+.pax-notes h3 { color: var(--gold); }
+.pax-notes li { color: var(--text); }
+</style>
+<section class="pax-notes">
+<h2>Pax's Notes — Darmacius's Journal</h2>
+<p class="pax-intro">Private notes, observations and things to think about. Pax's notes only, not shared with the rest of the party.</p>
+
+<h3>What Darmacius did this session</h3>
+<ul>
+  <li>Took the Ulrikka Clanholdings contract through Amazi (Free Captains). Read the whole NDA, then signed. Here for the signal.</li>
+  <li>Named <strong>magic officer</strong> of the Nova Rush after a failed Arcana check, even with a hero point.</li>
+  <li><strong>Critically succeeded</strong> (Arcana 25) on the asteroid: a ritual placed and fused the two halves around the station on purpose.</li>
+  <li>Detect Magic running through the station.</li>
+  <li>Ran the quantum field every fight: Debris Zone and free Recall Knowledge on every sustain. Learned the zombies are <strong>weak to slashing and electricity</strong>; the party switched damage types.</li>
+  <li><strong>Kills</strong>: hardlight scamp B (Needle Darts), cybernetic zombie B (slashing Injury Echo, critical failure, 20).</li>
+  <li>Spent hero points on the magic-officer Arcana check and on initiative against the zombies. Cast Warp Probability on the frag-grenade save.</li>
+  <li>Debris Zone ruling: enemies can't Step in it. That kept the grenade rat pinned in the middle of the party.</li>
+</ul>
+
+<h3>Things Darmacius knows that the party does not</h3>
+<ul>
+  <li>Nothing secret yet. Everything he learned went to the party.</li>
+  <li>What only he carries: he is <strong>Gap-touched</strong>, and an anomaly accident left him flickering. <strong>Iovo</strong>, an elebrian world the Gap erased, is now personal.</li>
+</ul>
+
+<h3>What Darmacius is thinking about</h3>
+<ul>
+  <li><strong>Iovo</strong> was an elebrian world, and the Gap erased it. He is Gap-touched, and he went through an anomaly that left him flickering. This station may hold the history the Gap took.</li>
+  <li>The crowns linked minds to the station's comms. Elebrians died wearing them.</li>
+  <li>The zombies had the same enlarged craniums as the elebrian corpses next door, fused with machines rather than built as cyborgs.</li>
+  <li>Scamp B targeted him twice for 12 in total. He's the backline caster with 16 HP, and the party has no one in front.</li>
+  <li>Free Recall Knowledge on every sustain found the zombies' weakness. It's worth keeping the field up the whole fight.</li>
+</ul>
+
+<h3>Open questions for next session</h3>
+<ul>
+  <li>What is the full message in the signal, and who is sending it?</li>
+  <li>Who performed the ritual that sealed the station, and when?</li>
+  <li>What were the crowns linking the elebrians <em>to</em>?</li>
+  <li>Do the few old necrovites who remember Iovo have anything to do with this place?</li>
+</ul>
+</section>
+
+</div>
+</body>
+</html>

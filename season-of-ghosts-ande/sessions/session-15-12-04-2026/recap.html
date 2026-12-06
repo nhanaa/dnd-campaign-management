@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 15 &mdash; The Blade That Severs</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+
+:root {
+  --bg-deep: #0f1418;
+  --bg-card: #171f26;
+  --bg-card-hover: #1f2832;
+  --border: #2a3540;
+  --border-bright: #3e4a58;
+  --text: #e2e8ee;
+  --text-dim: #a0a8b2;
+  --text-bright: #f0f4f8;
+  --crimson: #a82840;
+  --crimson-bright: #c83858;
+  --crimson-glow: #a8284030;
+  --cyan: #4a7088;
+  --cyan-bright: #6890a8;
+  --cyan-glow: #4a708824;
+  --lantern: #d4a050;
+  --lantern-dim: #a07838;
+  --lantern-glow: #d4a05024;
+  --amber: #e8be78;
+  --amber-glow: #e8be7822;
+  --violet: #7a5a98;
+  --violet-glow: #7a5a9822;
+  --jade: #5a8870;
+  --jade-glow: #5a887022;
+  --shadow: #46506a;
+  --shadow-glow: #46506a22;
+  --blood-orange: #c46838;
+  --blood-orange-glow: #c4683822;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 10% 5%, #4a708818 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 90%, #a8284018 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 60%, #1a232c14 0%, transparent 60%);
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 90%, #4a708814 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 10%, #a8284010 0%, transparent 50%);
+  animation: fog-breathe 12s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes fog-breathe {
+  0%   { opacity: 0.4; }
+  100% { opacity: 0.7; }
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 60px 28px 120px;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 64px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.header::before {
+  content: '\2740';
+  display: block;
+  color: var(--lantern);
+  font-size: 22px;
+  margin-bottom: 14px;
+  text-shadow: 0 0 16px var(--lantern-glow);
+}
+
+h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-weight: 700;
+  font-size: clamp(30px, 5.5vw, 48px);
+  line-height: 1.2;
+  color: var(--text-bright);
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 24px #4a708818;
+}
+
+.subtitle {
+  font-size: 17px;
+  color: var(--lantern);
+  font-weight: 500;
+  margin-bottom: 22px;
+  letter-spacing: 0.4px;
+  font-style: italic;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.meta-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 6px 13px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+}
+
+h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 21px;
+  color: var(--text-bright);
+  margin-bottom: 26px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+  position: relative;
+}
+
+h2::before { content: '\2740'; color: var(--lantern); margin-right: 10px; font-size: 14px; }
+
+h3 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; color: var(--text-bright); margin-bottom: 12px; letter-spacing: 0.3px; }
+h4 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 16px; color: var(--text-bright); margin-bottom: 10px; letter-spacing: 0.3px; }
+
+section { margin-bottom: 56px; }
+p { margin-bottom: 14px; color: var(--text); }
+ul { margin: 10px 0 18px 22px; }
+li { padding: 7px 0; color: var(--text); }
+strong { color: var(--text-bright); font-weight: 600; }
+em { color: var(--text-dim); font-style: italic; }
+
+.composition-bar { display: flex; height: 14px; border-radius: 3px; overflow: hidden; border: 1px solid var(--border); margin: 20px 0 14px; }
+.comp-seg { height: 100%; }
+.comp-rp { background: var(--violet); }
+.comp-combat { background: var(--crimson); }
+.comp-explore { background: var(--cyan); }
+.comp-social { background: var(--lantern); }
+.comp-mystery { background: var(--blood-orange); }
+
+.composition-legend { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.4px; }
+.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+.party-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.char-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--lantern-dim); border-radius: 6px; padding: 18px 20px; transition: all 0.2s ease; }
+.char-card:hover { background: var(--bg-card-hover); border-color: var(--border-bright); box-shadow: 0 4px 18px #00000060; }
+.char-name { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; color: var(--text-bright); margin-bottom: 3px; }
+.char-class { font-size: 13px; color: var(--text-dim); margin-bottom: 8px; }
+.char-player { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.2px; padding-top: 8px; border-top: 1px solid var(--border); }
+.char-zhen { border-left-color: var(--shadow); }
+.char-iryoku { border-left-color: var(--jade); }
+.char-kaelen { border-left-color: var(--cyan); }
+.char-kaoru { border-left-color: var(--violet); }
+.char-mujin { border-left-color: var(--blood-orange); }
+.char-card.absent { opacity: 0.6; }
+.char-absent-tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--crimson-bright); text-transform: uppercase; letter-spacing: 1.2px; margin-top: 4px; }
+
+.summary { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 28px 30px; box-shadow: 0 2px 16px #00000040; }
+.summary p { font-size: 16px; line-height: 1.75; }
+
+.timeline { position: relative; padding-left: 28px; border-left: 2px solid var(--border); }
+.act { position: relative; margin-bottom: 38px; }
+.act::before { content: ''; position: absolute; left: -36px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--lantern); box-shadow: 0 0 10px var(--lantern-glow); border: 2px solid var(--bg-deep); }
+.act.combat::before { background: var(--crimson); box-shadow: 0 0 10px var(--crimson-glow); }
+.act.rp::before { background: var(--violet); box-shadow: 0 0 10px var(--violet-glow); }
+.act.explore::before { background: var(--cyan); box-shadow: 0 0 10px var(--cyan-glow); }
+.act.social::before { background: var(--lantern); box-shadow: 0 0 10px var(--lantern-glow); }
+.act.mystery::before { background: var(--blood-orange); box-shadow: 0 0 10px var(--blood-orange-glow); }
+.act-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.6px; margin-bottom: 6px; }
+.act-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 20px 24px; }
+.act-card ul { margin-left: 18px; }
+
+.combat-box { background: linear-gradient(135deg, #171f26, #1c1a22); border: 1px solid var(--border); border-left: 3px solid var(--crimson); border-radius: 6px; padding: 22px 26px; margin: 20px 0; box-shadow: inset 0 0 24px var(--crimson-glow); }
+.combat-box h3 { color: var(--text-bright); }
+.combat-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dim); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: 1.2px; }
+.combat-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0 18px; padding: 14px 16px; background: #0a0e12; border: 1px solid var(--border); border-radius: 4px; }
+.combat-stat-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 4px; }
+.combat-stat-value { font-size: 14px; color: var(--text-bright); font-weight: 500; }
+
+.spotlight-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.spotlight { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--lantern-dim); border-radius: 6px; padding: 22px 26px; transition: all 0.2s ease; }
+.spotlight:hover { background: var(--bg-card-hover); border-color: var(--border-bright); box-shadow: 0 4px 18px #00000060; }
+.spotlight.s-zhen { border-left-color: var(--shadow); }
+.spotlight.s-iryoku { border-left-color: var(--jade); }
+.spotlight.s-kaelen { border-left-color: var(--cyan); }
+.spotlight.s-kaoru { border-left-color: var(--violet); }
+.spotlight.s-mujin { border-left-color: var(--blood-orange); }
+.spotlight h4 { font-size: 18px; }
+
+.loot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.loot-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; }
+.loot-item.magical { border-color: var(--lantern-dim); background: linear-gradient(135deg, #171f26, #20231a); box-shadow: inset 0 0 20px var(--lantern-glow); }
+.loot-name { font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
+.loot-item.magical .loot-name { color: var(--amber); }
+.loot-source { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 8px; }
+.loot-note { font-size: 13px; color: var(--text-dim); }
+
+.xp-banner { margin-top: 20px; padding: 14px 22px; background: var(--bg-card); border: 1px solid var(--lantern-dim); border-radius: 6px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--lantern); text-transform: uppercase; letter-spacing: 1.4px; box-shadow: 0 0 20px var(--lantern-glow); }
+.xp-banner strong { color: var(--amber); font-size: 16px; font-family: 'Inter', sans-serif; }
+
+blockquote { border-left: 3px solid var(--lantern-dim); background: #4a708808; padding: 16px 22px; margin: 14px 0; border-radius: 0 4px 4px 0; color: var(--text); font-style: italic; }
+blockquote strong { font-style: normal; }
+blockquote .attribution { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.4px; margin-top: 8px; font-style: normal; }
+
+.threads { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 24px 28px; }
+.threads ul { margin-left: 20px; list-style: none; padding-left: 0; }
+.threads li { position: relative; padding: 9px 0 9px 26px; }
+.threads li::before { content: '\2740'; position: absolute; left: 0; color: var(--crimson); font-size: 12px; top: 11px; }
+
+.cliffhanger { background: linear-gradient(135deg, #1c1014, #251018); border: 1px solid var(--crimson); border-left: 4px solid var(--crimson); border-radius: 6px; padding: 28px 30px; box-shadow: 0 0 40px var(--crimson-glow); position: relative; overflow: hidden; }
+.cliffhanger::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, #c4683810 0%, transparent 70%); pointer-events: none; }
+.cliffhanger .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--crimson-bright); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; display: block; }
+.cliffhanger p { color: var(--text); position: relative; z-index: 1; }
+.cliffhanger .big-line { font-family: 'Cinzel Decorative', serif; font-size: 22px; color: var(--text-bright); line-height: 1.4; margin: 18px 0 10px; display: block; text-shadow: 0 0 20px var(--crimson-glow); }
+.cliffhanger .speaker { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.4px; display: block; }
+</style>
+<style>
+.pax-notes {
+  background: #1f2832;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--lantern);
+  border-radius: 6px;
+  padding: 28px 30px;
+  box-shadow: inset 0 0 32px var(--lantern-glow), 0 4px 20px #00000060;
+}
+.pax-notes h2 { border-bottom-color: var(--lantern-dim); }
+.pax-notes h2::before { color: var(--lantern); }
+.pax-notes h3 { color: var(--amber); margin-top: 24px; }
+.pax-notes .pax-intro { color: var(--text-dim); font-style: italic; padding-bottom: 16px; border-bottom: 1px dashed var(--border); margin-bottom: 20px; }
+</style>
+
+</head>
+<body>
+<div class="container">
+
+<header class="header">
+  <h1>The Blade That Severs</h1>
+  <div class="subtitle">Season of Ghosts · Session 15 · Pharasma’s statue, the hell hounds’ cavern, Kaelen’s death and return, and Kugaptee’s grave</div>
+  <div class="meta-row">
+    <span class="meta-pill">2026-12-04</span>
+    <span class="meta-pill">Pathfinder 2e Remastered</span>
+    <span class="meta-pill">~3h 33m</span>
+    <span class="meta-pill">Fall · the Tan Sugi Monastery to Kugaptee’s grave · 7108 IC</span>
+    <span class="meta-pill">Level 6 · three encounters · 280 XP</span>
+  </div>
+</header>
+
+<div class="composition-bar">
+  <div class="comp-seg comp-combat" style="width:52%"></div>
+  <div class="comp-seg comp-mystery" style="width:14%"></div>
+  <div class="comp-seg comp-rp" style="width:14%"></div>
+  <div class="comp-seg comp-explore" style="width:12%"></div>
+  <div class="comp-seg comp-social" style="width:8%"></div>
+</div>
+<div class="composition-legend" style="margin-bottom:36px">
+  <span><span class="legend-dot" style="background:var(--crimson)"></span>Combat 52%</span>
+  <span><span class="legend-dot" style="background:var(--blood-orange)"></span>Death, Doom &amp; Lore 14%</span>
+  <span><span class="legend-dot" style="background:var(--violet)"></span>Recap &amp; Table Talk 14%</span>
+  <span><span class="legend-dot" style="background:var(--cyan)"></span>Exploration &amp; Loot 12%</span>
+  <span><span class="legend-dot" style="background:var(--lantern)"></span>Parley &amp; Rest 8%</span>
+</div>
+
+<h2>The Party</h2>
+<div class="party-grid">
+  <div class="char-card char-zhen">
+    <div class="char-name">Zhen Stillness</div>
+    <div class="char-class">Samsaran (Hungerseed) Animist 6 — Liturgist · Druid FA</div>
+    <div class="char-player">Pax</div>
+  </div>
+  <div class="char-card char-kaelen">
+    <div class="char-name">Kaelen Ashford</div>
+    <div class="char-class">Human Monk 6 — bo staff, Staff Acrobat; monk of Sangpotshi · <strong>doomed 1</strong></div>
+    <div class="char-player">cajun_code</div>
+  </div>
+  <div class="char-card char-kaoru">
+    <div class="char-name">Kaoru</div>
+    <div class="char-class">Kitsune Magus 6 — Aloof Firmament</div>
+    <div class="char-player">magus player</div>
+  </div>
+  <div class="char-card char-mujin">
+    <div class="char-name">Mu-Jin</div>
+    <div class="char-class">Witch 6 — Spinner of Threads (occult); familiar <strong>Weaver</strong></div>
+    <div class="char-player">snotierknave69</div>
+  </div>
+  <div class="char-card char-iryoku">
+    <div class="char-name">Iryoku-Yasha</div>
+    <div class="char-class">Yaksha Kineticist 6 (Wood/Fire)</div>
+    <div class="char-player">legendfather (Patrick)</div>
+  </div>
+</div>
+<p style="color:var(--text-dim);font-style:italic;margin-top:14px">The recording and the Foundry log both cover the whole session; combat numbers are from the log. The break picked up video-game audio, which has been cut. Pax missed Session 14 (the GM ran Zhen); the “Previously” box comes only from Mu-Jin’s recap. <strong>Xin Yue</strong>, <strong>Sojiruh</strong>, <strong>Ijda</strong> and <strong>The Chewer</strong> are spelled from Foundry.</p>
+
+<h2>Previously — Session 14</h2>
+<div class="summary">
+<p style="color:var(--text-dim);font-style:italic">Pax absent. From Mu-Jin’s recap at the start of this session.</p>
+<ul>
+  <li>At the base of <strong>the true Tan Sugi</strong>, over 100 feet tall: a Kurobozu variant with a blade, and an <strong>ogre spider</strong> 50 feet up the trunk asking for help destroying the tree. Refused. Iryoku and Kaoru whittled the spider down, <strong>Mu-Jin killed it with Force Barrage</strong>, Iryoku finished the monk.</li>
+  <li>Mu-Jin: the Tan Sugi <strong>dies within a few months</strong> if not cured; the illness may come from its roots.</li>
+  <li><strong>Kaelen spotted Pharasma’s statue head glowing blue 75 feet up the tree.</strong> Also a +1 striking ghost touch silver battle axe from its base.</li>
+  <li>Two <strong>Ijda</strong> in the left-wing library (headless, wicker-basket heads, broken katanas, red butterflies), Nindoru of forgetfulness. <strong>Kaelen nearly died; Zhen’s heal saved him.</strong> Zhen: <em>“I’m a day healer… My spirit was here with you guys.”</em></li>
+  <li>A haunt and <strong>a dozen paper monsters</strong> at the stone Tan Sugi statue; <strong>Mu-Jin disabled the haunt with a natural 20 on a reroll</strong>. Loot: a Spellguard Shield.</li>
+  <li><strong>Zhi Hui</strong> again: <strong>Kugaptee’s body is literally buried beneath the Tan Sugi.</strong> Mu-Jin: <em>“If the tree goes, Kugaptee becomes free, so we gotta go fix that.”</em> The traitor <strong>Xin Yue</strong> works below to free him.</li>
+  <li>In the southwest room, <strong>two Kurobozu beat Kaelen within an inch of his life</strong> before going down.</li>
+</ul>
+</div>
+
+<h2>Session Summary</h2>
+<div class="summary">
+<p>Mu-Jin gave the recap of the session Pax missed (the GM had run Zhen: <em>“It was either that or let Kaelen die”</em>), and the GM announced that <strong>encounters are now built for five players.</strong> The party came to the room where the <strong>headless statue of Pharasma</strong> sat bound in bloodstained, moldy ropes hung with bones and dried meat, and three <strong>Sojiruh</strong> were in front of it, distracted, praying. Mu-Jin: <em>“They chopped off its head and put bondage on the goddess. Okay, I get it.”</em> Iryoku’s Blazing Wave and Zhen’s Earth’s Bile went in before initiative. Three Nindoru that grew bone-and-wicker armor and screamed people’s own screams back at them went down, and Kaelen took the last one. Mu-Jin purified the statue, <strong>the head reattached itself</strong>, and the monastery came back to life: its trees healed, the weeds withered, the southern water ran clean, and <strong>the barrier over the way down faded</strong>. Zhi Hui told them what was left: go into Kugaptee’s grave and <strong>defeat Xin Yue</strong>. The Nindoru are weak to <strong>silver</strong>.</p>
+<p>After a long rest the party went down the stairs into a slaughterhouse, where a Kurobozu (Foundry: <strong>The Chewer</strong>) was playing fetch with three <strong>elite hell hounds</strong> and a well-chewed human skull. <em>“It’s rude to interrupt someone’s idle moments. Why are you here? Why should I not feed you to my pets?”</em> Iryoku: <em>“We’re here to purify the monastery. And because we’re going to destroy you and your pets.”</em> Zhen: <em>“We could’ve been friends.”</em> The monk and the hounds went straight for <strong>Kaelen</strong>. He went down, Zhen’s Heal brought him back up, and he went down again. Then the GM stopped and asked Kaelen’s player whether it made sense, for his story, for the hound to keep going after him. <strong>He said “Do it.”</strong> He stabilized on his last hero point, and a hound’s crit put him back to dying. Mu-Jin destroyed the monk, then proposed dragging Kaelen clear and walling him off with their bodies; Iryoku offered a Protector Tree. On Zhen’s turn, his critical Battle Medicine got Kaelen up to 14 HP instead. The last hound reached him anyway and <strong>tore out his throat. Kaelen died.</strong> The party finished the fight. Then a swirl of ghosts gathered around his body and <strong>he came back, fully revived and permanently doomed 1.</strong> The GM laid down the rule for the rest of the adventure: every death adds permanent doom, nothing removes it, and <strong>at doomed 4 the soul is shredded and the character is gone.</strong> Kaoru: <em>“In other words, you die, you die.”</em></p>
+<p>A false treasury (Sangpotshi monks build empty ones to teach that wealth means nothing; the corrupted monks filled it with what they took from their victims) gave up a +1 chain shirt and a Wand of Clear Mind, and the party divided the rare scrolls from S13’s library. The GM let Zhen put <strong>Life’s Fresh Bloom</strong> on his spell list from its scroll, and Zhen took the <strong>Sacred Nimbus</strong> scroll to cast in the fight. Then sixty feet down a winding stair, the roots of the Tan Sugi filled a cavern far too large for any tree, <em>“a supernatural manifestation of that ancient clash between Tan Sui Jing and Kugaptee,”</em> with fresh, warm blood dripping from them. <strong>Xin Yue</strong> was waiting by a pool of glowing blood with half a dozen Nindoru: <em>“I am Xin Yue, and I shall be the blade that severs you from the trap you know as the cycle of life and death.”</em> Zhi Hui appeared, poured herself into the roots, and the roots crushed every lesser Nindoru, leaving Xin Yue alone. She hit the party with Divine Wrath and healed herself twice with Harm. Kaelen, Kaoru, Iryoku and Zhen’s Sacred Nimbus wore her down (Iryoku, after her first spell: <em>“They didn’t get Kaelen. That’s the important part.”</em>), and <strong>Mu-Jin’s rank-3 Force Barrage killed her.</strong></p>
+<p>Then her body split open and she reincarnated, the crushed Nindoru rose again, and Kugaptee’s petrified fingers flexed in the walls. The GM called it <em>“the JRPG equivalent of the second phase.”</em> Kaelen, back from the dead, killed the reborn Xin Yue, and Zhen’s Moonlight Ray took the last of her Nindoru. As it fell, a towering shape of bloody mist and shadow (<strong>Kugaptee</strong>) rose from the cavern. The roots wrapped it and cut off its roar. <strong>Kugaptee’s grave is restored, the immediate threat to Willowshore is over, and the Tan Sugi stands healthy.</strong> The party levels up next session.</p>
+</div>
+
+<h2>Timeline</h2>
+<div class="timeline">
+
+  <div class="act rp">
+    <div class="act-label">Prologue · Recap &amp; Table Talk · 0:00–13:50</div>
+    <div class="act-card">
+      <h3>Encounters for five</h3>
+      <ul>
+        <li><strong>Schedule</strong>: Pax misses the 18th, and there are <strong>no sessions for the two weeks after</strong> (Christmas and New Year’s).</li>
+        <li>The GM ran Zhen in S14. Pax: <em>“Oh, you used my character.”</em> Mu-Jin: <em>“It was either that or let Kaelen die.”</em></li>
+        <li><strong>Mu-Jin gave the S14 recap</strong> for a hero point (Kaoru offered to chip in). Iryoku asked whether Kugaptee is a Nindoru demigod; Mu-Jin: <em>“He’s like a demilord of the Nindoru… one of the arch-enemies of the Sangpotshi religion. Bad dude.”</em></li>
+        <li>The party was low: Mu-Jin had two second-rank slots left, Iryoku half HP, Kaelen <em>“nearly dead.”</em> The GM: <em>“You’ve only been awake about three hours. You got this.”</em></li>
+        <li><strong>The GM: “Due to five players and demand, I have now made encounters for five players.”</strong> Zhen: <em>“Thank you.”</em></li>
+        <li>Zhen’s <strong>Garden of Healing</strong> (62). In the last room upstairs: an <strong>Expanded Healer’s Toolkit</strong> (Zhen) and <strong>Healer’s Gloves</strong>, which Zhen argued belong on a frontliner (<em>“This one is better for like a frontliner”</em>). <strong>Kaelen took them.</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act combat">
+    <div class="act-label">Act I · Combat · The Pharasma Statue · 13:50–38:40</div>
+    <div class="act-card">
+      <h3>Bondage on the goddess</h3>
+      <ul>
+        <li>The headless wooden statue, bound in bloodstained, moldy ropes with bones and dried meat tied in, and three Nindoru praying before it. Mu-Jin: <em>“They chopped off its head and put bondage on the goddess. Okay, I get it.”</em> Iryoku: <em>“We have its head.”</em></li>
+        <li><em>“Shall we boom?”</em> The GM allowed a surprise volley at the cost of first-round actions: <strong>Iryoku’s Blazing Wave and Zhen’s Earth’s Bile</strong>.</li>
+        <li>Mu-Jin named them <strong>Sojiruh</strong>, Nindoru fiends. They grew bone-and-wicker armor, screamed Kaelen’s own scream back at him, and shut the door on the party twice (Zhen: <em>“Not again.”</em>).</li>
+        <li><strong>Kaelen killed two</strong>, including the elite; Mu-Jin killed the third. Kaelen: <em>“Whoever created these things might need to go down.”</em> The GM: <em>“It’s literally the antithesis of your deity.”</em></li>
+        <li><strong>56 XP.</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act mystery">
+    <div class="act-label">Act II · Mystery · The Statue Purified · 38:40–48:24</div>
+    <div class="act-card">
+      <h3>The head reattaches</h3>
+      <ul>
+        <li>Kaelen: <em>“Do you want to go ahead and put the head on?”</em> Mu-Jin’s Religion Recall Knowledge succeeded and Zhen’s was a critical success: <strong>Pharasma</strong>, and the defilement is <em>“a fundamental rejection of her power over life and death.”</em></li>
+        <li><strong>Mu-Jin purified it</strong> (Crafting 29; Kaoru’s Thievery also passed), hero-pointed a natural-1 Will save, and took 3. The head reattached <em>“as if it had never been hewn free.”</em></li>
+        <li><strong>Every tree but the Tan Sugi healed</strong>, the weeds withered, the southern courtyard’s water ran pure, <strong>the barrier over the way down faded</strong>, and purified rooms are safe to rest in.</li>
+        <li><strong>Zhi Hui</strong>: go into Kugaptee’s grave and <strong>defeat Xin Yue</strong>. Kaelen asked how and started the weakness question; Mu-Jin: <em>“Yeah, just kill her. Like we’ve always been doing, man.”</em> Iryoku had them ask about Nindoru in general: <strong>silver.</strong></li>
+        <li>The silver battle axe from S14 suits nobody; the GM let <strong>Kaoru wield a +1 striking silver shortsword as his ninjato</strong> instead.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act explore">
+    <div class="act-label">Interlude · Rest · 48:24–57:00</div>
+    <div class="act-card">
+      <h3>You can never have enough Force Barrages</h3>
+      <ul>
+        <li>A long rest in the purified room. Iryoku: restock rations in town. Kaoru: <em>“I think I have like two left.”</em></li>
+        <li>Iryoku pointed out Force Barrage only heightens at odd ranks; <strong>Mu-Jin added another Force Barrage at rank 3</strong> in place of Soothe. Kaelen: <em>“Hey, you can never have enough Force Barrages.”</em></li>
+        <li>Zhen offered to cover Revealing Light; Mu-Jin kept it. <strong>Kaoru said he’d swapped Bane for Sanctuary</strong> (<em>“Throw that on Kaelen”</em>).</li>
+        <li>Out of game: Hero Forge bought by Wizards of the Coast. The GM: <em>“I would blame Hasbro.”</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act combat">
+    <div class="act-label">Act III · Combat · The Hell Hounds’ Cavern · 57:00–99:00</div>
+    <div class="act-card">
+      <h3>“Do it.”</h3>
+      <ul>
+        <li>Kaelen at the front with Mu-Jin’s <strong>Light</strong> on him. <em>“It looks like people have been slaughtered down here.”</em> A Kurobozu was <strong>playing fetch with three hell hounds using a human skull.</strong></li>
+        <li><em>“Why should I not feed you to my pets?”</em> <strong>Iryoku</strong>: <em>“We’re here to purify the monastery. And because we’re going to destroy you and your pets.”</em> Zhen: <em>“We could’ve been friends.”</em> Kaoru: <em>“It’s definitely how to win friends and influence people.”</em></li>
+        <li>The monk pointed at Kaelen: <em>“Kill him!”</em> Kaelen pointed back: <em>“You first.”</em> Kaelen went down before he ever got a turn; Zhen’s Heal (39) got him up.</li>
+        <li><strong>The story decision.</strong> With Kaelen down again, the GM asked: <em>“For story purposes, do you think it would make sense for your story for this thing to continue going after you, Kaelen?… This is literally life or death. But if it helps, even if you do die, I have a way.”</em> Kaelen: <em>“This is a big decision.”</em> Then: <strong><em>“Do it.”</em></strong></li>
+        <li>He stabilized on his last hero point. Mu-Jin: <em>“Kaelen, if you come back, come back as, like, a fucking champion or a guardian or something.”</em> The running joke came round (Kaoru: <em>“He tries to hit his friend all the time”</em>; Zhen: <em>“It’s never stopped, man”</em>).</li>
+        <li>Mu-Jin destroyed the monk and proposed dragging Kaelen clear; Iryoku offered a Protector Tree; Zhen’s <strong>critical Battle Medicine</strong> got him to 14 HP. <strong>The last hound tore out his throat. Kaelen died.</strong> Kaelen: <em>“All y’all can see is my ghost float up, says, I’m going to come back.”</em></li>
+        <li>Iryoku killed the hound that killed him; Kaoru’s natural-20 Ray of Frost finished the last. <strong>80 XP.</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act mystery">
+    <div class="act-label">Act IV · Mystery · Kaelen Comes Back · 99:00–104:20</div>
+    <div class="act-card">
+      <h3>A swirl of ghosts</h3>
+      <ul>
+        <li>Mu-Jin asked for Pathfinder’s Revivify. Zhen: <em>“Nothing available right now.”</em></li>
+        <li><em>“After some time does pass, there will seem to be a swirl of ghosts that appear, surrounding Kaelen… and suddenly will be fully revived.”</em> <strong>Permanently doomed 1.</strong></li>
+        <li>Iryoku had already guessed: <em>“We are in a time loop. That probably has something to do with it.”</em> Mu-Jin’s Recall Knowledge on it: <em>“You have absolutely zero idea.”</em> Kaelen: <em>“Did I just get a massive migraine?”</em></li>
+        <li><strong>The rule, for everyone</strong>: <em>“If you die, you will gain an increasing permanent doomed condition. If you reach doomed 4, your soul will be shredded apart, and your character will be literally no more… for the entirety of this adventure path, there is no way to remove that condition.”</em></li>
+        <li>Kaoru: <em>“In other words, you die, you die… Is it going to start becoming Doom Eternal?”</em> Mu-Jin: <em>“From now on, you’re only second or third in line. Iryoku’s always taking front.”</em> Kaelen: <em>“My throat’s bothering me.”</em> Kaoru: <em>“I just don’t know if you use ibuprofen for that.”</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act explore">
+    <div class="act-label">Act V · Exploration &amp; Loot · The False Treasury · 104:20–116:30</div>
+    <div class="act-card">
+      <h3>Wealth means nothing</h3>
+      <ul>
+        <li>Sangpotshi monasteries built <strong>intentionally empty treasuries</strong> <em>“to drive home the fact that material wealth had little meaning to them”</em>; the corrupted monks kept their victims’ valuables here.</li>
+        <li><strong>+1 chain shirt</strong> to Iryoku (Zhen: <em>“Since you’re on the front line, I think you should take it”</em>). <strong>Wand of Clear Mind</strong> to Mu-Jin (Zhen has no free hand). An Emerald Grasshopper and coins.</li>
+        <li>The GM let Zhen put <strong>Life’s Fresh Bloom</strong> on his list from its scroll; Mu-Jin read out <strong>Sacred Nimbus</strong> and Zhen took that scroll. Zhen: <em>“Actually, fuck the sword, actually. I might just sometimes just drop the sword and grab the scroll.”</em> Mu-Jin took Wall of Mirrors to feed Weaver. Zhen took the Primeval Mistletoe.</li>
+        <li>Zhen, mid-fight, eyeing <strong>Medic Dedication at level 8</strong>: <em>“Maybe I should invest into Battle Medicine, considering our party right now.”</em></li>
+        <li>The break. Asked how he took it, Kaelen: <em>“Not bad. It’s interesting… You don’t get to become a Kurobozu yet. But I will also be back.”</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act mystery">
+    <div class="act-label">Act VI · Mystery · Kugaptee’s Grave · 131:00–138:20</div>
+    <div class="act-card">
+      <h3>The roots of an ancient clash</h3>
+      <ul>
+        <li>Sixty feet down a winding stair, the Tan Sugi’s roots, <em>“too far immense”</em>: <em>“a supernatural manifestation of that ancient clash between Tan Sui Jing and Kugaptee.”</em> Zhen’s Nature Recall Knowledge was a critical success (33). Fresh, warm blood on the roots.</li>
+        <li><strong>Xin Yue</strong>, by a pool of glowing blood: <em>“Great Kugaptee stirs in his grave, but he needs more time to finish the consumption of [Tan] Sui Jing’s soul. Your flesh, your blood, and your lives will quicken this process.”</em></li>
+        <li><em>“I am Xin Yue, and I shall be the blade that severs you from the trap you know as the cycle of life and death.”</em></li>
+        <li><strong>Zhi Hui</strong> manifested, poured herself into the roots, and the roots <strong>crushed every lesser Nindoru</strong>, <em>“but this shall leave Xin Yue to face you on your own.”</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act combat">
+    <div class="act-label">Act VII · Combat · Xin Yue, Twice · 138:20–207:40</div>
+    <div class="act-card">
+      <h3>The JRPG second phase</h3>
+      <ul>
+        <li>Divine Wrath sickened Zhen and Mu-Jin; Harm healed her twice. Iryoku: <em>“They didn’t get Kaelen. That’s the important part.”</em></li>
+        <li>Her crit put Kaelen in the bleed (<em>“Guess what’s about to happen? Well, I’m about to die again”</em>). He delayed to give Kaoru the flank: <em>“Come on, Kaoru. You can do it.”</em></li>
+        <li>Mu-Jin: <em>“Alright, time to kill this bitch. Third rank, Force Barrage.”</em> <strong>Xin Yue dead.</strong></li>
+        <li>Then <em>“her body completely splits open and seems to reincarnate on the spot.”</em> Kugaptee’s petrified fingers flexed; the crushed Nindoru rose. The GM: <em>“As we now reach the JRPG equivalent of the second phase of this combat.”</em></li>
+        <li>Mu-Jin opened it covering Kaelen (<em>“They’re going to be targeting Kaelen… Don’t die.”</em>). <strong>Kaelen killed the reborn Xin Yue.</strong> <strong>Zhen’s hero-pointed Moonlight Ray killed the last Meokdan.</strong> <strong>144 XP.</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act mystery">
+    <div class="act-label">Epilogue · The Grave Restored · 207:40–213:30</div>
+    <div class="act-card">
+      <h3>The roots close over him</h3>
+      <ul>
+        <li><em>“A shimmering form made of bloody mist and shadows coils up from the center of the cave to tower over all of you… multiple arms and demonic heads atop coiling stalks.”</em> The roots wrapped <strong>Kugaptee</strong> and cut off the roar.</li>
+        <li>A cramped, root-filled cave, <strong>Xin Yue’s dead human body</strong> on the ground. <em>“The fiend’s grave has been restored, and the immediate threat he poses to Willowshore is no more.”</em></li>
+        <li>The monastery’s creatures are gone; <strong>the Tan Sugi stands healthy</strong>. The library’s books can go back to Willowshore, and it is still fall.</li>
+        <li><strong>Level up next session</strong>, partway through (Mu-Jin: <em>“880 XP out of 1,000”</em>). Zhen on the night: <em>“It was a good session.”</em></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<h2>Combat Encounters</h2>
+
+<div class="combat-box">
+  <div class="combat-meta">Encounter 1 · Three Sojiruh · Surprise + Two Rounds · the Pharasma statue</div>
+  <div class="combat-stats">
+    <div><div class="combat-stat-label">Enemies</div><div class="combat-stat-value">2 Sojiruh (Lv4, HP 58) + elite (Lv5, HP 73)</div></div>
+    <div><div class="combat-stat-label">Kills</div><div class="combat-stat-value">Kaelen 2 · Mu-Jin 1</div></div>
+    <div><div class="combat-stat-label">Top damage</div><div class="combat-stat-value">Zhen 77 · Iryoku 70</div></div>
+    <div><div class="combat-stat-label">PC damage taken</div><div class="combat-stat-value">Kaelen 6 · others 3</div></div>
+    <div><div class="combat-stat-label">Reward</div><div class="combat-stat-value">56 XP</div></div>
+  </div>
+  <p style="color:var(--text-dim);font-style:italic">Manifest Armor (+4 AC), Stolen Scream (DC 23 Fort, mental), Noise Blast (DC 21 Fort, sonic). Weak to silver; resist void and sonic.</p>
+  <p><strong>Surprise</strong> (actions taken off the first round): <strong>Iryoku</strong>’s Blazing Wave hit all three (16; 8 to the one that saved). <strong>Zhen</strong>’s Earth’s Bile: one rolled a natural 1 (20 plus doubled persistent fire), one failed (10 plus persistent), the elite saved behind greater cover (4).</p>
+  <p><strong>Initiative</strong>: elite 31 · Sojiruh 29 · Kaoru 29 · Sojiruh 25 · Iryoku 25 · Mu-Jin 21 · Zhen 19 · Kaelen 15 (natural 1, slowed 1).</p>
+  <h4>Round 1 — Armor and a Crit</h4>
+  <ul>
+    <li><strong>Elite</strong> and one <strong>Sojiruh</strong>: Manifest Armor. The other struck Iryoku and missed by 1.</li>
+    <li><strong>Kaoru</strong>: a ninjato hit for 3. <strong>Iryoku</strong>: Channel Elements, Thermal Nimbus (fire).</li>
+    <li><strong>Mu-Jin</strong>: named them; Nudge Fate on Zhen; Balanced Luck; cold-iron Needle Darts, hit by exactly 0, 11.</li>
+    <li><strong>Zhen</strong>: <strong>Tempest Surge</strong>, failed save: 14 and clumsy 2, left at 2 HP.</li>
+    <li><strong>Kaelen</strong> (slowed): Flurry, <strong>crit for 32 against clumsy AC 15. Destroyed.</strong></li>
+  </ul>
+  <h4>Round 2 — The Door Keeps Closing</h4>
+  <ul>
+    <li><strong>Elite</strong>: Stolen Scream on Kaelen; he saved by exactly 0 and took 6. <strong>Kaoru</strong>: opened the door, Ray of Frost for 9.</li>
+    <li><strong>Sojiruh</strong>: Noise Blast. Kaoru and Kaelen hero-pointed into successes; 3 sonic each to Zhen, Mu-Jin, Iryoku, Kaoru, Weaver. It shut the door again.</li>
+    <li><strong>Iryoku</strong>: opened it, two-action fire blast on the elite, 18. <strong>Mu-Jin</strong>: cold-iron Needle Darts through the armor for its last 7: <strong>destroyed.</strong></li>
+    <li><strong>Zhen</strong>: Earth’s Bile on the elite (9 plus persistent), nodachi from a flank for 10.</li>
+    <li><strong>Kaelen</strong> (no focus points): Flurry for 16. <strong>Elite destroyed.</strong></li>
+  </ul>
+  <ul>
+    <li><strong>Hero points</strong>: Kaoru 1, Kaelen 1 (and Mu-Jin 1 on the statue’s Will save afterward).</li>
+  </ul>
+  <p style="color:var(--amber)">56 XP</p>
+</div>
+
+<div class="combat-box">
+  <div class="combat-meta">Encounter 2 · The Chewer &amp; Three Elite Hell Hounds · Three Rounds · the cavern</div>
+  <div class="combat-stats">
+    <div><div class="combat-stat-label">Enemies</div><div class="combat-stat-value">The Chewer (Lv6, HP 90) · 3 elite hell hounds (HP 55)</div></div>
+    <div><div class="combat-stat-label">Kills</div><div class="combat-stat-value">Mu-Jin · Zhen · Kaoru · Iryoku</div></div>
+    <div><div class="combat-stat-label">Top damage</div><div class="combat-stat-value">Iryoku 123</div></div>
+    <div><div class="combat-stat-label">PC damage taken</div><div class="combat-stat-value">Kaelen 139 (killed) · Iryoku 20</div></div>
+    <div><div class="combat-stat-label">Reward</div><div class="combat-stat-value">80 XP</div></div>
+  </div>
+  <p style="color:var(--text-dim);font-style:italic">The Chewer: a Monk of Kugaptee variant, quickened, Stunning Flurry, Steal Breath, Scarlet Apoxia. Hell hounds: weak to cold 5, immune to fire, Hellfire Breath.</p>
+  <p><strong>Initiative</strong>: Iryoku 35 (hero point) · The Chewer 34 · Hound A 30 · Hound B 30 · Mu-Jin 29 · Kaelen 29 · Zhen 28 · Kaoru 25 (hero point) · Hound C 20.</p>
+  <h4>Round 1 — “Kill Him.” “You First.”</h4>
+  <ul>
+    <li><strong>Iryoku</strong>: Thermal Nimbus set to <strong>cold</strong> (8 a tick to each hound); a slashing blast on Hound A, 14.</li>
+    <li><strong>The Chewer</strong>: Stunning Flurry on Kaelen for 28 (he saved vs Sagebane). <em>“Kill him!”</em> Kaelen: <em>“You first.”</em></li>
+    <li><strong>Hound A</strong>: Hellfire Breath (Iryoku 12; Kaoru, Zhen, Kaelen 6), then bit Kaelen for 8. <strong>Hound B</strong>: 19, then a <strong>natural-20 crit</strong>: Kaelen at 0, <strong>dying 2</strong>, staff on the floor.</li>
+    <li><strong>Mu-Jin</strong>: hero-pointed Recall Knowledge (elite, 55 HP); Nudge Fate on Kaoru; +1 AC on Kaelen; <strong>natural-20 silver Needle Darts</strong>, 28 on Hound A.</li>
+    <li><strong>Zhen</strong>: the nodachi <strong>finished Hound A</strong>; a two-action <strong>Heal for 39</strong> brought Kaelen back up.</li>
+    <li><strong>Kaoru</strong>: Sky Laughs at Waves into a <strong>natural-20 crit</strong> on the Chewer (22); hero-pointed Spellstrike with Ray of Frost (21).</li>
+    <li><strong>Hound C</strong>: bit the prone Kaelen twice (13, 18). He was at 8.</li>
+  </ul>
+  <h4>Round 2 — The Story Decision</h4>
+  <ul>
+    <li><strong>Iryoku</strong>: two blasts on the Chewer (14, 17), one hero-pointed (<em>“Need to keep Kaelen alive”</em>). It was at 10.</li>
+    <li><strong>The Chewer</strong>: hit and crit, 54. Kaelen <strong>dying 2</strong>. Steal Breath: he hero-pointed the save but can’t speak for a minute.</li>
+    <li><strong>The ask.</strong> The GM asked whether it made sense for Kaelen’s story for the creature to keep coming. Kaelen: <strong><em>“Do it.”</em></strong></li>
+    <li><strong>Hound B</strong>: dying 3. The GM offered his last hero point; he spent it to stabilize. A natural-20 crit put him back at <strong>dying 3</strong>.</li>
+    <li><strong>Mu-Jin</strong>: 3-action Force Barrage for exactly 10. <strong>The Chewer destroyed.</strong></li>
+    <li><strong>Zhen</strong>: <strong>Battle Medicine crit</strong> (14): Kaelen up to 14 HP. Tempest Surge on Hound C (7).</li>
+    <li><strong>Kaoru</strong>: the table weighed dragging Kaelen clear; Kaoru went for the kill with Shocking Grasp (8).</li>
+    <li><strong>Hound C</strong>: a critical miss, then a bite to <strong>dying 3</strong>. <em>“One last strike to try and go after Kaelen’s throat.”</em> <strong>Kaelen Ashford is dead.</strong></li>
+  </ul>
+  <h4>Round 3 — Vengeance</h4>
+  <ul>
+    <li><strong>Iryoku</strong>: a blast, then a <strong>natural-20 Forceful crit</strong>: <strong>Hound C, Kaelen’s killer, dead.</strong> Withstand the Storm blunted Hound B’s bite.</li>
+    <li><strong>Mu-Jin</strong>: Needle Darts (9). <strong>Zhen</strong>: Tempest Surge crit-saved; nodachi with Apparition’s Enhancement for 21 left Hound B at <strong>1 HP</strong>.</li>
+    <li><strong>Kaoru</strong>: <strong>natural-20 Ray of Frost. Hound B dead.</strong></li>
+  </ul>
+  <ul>
+    <li><strong>Damage dealt</strong>: Iryoku 123 (54 from Thermal Nimbus) · Kaoru 52 · Mu-Jin 47 · Zhen 33 · Kaelen 0 (never got a turn).</li>
+    <li><strong>Hero points</strong>: Iryoku 2 (+1 refunded) · Kaoru 2 · Kaelen 2 · Mu-Jin 1 · Zhen 0.</li>
+    <li><strong>After</strong>: a swirl of ghosts revived Kaelen, <strong>doomed 1</strong>. Zhen’s Garden of Healing (81).</li>
+  </ul>
+  <p style="color:var(--amber)">80 XP</p>
+</div>
+
+<div class="combat-box">
+  <div class="combat-meta">Encounter 3 · Xin Yue · Two Phases, Three Rounds Each · the root cavern</div>
+  <div class="combat-stats">
+    <div><div class="combat-stat-label">Enemies</div><div class="combat-stat-value">Xin Yue (elite Lv8, HP 110) → reborn + 6 Meokdan</div></div>
+    <div><div class="combat-stat-label">Kills</div><div class="combat-stat-value">Kaelen 3 · Kaoru 2 · Mu-Jin, Iryoku, Zhen 1</div></div>
+    <div><div class="combat-stat-label">Top damage</div><div class="combat-stat-value">Zhen 132 · Iryoku 122</div></div>
+    <div><div class="combat-stat-label">PC damage taken</div><div class="combat-stat-value">Kaelen 74 · Kaoru 40 · Iryoku 32</div></div>
+    <div><div class="combat-stat-label">Reward</div><div class="combat-stat-value">144 XP</div></div>
+  </div>
+  <p style="color:var(--text-dim);font-style:italic">Xin Yue: Divine Wrath (DC 27), Harm, a bleeding shortsword. <strong>Profane Reincarnation</strong> (once every 1,000 days): at 0 HP her undead body splits open and she is reborn (in Foundry, an elite Sojiruh), and the six Meokdan (two elite) rise with her.</p>
+  <p><strong>Opening.</strong> Zhi Hui pours herself into the roots, which crush all six Nindoru. Zhen (hero-pointed initiative) and Iryoku go first; Mu-Jin’s hero-pointed initiative comes up a natural 20.</p>
+  <h4>Phase 1, Round 1 — Divine Wrath</h4>
+  <ul>
+    <li><strong>Zhen</strong>: <strong>Sacred Nimbus</strong> (scroll): she failed, 19 spirit. <strong>Iryoku</strong>: fire blast, 16. <strong>Mu-Jin</strong>: Haste on Kaoru.</li>
+    <li><strong>Xin Yue</strong>: <strong>Divine Wrath</strong>. Zhen and Mu-Jin failed even after hero points (21 each, sickened 1); Iryoku and Kaoru took 10. Harm on herself, +28.</li>
+    <li><strong>Kaelen</strong>: Inner Upheaval, a hero-pointed hit for 20. <strong>Kaoru</strong>: Spellstrike missed even after a hero point.</li>
+  </ul>
+  <h4>Phase 1, Round 2 — The Crit on Kaelen</h4>
+  <ul>
+    <li><strong>Zhen</strong>: the Nimbus sustain was crit-saved; Earth’s Bile, 3. <strong>Iryoku</strong>: Thermal Nimbus (fire resistance 6 to the party in his aura). <strong>Mu-Jin</strong>: Nudge Fate on Kaelen, Balanced Luck, a natural-20 save to end sickened.</li>
+    <li><strong>Xin Yue</strong>: <strong>crit on Kaelen for 30 plus bleed</strong>; Harm on herself, +20.</li>
+    <li><strong>Kaelen</strong> delayed for Kaoru: flank, <strong>Spellstrike (Electric Arc)</strong> 19; then Kaelen’s Inner Upheaval Flurry, 20.</li>
+  </ul>
+  <h4>Phase 1, Round 3 — Force Barrage</h4>
+  <ul>
+    <li><strong>Zhen</strong>: Nimbus 8; <strong>Earth’s Bile</strong> on Xin Yue (6) and <strong>deliberately on Kaelen</strong>, counting on his fire resistance. Kaelen rolled a natural 1: 20 plus burn.</li>
+    <li><strong>Iryoku</strong>: blast, 21. Xin Yue at 20.</li>
+    <li><strong>Mu-Jin</strong>: three-action Force Barrage, six shards. <strong>Xin Yue killed.</strong></li>
+  </ul>
+  <h4>Phase 2, Round 1 — Reborn</h4>
+  <ul>
+    <li>New initiative; the GM gives everyone a hero point. <strong>Mu-Jin</strong> (natural 20): Soothe Kaelen +17, Nudge Fate (<em>“Don’t die.”</em>).</li>
+    <li><strong>Kaoru</strong> (natural 20 + Haste, four actions): Arcane Cascade, <strong>Spellstrike (Ignition)</strong> into the reborn Xin Yue, 30.</li>
+    <li><strong>Zhen</strong>: Nimbus 9 and 9; <strong>Heal on Kaelen</strong>, 20. <strong>Iryoku</strong>: blast, 19.</li>
+    <li><strong>Mu-Jin</strong>: Phase Familiar halved a natural-20 crit on Weaver.</li>
+    <li><strong>Kaelen</strong>: Flurry, <strong>crit for 30. The reborn Xin Yue destroyed.</strong> <strong>Kaoru</strong>: Reactive Strike, 12.</li>
+  </ul>
+  <h4>Phase 2, Round 2 — Clearing the Meokdan</h4>
+  <ul>
+    <li><strong>Mu-Jin</strong>: last Force Barrage left one at 1 HP; <strong>Kaoru</strong> killed it.</li>
+    <li><strong>Zhen</strong>: Nimbus 18 and 9; <strong>Ignite Fireworks</strong> (one crit fail: 22 plus persistent fire, both dazzled).</li>
+    <li><strong>Iryoku</strong>: <strong>Blazing Wave</strong>, a crit-fail kill on an elite Meokdan. <strong>Mu-Jin</strong>: Phase Familiar zeroed a hit on Weaver.</li>
+    <li><strong>Kaelen</strong>: a crit killed the second elite; the next blow killed the burning Meokdan.</li>
+  </ul>
+  <h4>Phase 2, Round 3 — The Last One</h4>
+  <ul>
+    <li><strong>Mu-Jin</strong>: hero-pointed silver Needle Darts left one at 1 HP; <strong>Kaoru</strong> crit-killed it.</li>
+    <li><strong>Zhen</strong>: <strong>Moonlight Ray</strong> missed; hero point; hit for 46. <strong>The last Meokdan dead. Fight over.</strong></li>
+  </ul>
+  <ul>
+    <li><strong>Damage dealt</strong>: Zhen 132 (72 from Sacred Nimbus) · Iryoku 122 · Kaoru 76 · Kaelen 66 · Mu-Jin 57 (Xin Yue healed 48).</li>
+    <li><strong>Hero points</strong>: 12 (Zhen 4, Mu-Jin 3, Kaoru 2, Iryoku 2, Kaelen 1).</li>
+    <li><strong>Damage taken</strong>: Kaelen 74 (24 of it Zhen’s Earth’s Bile) · Kaoru 40 · Iryoku 32 · Zhen 21 · Mu-Jin 21 · Weaver 28.</li>
+  </ul>
+  <p style="color:var(--amber)">144 XP</p>
+</div>
+
+<h2>Character Spotlight</h2>
+<div class="spotlight-grid">
+  <div class="spotlight s-zhen">
+    <h4>Zhen Stillness · the Medic Who Kept Getting Him Up</h4>
+  <ul>
+    <li><strong>The healer.</strong> The GM ran Zhen in S14, and Mu-Jin credited Zhen’s heal there with saving Kaelen. Zhen took it with a joke: <em>“I’m a day healer… My spirit was here with you guys.”</em> This session: Garden of Healing to open and after the hounds; a Heal that brought Kaelen back up from dying the first time; a critical <strong>Battle Medicine</strong> on him when he went down again; a Heal on him in Xin Yue’s second phase.</li>
+    <li><strong>Gave the gear away.</strong> He argued the Healer’s Gloves belong on a frontliner (Kaelen took them), told Iryoku to take the chain shirt (<em>“Since you’re on the front line, I think you should take it”</em>), and passed the Wand of Clear Mind to Mu-Jin because his hands are full. What he took was what he could use: the Expanded Healer’s Toolkit, the Primeval Mistletoe, and the scrolls.</li>
+    <li><strong>The new tool.</strong> The GM put <strong>Life’s Fresh Bloom</strong> on his list from its scroll, and he took the <strong>Sacred Nimbus</strong> scroll, rebuilding his turn around casting from scrolls on the spot (<em>“Actually, fuck the sword… I might just sometimes just drop the sword and grab the scroll”</em>). Sacred Nimbus was his main weapon against Xin Yue, though the Nindoru kept making their Reflex saves (<em>“I suspect that our enemies just have good reflexes”</em>).</li>
+    <li><strong>Lore hand</strong>: a critical Religion Recall Knowledge at the statue (Mu-Jin’s had already confirmed Pharasma), and a critical <strong>Nature</strong> Recall Knowledge (33) in the root cavern, where the GM read out what the roots were: the ancient clash between Tan Sui Jing and Kugaptee made manifest.</li>
+    <li><strong>Dry voice.</strong> <em>“We could’ve been friends,”</em> right after Iryoku’s declaration of war. <em>“The monk said ‘no, you,’ and then one of the hell hounds also said ‘no, you.’ Famous last words.”</em> On whether Kaelen can escape the running joke: <em>“It’s never stopped, man. You can never escape it.”</em></li>
+    <li><strong>Thinking ahead</strong>: Medic Dedication at level 8, given how the party is going (<em>“Maybe I should invest into Battle Medicine, considering our party right now”</em>).</li>
+    <li><strong>Combat</strong>: the party’s top damage in two of three fights (77 against the Sojiruh, 132 against Xin Yue, 72 of it from Sacred Nimbus). His Tempest Surge left a Sojiruh clumsy at 2 HP for Kaelen’s crit; he finished the first hell hound, left the second at 1 HP for Kaoru, and caught Kaelen in Earth’s Bile on purpose, counting on his fire resistance (Kaelen rolled a natural 1 and took 20, plus the burn). <strong>His hero-pointed Moonlight Ray (46) killed the last Meokdan and ended the fight</strong>, the final blow before Kugaptee’s grave closed.</li>
+  </ul>
+  </div>
+  <div class="spotlight s-kaelen">
+    <h4>Kaelen Ashford · the Monk Who Came Back</h4>
+  <ul>
+    <li><strong>He chose it.</strong> When the GM asked whether it made sense for his story that the hound keep coming, Kaelen took a moment (<em>“This is a big decision”</em>) and said <em>“Do it.”</em> The GM, to Mu-Jin: <em>“Kaelen almost literally died this time. For like the fourth time in a row.”</em> His death in the hell hounds’ cavern, and his return by a swirl of ghosts, now carries a permanent mark: <strong>doomed 1</strong>.</li>
+    <li><strong>Unbowed about it.</strong> To the Kurobozu’s <em>“Kill him!”</em>: <em>“You first.”</em> From the floor: <em>“All y’all can see is my ghost float up, says, I’m going to come back. I’m going to come back with your revenge.”</em> Back on his feet: <em>“Did I just get a massive migraine?”</em> and <em>“My throat’s bothering me.”</em> At the break, asked how he took it: <em>“Not bad. It’s interesting… You don’t get to become a Kurobozu yet. But I will also be back.”</em></li>
+    <li><strong>The monk in his enemy’s house.</strong> <em>“Whoever created these things might need to go down,”</em> and the GM answered: Kugaptee, <em>“literally the antithesis of your deity.”</em> He was the one who said <em>“Do you want to go ahead and put the head on?”</em> at Pharasma’s statue, the first to ask Zhi Hui <em>how</em> to defeat Xin Yue, and the one who raised the weakness question (<em>“What if this thing has a…”</em>) that Iryoku narrowed to Nindoru and that turned up silver. He volunteered for the Religion checks at the statue and in the treasury.</li>
+    <li><strong>Back in the line the same night.</strong> Against Xin Yue, when she came for him again: <em>“Guess what’s about to happen? Well, I’m about to die again.”</em> He delayed his turn to give Kaoru the flank (<em>“Come on, Kaoru. You can do it.”</em>). Took the <strong>Healer’s Gloves</strong>.</li>
+    <li><strong>Combat</strong>: two kills against the Sojiruh, including the elite (a crit for 32 on the first). In the cavern he never got a turn: the Chewer’s flurries and the hounds’ bites put 139 damage on him before the hound took his throat. Back from the dead, he hit Xin Yue twice with Inner Upheaval, ate her crit for 30 and the bleed, and in the second phase took <strong>three kills, including the reborn Xin Yue</strong> (a crit for 30).</li>
+  </ul>
+  </div>
+  <div class="spotlight s-mujin">
+    <h4>Mu-Jin · the One Who Finished It</h4>
+  <ul>
+    <li><strong>Killed Xin Yue’s first form</strong> with a rank-3 Force Barrage (he’d added a second rank-3 Force Barrage during the rest, after Iryoku pointed out it only heightens at odd ranks): <em>“Alright, time to kill this bitch. Third rank, Force Barrage.”</em> He also <strong>killed the Kurobozu</strong> with a 3-action Force Barrage that did exactly the 10 it had left.</li>
+    <li><strong>Gave the recap</strong> of the session Pax missed, and kept the table honest about what it had learned: <em>“If the tree goes, Kugaptee becomes free, so we gotta go fix that.”</em></li>
+    <li><strong>Purified Pharasma’s statue</strong> (Crafting 29, hero-pointed Will save), the act that healed the monastery and opened the way down.</li>
+    <li><strong>The voice of the table through Kaelen’s death.</strong> <em>“Kaelen, if you come back, come back as, like, a fucking champion or a guardian or something. Something that can take a beating. Because, god damn, boy.”</em> Then he was the one who asked the GM what Pathfinder’s Revivify is, and who tried the Recall Knowledge on how Kaelen came back.</li>
+    <li><strong>Covered Kaelen when the second phase began.</strong> <em>“They’re going to be targeting Kaelen. So first things first, I’m going to help you out by casting Soothe on you… and give you a plus one AC. Don’t die.”</em></li>
+    <li><strong>Read the scrolls out</strong> for the party (Sacred Nimbus, for Zhen) and took Wall of Mirrors to feed Weaver. Kept Weaver alive in the second phase with <strong>Phase Familiar</strong> twice. A natural-20 silver Needle Darts for 28 on a hound, and the kill on a Sojiruh upstairs. Cast <strong>Haste</strong> on Kaoru and <strong>Light</strong> on Kaelen.</li>
+    <li><strong>The comedy.</strong> <em>“They chopped off its head and put bondage on the goddess. Okay, I get it.”</em> <em>“Just kill her. Like we’ve always been doing, man.”</em> <em>“You look like a Tetris L box.”</em> <em>“Even on a nat 20, I still didn’t go fucking first.”</em></li>
+  </ul>
+  </div>
+  <div class="spotlight s-iryoku">
+    <h4>Iryoku-Yasha · the One Who Said It First</h4>
+  <ul>
+    <li><strong>Declared the war.</strong> <em>“We’re here to purify the monastery. And because we’re going to destroy you and your pets.”</em></li>
+    <li><strong>Looked after Kaelen.</strong> Spent a hero point on a blast to bring the monk down faster (<em>“Need to keep Kaelen alive”</em>), added a <strong>Protector Tree</strong> to Mu-Jin’s plan to wall him off (it was never grown; the turn went to Zhen’s Battle Medicine). In the Xin Yue fight, after her Divine Wrath: <em>“They didn’t get Kaelen. That’s the important part.”</em> He also grew <strong>Fresh Produce</strong> at Kaelen’s feet. Then he <strong>killed the hound that killed Kaelen</strong> with a natural-20 Forceful blast.</li>
+    <li><strong>The first to the answer.</strong> With Kaelen stabilized and the GM saying <em>“Don’t worry, I got this”</em>: <em>“Oh yeah, I forgot. We are in a time loop. That probably has something to do with it.”</em> On Xin Yue’s second form: <em>“Well, now she’s weak to silver. Presumably.”</em> He narrowed Kaelen’s weakness question to Nindoru in general, which got the party silver.</li>
+    <li><strong>Systems brain</strong>: Force Barrage heightens at odd ranks (Mu-Jin’s slot change), Healer’s Gloves don’t need training, the chain shirt plus Hardwood Armor math, and the scroll traditions. Took the <strong>+1 chain shirt</strong>.</li>
+    <li><strong>Combat</strong>: his <strong>Fire Gate aura junction</strong> gives every enemy inside his kinetic aura weakness 3 (half his level) to his own fire impulses, which is why his fire blasts and Thermal Nimbus ticks land for 3 more than they roll. He set Thermal Nimbus to <strong>cold</strong> for the fire-immune hounds, and it ticked through the whole fight. Top damage against the hounds (123) and second against Xin Yue (122). Blunted a bite with Withstand the Storm, and his Blazing Wave killed an elite Meokdan in the second phase.</li>
+  </ul>
+  </div>
+  <div class="spotlight s-kaoru">
+    <h4>Kaoru · the Silver Blade</h4>
+  <ul>
+    <li><strong>New sword.</strong> The GM let him wield the +1 striking silver shortsword as his ninjato against the silver-weak Nindoru, and he Spellstruck with it all night.</li>
+    <li><strong>The one-liners that landed.</strong> On Iryoku’s parley: <em>“It’s definitely how to win friends and influence people.”</em> On the doomed rule: <em>“In other words, you die, you die.”</em> <em>“Is it going to start becoming Doom Eternal? I’m sorry. I couldn’t pass up the joke.”</em> On Kaelen’s throat: <em>“I just don’t know if you use ibuprofen for that.”</em> On the running joke: <em>“He tries to hit his friend all the time. We saw that.”</em></li>
+    <li><strong>Backed the story call.</strong> When the GM asked Kaelen about the hound: <em>“Makes sense story-wise, dude.”</em></li>
+    <li><strong>Prepared for Kaelen</strong>: said he’d swapped Bane for <strong>Sanctuary</strong> during the rest, and offered it for him.</li>
+    <li><strong>Combat</strong>: a natural-20 crit on the Chewer out of Sky Laughs at Waves (22) and a hero-pointed Spellstrike (21) in the opening round; a natural-20 Ray of Frost <strong>killed the last hound</strong>. Against Xin Yue a natural-20 initiative plus Haste gave him four actions to open the second phase with Spellstrike + Ignition (30), and he took <strong>two kills</strong>.</li>
+  </ul>
+  </div>
+</div>
+
+<h2>Loot</h2>
+<div class="loot-grid">
+  <div class="loot-item magical"><div class="loot-name"><strong>Healer’s Gloves</strong></div><div class="loot-source">The last room upstairs</div><div class="loot-note">+1 item Medicine; Healer’s Touch once a day (2d6+7). Kaelen.</div></div>
+  <div class="loot-item"><div class="loot-name"><strong>Healer’s Toolkit (Expanded)</strong></div><div class="loot-source">The last room upstairs</div><div class="loot-note">Zhen.</div></div>
+  <div class="loot-item magical"><div class="loot-name"><strong>Healing potions (moderate) ×2</strong></div><div class="loot-source">The last room upstairs</div><div class="loot-note">Party stash.</div></div>
+  <div class="loot-item magical"><div class="loot-name"><strong>+1 striking silver shortsword</strong></div><div class="loot-source">Earlier loot</div><div class="loot-note">The GM let Kaoru use it as his ninjato.</div></div>
+  <div class="loot-item magical"><div class="loot-name"><strong>+1 chain shirt</strong></div><div class="loot-source">The false treasury</div><div class="loot-note">Iryoku (Hardwood Armor copies its rune).</div></div>
+  <div class="loot-item magical"><div class="loot-name"><strong>Wand of Clear Mind (rank 2)</strong></div><div class="loot-source">The false treasury</div><div class="loot-note">Counteracts fleeing, frightened, stupefied. Mu-Jin.</div></div>
+  <div class="loot-item magical"><div class="loot-name"><strong>Emerald Grasshopper</strong></div><div class="loot-source">The false treasury</div><div class="loot-note">Talisman, a 40-foot leap. Needs a repair kit to attach.</div></div>
+  <div class="loot-item"><div class="loot-name"><strong>Coins</strong></div><div class="loot-source">The false treasury</div><div class="loot-note">54 gp, 430 sp, 1,600 cp, split five ways.</div></div>
+  <div class="loot-item"><div class="loot-name"><strong>Assorted bits of jewelry</strong></div><div class="loot-source">The cavern</div><div class="loot-note">Mu-Jin.</div></div>
+  <div class="loot-item magical"><div class="loot-name"><strong>Scrolls (S13 library)</strong></div><div class="loot-source">Divided this session</div><div class="loot-note">Zhen: the Sacred Nimbus scroll (cast in the Xin Yue fight) and Life’s Fresh Bloom on his list by the GM’s ruling. Mu-Jin: Wall of Mirrors for Weaver; Tomorrow’s Dawn and Entangle Fate.</div></div>
+  <div class="loot-item magical"><div class="loot-name"><strong>Primeval Mistletoe</strong></div><div class="loot-source">S13 greenhouse</div><div class="loot-note">Zhen.</div></div>
+  <div class="loot-item"><div class="loot-name"><strong>The secret library’s books</strong></div><div class="loot-source">S13</div><div class="loot-note">Can go back to Willowshore.</div></div>
+</div>
+<div class="xp-banner">Experience · 56 Sojiruh · 80 the Chewer &amp; hounds · 144 Xin Yue = <strong>280 XP each</strong> · 880 / 1,000, level 7 next session</div>
+
+<h2>Memorable Quotes</h2>
+<blockquote><strong>Xin Yue</strong> (AndeGM): “I am Xin Yue, and I shall be the blade that severs you from the trap you know as the cycle of life and death.”
+<span class="attribution">In the root cavern, before the fight.</span></blockquote>
+<blockquote><strong>Iryoku</strong>: “We’re here to purify the monastery. And because we’re going to destroy you and your pets.”<br><strong>Zhen</strong>: “We could’ve been friends.”<br><strong>Kaoru</strong>: “It’s definitely how to win friends and influence people.”
+<span class="attribution">To a Kurobozu asking why he shouldn’t feed them to his pets.</span></blockquote>
+<blockquote><strong>Kaelen</strong>: “This is a big decision.” … “Do it.”
+<span class="attribution">Asked by the GM whether it made sense for his story for the hound to keep coming after him.</span></blockquote>
+<blockquote><strong>Mu-Jin</strong>: “Kaelen, if you come back, come back as, like, a fucking champion or a guardian or something. Something that can take a beating. Because, god damn, boy.”
+<span class="attribution">With Kaelen dying on the floor.</span></blockquote>
+<blockquote><strong>Kaelen</strong>: “All y’all can see is my ghost float up, says, I’m going to come back. I’m going to come back with your revenge.”
+<span class="attribution">Right after the hound tore out his throat.</span></blockquote>
+<blockquote><strong>Iryoku</strong>: “Oh yeah, I forgot. We are in a time loop. That probably has something to do with it.”
+<span class="attribution">With Kaelen just stabilized, and the GM saying “Don’t worry, I got this.”</span></blockquote>
+<blockquote><strong>Kaoru</strong>: “In other words, you die, you die.”
+<span class="attribution">After the GM’s doomed rule.</span></blockquote>
+<blockquote><strong>Mu-Jin</strong>: “They chopped off its head and put bondage on the goddess. Okay, I get it.”
+<span class="attribution">At the bound Pharasma statue.</span></blockquote>
+<blockquote><strong>Zhen</strong>: “Actually, fuck the sword, actually. I might just sometimes just drop the sword and grab the scroll.”
+<span class="attribution">Working out how to cast Sacred Nimbus with a nodachi in both hands.</span></blockquote>
+<blockquote><strong>Kaelen</strong>: “You don’t get to become a Kurobozu yet. … But I will also be back.”
+<span class="attribution">At the break, asked how he took it.</span></blockquote>
+
+<h2>Open Threads</h2>
+<div class="threads">
+<ul>
+  <li><strong>Kaelen is doomed 1, permanently.</strong> Under the GM’s rule, each death adds to it; at doomed 4 the soul is shredded. (The rule opens with a condition the recording garbles: <em>“once you reach…”</em>.) Nothing in the adventure removes it.</li>
+  <li><strong>Why did the ghosts bring him back?</strong> Mu-Jin’s Recall Knowledge got <em>“absolutely zero idea.”</em> Iryoku’s guess is the time loop.</li>
+  <li><strong>Kugaptee is sealed again</strong>, his grave restored, but he was shown rising as bloody mist before the roots took him back. Xin Yue said he <em>“needs more time to finish the consumption of [Tan] Sui Jing’s soul.”</em></li>
+  <li><strong>Heh Shan-Bao.</strong> Zhi Hui said trails to him would appear once Kugaptee’s influence was diminished. It now has been.</li>
+  <li><strong>The library’s books</strong> go back to Willowshore. It is still fall: time to prepare before winter, and the loop still ends on the last day of spring.</li>
+  <li><strong>Level 7 next session.</strong> Zhen is leaning toward <strong>Medic Dedication</strong> at level 8.</li>
+  <li><strong>Yuni</strong> re-forms (six days from S13). Kaelen still carries Yeri’s charm.</li>
+  <li><strong>The Emerald Grasshopper</strong> needs a repair kit. Mu-Jin’s S14 note: buy one in town.</li>
+  <li><strong>Schedule</strong>: Pax misses the 18th; no sessions for the two weeks after.</li>
+</ul>
+</div>
+
+<div style="margin-top:56px"></div>
+<div class="cliffhanger">
+  <span class="label">The grave, restored</span>
+  <p>A shape of bloody mist and shadow, many-armed, with demonic heads on coiling stalks, rose over the party — and the roots of the Tan Sugi closed around it.</p>
+  <span class="big-line">“The fiend’s grave has been restored, and the immediate threat he poses to Willowshore is no more.”</span>
+  <span class="speaker">AndeGM · the end of the session</span>
+</div>
+
+<section class="pax-notes" style="margin-top:56px">
+<h2>Pax’s Notes — Zhen Stillness’s Journal</h2>
+<p class="pax-intro">Private notes, observations, and things to think about. Pax’s notes only — not shared with the rest of the party.</p>
+
+<h3>What Zhen did this session</h3>
+<ul>
+  <li><strong>Before the fight</strong>: Garden of Healing (62). Took the Expanded Healer’s Toolkit; argued the Healer’s Gloves onto Kaelen.</li>
+  <li><strong>The Sojiruh</strong>: Earth’s Bile in the surprise volley (one rolled a natural 1: 20 plus doubled persistent fire). Tempest Surge left one at 2 HP and clumsy, and Kaelen’s crit finished it. Earth’s Bile and the nodachi on the elite. No kills; 77 damage.</li>
+  <li><strong>The statue</strong>: Religion Recall Knowledge, critical success. It is Pharasma.</li>
+  <li><strong>The cavern</strong>: finished the first hound with the nodachi. A 2-action Heal (39) got Kaelen up from dying 2. When he went down again, a critical Battle Medicine (14) got him up again. The last hound killed him anyway. Then Tempest Surge, and the nodachi left the second hound at 1 HP for Kaoru. No hero points spent. Garden of Healing after.</li>
+  <li><strong>Kaelen died.</strong> The ghosts brought him back. Doomed 1.</li>
+  <li><strong>The treasury</strong>: told Iryoku to take the chain shirt and Mu-Jin the wand. Took the Sacred Nimbus scroll; the GM gave me Life’s Fresh Bloom on my list. Took the Primeval Mistletoe.</li>
+  <li><strong>Xin Yue</strong>: hero-pointed initiative. Sacred Nimbus every round, both phases (72 damage). Failed Divine Wrath even with a hero point: 21 and sickened. Put Earth’s Bile on Xin Yue and on Kaelen, counting on his fire resistance; he rolled a 1 and took 20. Heal on Kaelen (20) in the second phase. Ignite Fireworks. <strong>Hero-pointed Moonlight Ray, 46: the last kill.</strong> Four hero points spent.</li>
+</ul>
+
+<h3>Things Zhen knows that the party does not</h3>
+<ul>
+  <li>Nothing held back. Zhen missed S14 in person; what he knows of it is what Mu-Jin said.</li>
+</ul>
+
+<h3>What Zhen is thinking about</h3>
+<ul>
+  <li><strong>Kaelen died, and came back marked.</strong> Doomed 1 for good. He goes in first, and twice now the enemy has gone straight for him. Mu-Jin wants Iryoku in front from now on.</li>
+  <li><strong>Battle Medicine and the healing load.</strong> Medic Dedication at level 8.</li>
+  <li><strong>Scrolls in a two-handed fighter’s hands.</strong> Sacred Nimbus is strong against fiends and undead, but it’s a Reflex save, and these Nindoru made theirs.</li>
+</ul>
+
+<h3>Open questions for next session</h3>
+<ul>
+  <li>Why did the ghosts bring Kaelen back, and what happens the next time?</li>
+  <li>Kugaptee rose before the roots took him. How long does the seal hold now?</li>
+  <li>Where do the trails to <strong>Heh Shan-Bao</strong> start, now that Kugaptee’s influence is diminished?</li>
+</ul>
+</section>
+
+</div>
+
+<style>
+.pax-notes {
+  background: #1f2832;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--lantern);
+  border-radius: 6px;
+  padding: 28px 30px;
+  box-shadow: inset 0 0 32px var(--lantern-glow), 0 4px 20px #00000060;
+}
+.pax-notes h2 { border-bottom-color: var(--lantern-dim); }
+.pax-notes h2::before { color: var(--lantern); }
+.pax-notes h3 { color: var(--amber); margin-top: 24px; }
+.pax-notes .pax-intro { color: var(--text-dim); font-style: italic; padding-bottom: 16px; border-bottom: 1px dashed var(--border); margin-bottom: 20px; }
+</style>
+</body>
+</html>

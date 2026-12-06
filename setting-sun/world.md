@@ -212,6 +212,20 @@ The last loop found the remaining team bases (a **shrine of Tsukiyo** with docks
 
 **Schedule**: next session (2026-11-29) is the **penultimate**; then two weeks off (optional one-shots); **final session 2026-12-20**.
 
+### Book 4, Session 24 — Semi-Finals on the Ocean Floor (2026-11-29)
+**The Night Market → conch pieces 4 and 5 (complete) → the sea parts → Tino's Toughest, corrupted, in Syndara's "semi-finals" → level 20.** Three fights, three wins; Ferrok dropped once (dying 4, hero points burned). Clutch's player arrived ~90 min in; **Cody ran Clutch in the Orochi fight** and Clutch sat out the Ravener.
+
+**The Night Market.** With Laruhao dead, the Night Parade's **tanuki leader** (name as heard: Rakanso / Rikanza; unconfirmed) thanked the party and set up a **level-20 Night Market** in the abandoned market (revisitable from anywhere on the island). Lore (via Seva): the Parade had been **stuck in Hao Jin's tapestry** until something let them out; **Syndara and Hao Jin were once near business partners who built demiplanes and sold them** to whoever could pay. Sold Laruhao's fan and instrument, six orichalcum ingots and the crystal ball → **15,750 gp each**. Orichalcum on Seva's weapon and Sattva's bow (Cody: bows count); two ingots saved for Clutch, unused.
+
+**Fetid Lotus Bog** — two **Orochi** (ten heads, 40-ft reach, Swallow Whole). Kills: Sattva (B), Seva (A). **Conch piece 4.**
+**Syndara's Trash Heap** — a dune of shattered statues, all of women; the **Ravener** (skeletal dragon, weak to cold and holy). Kill: Seva. **Conch piece 5: the Conch of the Depths is complete.** Hoard: Supreme Sturdy Shield (Ferrok), Dragon Handwraps (Clutch), a second Eternal Eruption (Sattva), **Bands of Force (Major)** (Sovael).
+
+**The parted sea.** Sovael blew the conch; the black sea parted into a dry trench toward the glass lighthouse. Halfway: the **Ocean Floor Arena**, with a standing 30-ft statue of an **Axiomite man** and a shattered one of a **Tian-Shu woman**. **Tino's Toughest, corrupted** and *"not in their right minds"*: Ji-yook a nine-tailed fox, Yabin a serpent-tailed nagaji, Takatorra a red-eyed tengu with serrated beak, Tino ten feet tall with four arms, kanabo and Irori's symbol. Syndara's voice: *"You've earned a shot at the semi-finals… Get past them and you'll earn your shot at the finals."* (Third meeting with the team: S9 spar, S13 rematch.)
+
+**The semi-finals** — won in eight rounds. Sovael opened at initiative 56 with **Conquering Soldiers**; Takatorra's Blade Barrage critted Ferrok four times (Sacred Covenant + all his hero points); Quandary (Seva's scroll, then Ferrok's innate) neutralised Takatorra; Synesthesia's Clumsy 3 decided 11 ally attacks. **When Ji-yook fell, Cody made Takatorra and Yabin elite (announced in the fiction).** Kills: Sattva (Tino), Ferrok (Ji-yook), **Sovael (Yabin, Fire Ray)**, Clutch (Takatorra). Seva's and Clutch's **Black Pearl aeon stones shattered**.
+
+**Level 20.** **Finale: December 20**, after two weeks off; Cody may run a gauntlet one-shot in between.
+
 ## The Tournament Proper — structure (from S16–S17)
 
 - **Double elimination.** All eight teams start in the winners' bracket. A loss drops a team to the losers' bracket; a loss there eliminates it. The losers'-bracket survivor meets the winners'-bracket winner in the final.
@@ -405,6 +419,12 @@ The last loop found the remaining team bases (a **shrine of Tsukiyo** with docks
 - **Ran-to** (Lightkeepers) — *"Well, tell them to stop!"* Ferrok thinks he may turn to the party's side. Cody: "a little blue goblin that body slams you."
 - **Tino** (Tino's Toughest) — alive; critically resisted the party's scry and now knows their rough direction. His team was eliminated by the Speakers to the Wind; why he might be on the island is unknown.
 
+### New NPCs — Session 24 (2026-11-29)
+
+- **The tanuki leader of the Night Parade** — name as heard Rakanso / Rikanza (spelling unconfirmed). Big-bellied, endless drinking gourd; runs the **Night Market**. Source of the tapestry and demiplane-business lore.
+- **Tino's Toughest (corrupted)** — Syndara's "semi-final" opponents, *"not in their right minds"*: **Tino** (ten feet, four arms, kanabo, champion with Retributive Strike — Cody: *"he already was a champion, he just never got to use his reactions before"*), **Takatorra** (red-eyed tengu, Blade Barrage), **Yabin** (nagaji, white serpent tail, arcane caster), **Ji-yook** (nine-tailed fox). All four killed by the party (Sattva: Tino; Ferrok: Ji-yook; Sovael: Yabin; Clutch: Takatorra).
+- **Syndara** (update) — an **Axiomite**; with Hao Jin, once built and sold demiplanes. The Night Parade was trapped in Hao Jin's tapestry until it got out.
+
 ## Key Locations
 
 - **Isle of Bonmou** ("Danger Island"): remote island hosting the Ruby Phoenix prequalifier. Vast, full of ancient ruins and sites untouched for centuries, deliberately stocked with dangerous wildlife as part of the test. Hao Jin reclaimed it and assigned each of the 32 teams a residence somewhere on it. *(Published AP spells it Bonmu; the GM says "Bonmou.")*
@@ -447,6 +467,10 @@ The last loop found the remaining team bases (a **shrine of Tsukiyo** with docks
 - **The Wall of Heaven / the Flying Mountains (S20)**: the north–south mountain range along Tian Xia's western edge; the Flying Mountains are its harshest range — fiends, elementals, people who go there to train and mostly don't come back.
 - **Iron Mountain (S20)**: one of the tallest peaks of the Wall of Heaven. **11,664 carved steps**; at the summit a steaming sulfur lake that won't freeze, twin vermilion shrine gates on a lone pier, and twelve Tian zodiac statues (some broken). **An island floats upside down above the summit** with an ocean blending into the sky; approach by air gets no closer and triggers a hall-of-mirrors mirage (mental damage). The plover chime points first at the island, then down to the summit.
 
+- **The Night Market** (Syndara's island) — the abandoned market, reopened by the Night Parade as a level-20 settlement; revisitable from anywhere on the island.
+- **The Ocean Floor Arena** — halfway along the trench the conch opened toward the glass lighthouse: a coral-grown dais and bleachers, a standing statue of an Axiomite man and a shattered statue of a Tian-Shu woman. Site of the semi-finals.
+- **Syndara's Trash Heap** — a sandy dune of shattered statues, every one of a woman, with gold and jewels; the Ravener's lair.
+
 ## The Party — Fists of the Ruby Phoenix (level 11+)
 
 Near-total roster turnover at the AP transition. Only the players carry over; most characters are new.
@@ -458,6 +482,7 @@ Near-total roster turnover at the AP transition. Only the players carry over; mo
 - **Level 19 as of S22 (2026-11-15).** Legendary Spellcaster: divine spell DC 45; one 10th-rank slot (Conquering Soldiers / Nullify). Guise of the Smirking Devil (Greater) replaced the Ash Gown.
 - Won the S22 dance-off and **declined the Intercessor title**.
 - S23: killed Laruhao (Syndara's enforcer) and Aolaz B; read the party's Haste scrolls.
+- **Level 20 as of S24 (2026-11-29).** Took **Bands of Force (Major)** (+3 item to AC and saves). S24: opened the semi-finals with Conquering Soldiers at initiative 56; killed Yabin.
 - **See**: `character-sheet.md`
 
 ### Clutch — Guardian — *(Bargrum's player)*
@@ -695,6 +720,14 @@ Near-total roster turnover at the AP transition. Only the players carry over; mo
 - **Radiant Warden** ×3 (telescope/scrap spider constructs; 400 HP, AC 42) — Radiant Beam lasers (51 force), Radiant Blast 50-ft cone (10d12 force, DC 42 Reflex), hammer with Shove. Physical resistance. Start far away.
 - **Laruhao** (475 HP, AC 44, immune visual) — Piercing Note (51 sonic), fighting fan (crit 77), **Dance, Puppets, Dance!** (troop acts), **Call Dancers** (heals troop up to 150). Behind an invisible wall (AC 10, hardness) on a 15-ft yagura. Worst save Reflex, no weakness.
 - **Dancing Night Parade** (troop; 700 HP, AC 43, **weak area/splash 15**, worst save Reflex) — Wasshoi! Wasshoi! and Seiya! Soiya! bursts, **Riotous Parade** aura (forced dancing: Slowed 1 on a failure), flies. Troops ignore single-target non-damaging effects. Collapsed when Laruhao died.
+
+### Session 24 New Enemies (Ruby Phoenix, Book 4)
+- **Orochi** ×2 (500 HP, AC 44, jaws +38, reach 40 ft) — **Orochi Flurry** (a jaws Strike at every creature in reach), Improved Grab, **Swallow Whole** (3d12+18). No weakness; Will lowest.
+- **Ravener** (gargantuan skeletal dragon; 600 HP, AC 45) — **Void Breath** (20d6, DC 44 Reflex, persistent void, drained; recharges on crits), **Arctic Rift** (tenth-rank 120-ft line, 14d8 cold, Fort, slowed 1), jaws +40 with Reactive Strike. **Weak to cold and holy**; Reflex lowest. Almost nobody in the party carries cold.
+- **Tino (corrupted)** (500 HP, AC 44) — *A Kanabo to an Oni* (+3 dice), Flurry of Blows, **Retributive Strike**, Ferocity.
+- **Takatorra (corrupted)** (475 HP, AC 44; elite 505 / AC 46) — **Blade Barrage** (five Strikes, can't be used while slowed), +40 (+42 elite), Reactive Strike, Kip Up.
+- **Yabin (corrupted)** (425 HP, AC 43; elite 455 / AC 45) — Cataclysm, Quickened Casting + Haste, Phantasmagoria, Metallic Meteorite Glyph, Telekinetic Bombardment, Phantasmal Calamity, Falling Stars (hits his own side); fangs + White Serpent Venom.
+- **Ji-yook (corrupted)** (450 HP, AC 44) — Foxfire Blast (+8d6 electricity, push), Feint, mobility.
 
 ### The action-economy lesson from S14
 Three of the five wins were decided by **denying enemy actions, not by damage**:

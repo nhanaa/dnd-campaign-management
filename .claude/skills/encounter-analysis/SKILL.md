@@ -157,6 +157,13 @@ A fight can be high-grind / low-threat (a big bag of HP that never hurt anyone) 
 
 ### THE VERDICT: re-priced XP (mandatory procedure — every fight, every creature)
 
+> 🛑 **STEP 0: CLASSIFY EACH CREATURE BEFORE TOUCHING THE MEDIAN GRID (Pax, 2026-12-06).**
+> Compare the as-run numbers with the book block:
+> - **Clean: it matches the book, or the book plus a standard Elite or Weak template applied exactly** (±2 to AC, attacks, DCs and saves; the template's HP change for its level band; ±2 Strike damage or ±4 limited-use damage). **Its effective level is book level +1 (Elite) or −1 (Weak). Do not run it through the median grid.** Record "book" / "Elite" / "Weak" and price it at that level.
+> - **Individually adjusted: the GM moved stats one by one** (HP raised without the AC/DC changes, a DC bumped on its own, new damage dice, numbers that fit neither the book nor a template). **Only these creatures go through steps 1–3 below.** Even then, read only the axes the creature actually used. An unused Strike says nothing about a caster.
+>
+> ⚠️ **Observed failure (Hellbreakers S32):** Sephone Haugini was a clean Elite of her L9 block, so she should have been L10. The grid read her as **L8**, because two of her five axes were a staff she never swung (+19 → L7, 11 damage → L3). The same grid read book-exact L4 Kylixes as L3 (0 XP). The fight was reported **Low** when it was **Moderate–Severe**. The grid exists to detect custom scaling. It is not a substitute for a level the book and the template already give.
+
 1. **Build level medians from the local packs** (every `type: "npc"` JSON in `pf2e/*bestiary*/**` + `pf2e/pathfinder-monster-core/`), per level: median **HP**, **AC**, **best Strike bonus**, **best Strike average damage per hit**, **spell DC**. Do not quote a table from memory.
 2. **Read each as-run axis of each creature as a level**: the highest level whose median ≤ the observed value. Above the top of the sample, extrapolate at the slope of the top five levels. Axes: HP (export-header exact or targeted floor), AC (CTX-derived clean base), best Strike bonus as logged, average damage per hit from the logged formula, DC as logged on PC saves. Skip an axis only if the creature genuinely has none (no spells → no DC).
 3. **Effective level = the median of those per-axis levels, rounded.** The median is deliberate: one extreme axis (a boss with 2× HP) can't drag the whole creature, and a lopsided build lands where most of its numbers sit.
@@ -450,7 +457,7 @@ Lead with the honest headline, and flag every estimate's uncertainty (enemy-modi
 
 Write the report, then walk this list against the actual file. Any "no" means the report is not done.
 
-- [ ] **Per-creature effective-level table exists**, every creature in every fight, each axis read against pack-derived medians, effective level = median of axes.
+- [ ] **Per-creature effective-level table exists**, every creature in every fight. Each creature is first classified clean (book / Elite / Weak → book level ±1) or individually adjusted. **Only individually adjusted creatures** are read against the pack-derived medians, using only the axes they actually used, with effective level = median of those axes.
 - [ ] **Per-fight verdict table is the FIRST table in the report**, with book XP + tier, as-run XP **with the per-creature arithmetic shown**, and a VERDICT column filled **only** from the as-run XP tier.
 - [ ] **No verdict word appears anywhere that isn't the as-run XP tier.** Grep the report for "in practice", "played as", "felt", "by feel", "Moderate–Severe" and similar hedges — each one must be context explaining a gap, never the classification.
 - [ ] Thresholds used match the **actual PC count** and party level, written out in the report.

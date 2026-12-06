@@ -432,6 +432,41 @@ The party finished clearing monster-held downtown Willowshore and ran the "long-
 
 **Carried-forward threads:** Yuni in six days · Pharasma's head in the sugi tree · the Main Hall and Pharasma statues · Heh Shan-Bao's mindscape · Xin Yue below · the traitors and the interlopers · the library poltergeists · what changed this cycle · Kaoru's mother · the unseen giant · the rest of fall downtime (and the loop's clock: last day of spring) · Candora's suspicion of You So-Jin · Mama Bao's grandfather · Yami · the Consecrate ledger · who else is an "old soul" · Mugirou's truce · Shinzo · the wrong-gods lantern secret (S2) · "blood will rise" · the Great Willow's promise and missing friend · the Noppera-Bo Hood, still never used · Weaver's hunting-spider venom (S7) · the lumber camp storeroom's hidden trap door · Mu-Jin's Desna adoption.
 
+
+### Session 14 (date not recorded; Pax absent) — The True Tan Sugi (fall, the Tan Sugi Monastery, 7108 IC)
+*Pax missed this session; the GM ran Zhen. No recording or roll log. Everything here comes from Mu-Jin's recap at the start of S15.*
+
+- **The true Tan Sugi** (over 100 ft) in the courtyard: a Kurobozu variant at its base and an **ogre spider** 50 ft up, asking the party to help destroy the tree. Refused; Mu-Jin killed the spider (Force Barrage), Iryoku the monk.
+- Mu-Jin: **the Tan Sugi dies within a few months if not cured**; the illness may come from its roots.
+- **Pharasma's statue head** recovered from 75 ft up the tree (Kaelen spotted it glowing blue). A **+1 striking ghost touch silver battle axe** pulled from the base.
+- Left-wing library: two **Ijda** (headless Nindoru, wicker-basket heads, broken katanas, red butterflies; "creatures of forgetfulness"). Kaelen nearly died.
+- Central chamber, the stone Tan Sugi statue: a haunt (Religion DC 25 / Intimidation DC 28; Mu-Jin disabled it) and a dozen paper monsters. Loot: **Spellguard Shield**.
+- A shrine purified; **Zhi Hui**: Kugaptee's body is **buried beneath the Tan Sugi**, sealed by Tan Sui Jing's reincarnated soul. After Zhi Hui's death the monastery lost its leadership and **Xin Yue** began working below to free him. Stairs down found.
+- Southwest room: two Kurobozu nearly killed Kaelen.
+
+### Session 15 (2026-12-04) — The Blade That Severs (fall, the Tan Sugi Monastery → Kugaptee's grave, 7108 IC)
+*All five PCs. XP: 56 + 80 + 144 = **280** (880 / 1,000; level 7 next session). Three fights. **Kaelen died and was revived — permanently doomed 1.** The GM now builds encounters for a five-player budget.*
+
+**Pharasma's statue restored.** Bound in bloodstained ropes hung with bones and dried meat, guarded by three **Sojiruh** (Nindoru fiends: Manifest Armor, Stolen Scream, Noise Blast; weak to silver). Mu-Jin purified it (Crafting); the head reattached. Effects: **every monastery tree except the Tan Sugi healed**, the weeds withered, the southern courtyard water ran pure, **the barrier over the way down to the grave faded**, and any room with a purified statue is a safe rest. **Zhi Hui**: defeat **Xin Yue** in Kugaptee's grave. **Nindoru are weak to silver.**
+
+**The cavern below.** A Kurobozu (Foundry: **The Chewer**, a Monk of Kugaptee variant) playing fetch with three **elite hell hounds** and a human skull. **Kaelen died** there (throat torn out by a hound) after the GM asked his player whether it made sense for his story and he agreed. **A swirl of ghosts revived him**, fully, with **permanent doomed 1**. Cause unknown (Mu-Jin's Recall Knowledge: "absolutely zero idea"; Iryoku guesses the time loop).
+
+**The GM's death rule (the rest of the AP):** each death adds an increasing **permanent doomed** condition; at **doomed 4 the soul is shredded** and the character is gone; nothing in the adventure removes it. (The rule opens "once you reach…" with a word the recording garbles.)
+
+**The false treasury.** Sangpotshi monasteries build intentionally empty treasuries to teach that material wealth means nothing; the corrupted monks stocked this one with their victims' valuables.
+
+**Kugaptee's grave.** Sixty feet down: the Tan Sugi's roots, far too large for the tree, *"a supernatural manifestation of that ancient clash between Tan Sui Jing and Kugaptee,"* dripping fresh blood. **Xin Yue** (Zhi Hui's corrupted student; Foundry elite level 8): *"Great Kugaptee stirs in his grave, but he needs more time to finish the consumption of [Tan] Sui Jing's soul. Your flesh, your blood, and your lives will quicken this process… I shall be the blade that severs you from the trap you know as the cycle of life and death."* **Zhi Hui** poured herself into the roots and crushed Xin Yue's Nindoru (Meokdan). Mu-Jin killed Xin Yue; **Profane Reincarnation** (once every 1,000 days) brought her back with the Nindoru, and Kugaptee's petrified fingers flexed in the walls. Kaelen killed the reborn Xin Yue; Zhen's Moonlight Ray the last Meokdan.
+
+**The grave restored.** A many-armed form of bloody mist and shadow (**Kugaptee**) rose and the roots wrapped it and cut off its roar. **"The fiend's grave has been restored, and the immediate threat he poses to Willowshore is no more."** Xin Yue's dead human body lies in the cramped root-cave. The monastery's creatures are gone and **the Tan Sugi stands healthy**. The secret library's books can go back to Willowshore; it is still fall.
+
+**Loot:** Healer's Gloves (Kaelen) · Healer's Toolkit (Expanded) (Zhen) · 2 moderate healing potions · +1 chain shirt (Iryoku) · Wand of Clear Mind (rank 2) (Mu-Jin) · Emerald Grasshopper · coins (54 gp, 430 sp, 1,600 cp, split) · jewelry (Mu-Jin). Kaoru now wields a **+1 striking silver shortsword as his ninjato**. From the S13 scrolls: Zhen has **Life's Fresh Bloom** on his list (GM ruling) and cast **Sacred Nimbus** from its scroll; Mu-Jin took Wall of Mirrors (for Weaver), with Tomorrow's Dawn and Entangle Fate. Zhen took the Primeval Mistletoe.
+
+**New creatures:** Sojiruh · Ijda (S14) · ogre spider (S14) · elite hell hounds · The Chewer (Kurobozu) · Xin Yue.
+**New locations:** the Pharasma statue room · the false treasury · the hell-hound cavern · **Kugaptee's grave** (the root cavern).
+**Resolved:** Pharasma's head and statue · Xin Yue · Kugaptee's immediate threat to Willowshore · the Tan Sugi's sickness.
+
+**Carried-forward threads:** Kaelen's doom and why the ghosts revived him · Kugaptee sealed, not destroyed · the trails to Heh Shan-Bao, now that Kugaptee's influence is diminished · the books back to Willowshore and the rest of fall · the loop's clock (last day of spring) · Yuni · the Emerald Grasshopper's repair kit · Kaoru's mother · the unseen giant · Candora's suspicion of You So-Jin · Mama Bao's grandfather · Yami · the Consecrate ledger · who else is an "old soul" · Mugirou's truce · Shinzo · the wrong-gods lantern secret (S2) · "blood will rise" · the Great Willow's promise and missing friend · the Noppera-Bo Hood, still never used · Weaver's hunting-spider venom (S7) · the lumber camp storeroom's hidden trap door · Mu-Jin's Desna adoption.
+
 ---
 
 *Update after each session. Keep AP-spoiler content out until it's revealed in play.*
