@@ -901,12 +901,13 @@ Before finishing the HTML, verify:
 
 ### Step 7: Apply Campaign File Updates (auto-write — no confirmation)
 
-> **AUTO-APPLY (Pax, 2026-11-14):** *"change the skill so it auto applies world and dynamics. Kinda tired of having to confirm everytime."* Write the updates directly. Do not show a diff and wait, and do not ask. He corrects on review, the same as the recap.
+> **AUTO-APPLY (Pax, 2026-11-14):** *"change the skill so it auto applies world and dynamics. Kinda tired of having to confirm everytime."* Write the updates directly. Do not show a diff and wait, and do not ask. He corrects on review, the same as the recap. **(2026-12-10: extended to the repo-root `CLAUDE.md` campaigns row — item 3.)**
 
 After the recap has passed Step 5.7, write the updates to:
 
 1. **`<campaign>/world.md`** — new NPCs, locations, creatures encountered, lore, story developments; refresh **Current State & Trackers** (demote the old block to "Prior State"); append the **Session Log** entry.
 2. **`<campaign>/dynamics.md`** — the "Current through Session N" header with an in-brief line, party-row kit/gear changes, NPC relationships, and the ACTIVE plot-thread block for the current arc (rewrite it to the new state; mark resolved threads).
+3. **Repo-root `CLAUDE.md` — this campaign's row in the `## Campaigns` table only.** Bring the Character and status columns up to date: Pax's current PC and level, a death (`~~Name~~ **DIED S<N> (<date>)**`, new PC TBD), retirement, replacement, joining/leaving the table, book/arc transitions, and the "as of S<N>" marker. Keep it one row, in the existing terse style; don't touch any other row or section of `CLAUDE.md` (rules guidance, hero-point notes, etc. — if one of those looks stale, mention it in the final report instead). If nothing in the row changed this session, leave it alone and say so. (S17 of `abomination-vault/` is why: the row still said "Argon died S4; new Lv5 PC TBD" after Snagg's whole run and death.)
 
 Rules:
 - **Only post-review facts.** Everything written must already be in the finalized recap (after every reviewer flag is resolved). Never carry a fact that a reviewer corrected, and never write an unresolved "Calls I made" item as settled. Say it's uncertain, or leave it out.
@@ -920,7 +921,7 @@ Rules:
 When complete, report:
 - Transcript location (JSON + SRT)
 - Session recap location (MD + HTML)
-- What was written to world.md and dynamics.md (short bullet list per file — already applied)
+- What was written to world.md and dynamics.md (short bullet list per file — already applied), and the `CLAUDE.md` campaigns-row change (or "row unchanged")
 - "Calls I made"
 
 ## Error Handling

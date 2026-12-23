@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 16 &mdash; A Feast for the Kami</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+
+:root {
+  --bg-deep: #0f1418;
+  --bg-card: #171f26;
+  --bg-card-hover: #1f2832;
+  --border: #2a3540;
+  --border-bright: #3e4a58;
+  --text: #e2e8ee;
+  --text-dim: #a0a8b2;
+  --text-bright: #f0f4f8;
+  --crimson: #a82840;
+  --crimson-bright: #c83858;
+  --crimson-glow: #a8284030;
+  --cyan: #4a7088;
+  --cyan-bright: #6890a8;
+  --cyan-glow: #4a708824;
+  --lantern: #d4a050;
+  --lantern-dim: #a07838;
+  --lantern-glow: #d4a05024;
+  --amber: #e8be78;
+  --amber-glow: #e8be7822;
+  --violet: #7a5a98;
+  --violet-glow: #7a5a9822;
+  --jade: #5a8870;
+  --jade-glow: #5a887022;
+  --shadow: #46506a;
+  --shadow-glow: #46506a22;
+  --blood-orange: #c46838;
+  --blood-orange-glow: #c4683822;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 10% 5%, #4a708818 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 90%, #a8284018 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 60%, #1a232c14 0%, transparent 60%);
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 90%, #4a708814 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 10%, #a8284010 0%, transparent 50%);
+  animation: fog-breathe 12s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes fog-breathe {
+  0%   { opacity: 0.4; }
+  100% { opacity: 0.7; }
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 60px 28px 120px;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 64px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.header::before {
+  content: '\2740';
+  display: block;
+  color: var(--lantern);
+  font-size: 22px;
+  margin-bottom: 14px;
+  text-shadow: 0 0 16px var(--lantern-glow);
+}
+
+h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-weight: 700;
+  font-size: clamp(30px, 5.5vw, 48px);
+  line-height: 1.2;
+  color: var(--text-bright);
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 24px #4a708818;
+}
+
+.subtitle {
+  font-size: 17px;
+  color: var(--lantern);
+  font-weight: 500;
+  margin-bottom: 22px;
+  letter-spacing: 0.4px;
+  font-style: italic;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.meta-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 6px 13px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+}
+
+h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 21px;
+  color: var(--text-bright);
+  margin-bottom: 26px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+  position: relative;
+}
+
+h2::before { content: '\2740'; color: var(--lantern); margin-right: 10px; font-size: 14px; }
+
+h3 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; color: var(--text-bright); margin-bottom: 12px; letter-spacing: 0.3px; }
+h4 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 16px; color: var(--text-bright); margin-bottom: 10px; letter-spacing: 0.3px; }
+
+section { margin-bottom: 56px; }
+p { margin-bottom: 14px; color: var(--text); }
+ul { margin: 10px 0 18px 22px; }
+li { padding: 7px 0; color: var(--text); }
+strong { color: var(--text-bright); font-weight: 600; }
+em { color: var(--text-dim); font-style: italic; }
+
+.composition-bar { display: flex; height: 14px; border-radius: 3px; overflow: hidden; border: 1px solid var(--border); margin: 20px 0 14px; }
+.comp-seg { height: 100%; }
+.comp-rp { background: var(--violet); }
+.comp-combat { background: var(--crimson); }
+.comp-explore { background: var(--cyan); }
+.comp-social { background: var(--lantern); }
+.comp-mystery { background: var(--blood-orange); }
+
+.composition-legend { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.4px; }
+.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+.party-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.char-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--lantern-dim); border-radius: 6px; padding: 18px 20px; transition: all 0.2s ease; }
+.char-card:hover { background: var(--bg-card-hover); border-color: var(--border-bright); box-shadow: 0 4px 18px #00000060; }
+.char-name { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; color: var(--text-bright); margin-bottom: 3px; }
+.char-class { font-size: 13px; color: var(--text-dim); margin-bottom: 8px; }
+.char-player { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.2px; padding-top: 8px; border-top: 1px solid var(--border); }
+.char-zhen { border-left-color: var(--shadow); }
+.char-iryoku { border-left-color: var(--jade); }
+.char-kaelen { border-left-color: var(--cyan); }
+.char-kaoru { border-left-color: var(--violet); }
+.char-mujin { border-left-color: var(--blood-orange); }
+.char-card.absent { opacity: 0.6; }
+.char-absent-tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--crimson-bright); text-transform: uppercase; letter-spacing: 1.2px; margin-top: 4px; }
+
+.summary { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 28px 30px; box-shadow: 0 2px 16px #00000040; }
+.summary p { font-size: 16px; line-height: 1.75; }
+
+.timeline { position: relative; padding-left: 28px; border-left: 2px solid var(--border); }
+.act { position: relative; margin-bottom: 38px; }
+.act::before { content: ''; position: absolute; left: -36px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--lantern); box-shadow: 0 0 10px var(--lantern-glow); border: 2px solid var(--bg-deep); }
+.act.combat::before { background: var(--crimson); box-shadow: 0 0 10px var(--crimson-glow); }
+.act.rp::before { background: var(--violet); box-shadow: 0 0 10px var(--violet-glow); }
+.act.explore::before { background: var(--cyan); box-shadow: 0 0 10px var(--cyan-glow); }
+.act.social::before { background: var(--lantern); box-shadow: 0 0 10px var(--lantern-glow); }
+.act.mystery::before { background: var(--blood-orange); box-shadow: 0 0 10px var(--blood-orange-glow); }
+.act-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.6px; margin-bottom: 6px; }
+.act-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 20px 24px; }
+.act-card ul { margin-left: 18px; }
+
+.combat-box { background: linear-gradient(135deg, #171f26, #1c1a22); border: 1px solid var(--border); border-left: 3px solid var(--crimson); border-radius: 6px; padding: 22px 26px; margin: 20px 0; box-shadow: inset 0 0 24px var(--crimson-glow); }
+.combat-box h3 { color: var(--text-bright); }
+.combat-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dim); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: 1.2px; }
+.combat-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0 18px; padding: 14px 16px; background: #0a0e12; border: 1px solid var(--border); border-radius: 4px; }
+.combat-stat-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 4px; }
+.combat-stat-value { font-size: 14px; color: var(--text-bright); font-weight: 500; }
+
+.spotlight-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.spotlight { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--lantern-dim); border-radius: 6px; padding: 22px 26px; transition: all 0.2s ease; }
+.spotlight:hover { background: var(--bg-card-hover); border-color: var(--border-bright); box-shadow: 0 4px 18px #00000060; }
+.spotlight.s-zhen { border-left-color: var(--shadow); }
+.spotlight.s-iryoku { border-left-color: var(--jade); }
+.spotlight.s-kaelen { border-left-color: var(--cyan); }
+.spotlight.s-kaoru { border-left-color: var(--violet); }
+.spotlight.s-mujin { border-left-color: var(--blood-orange); }
+.spotlight h4 { font-size: 18px; }
+
+.loot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.loot-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; }
+.loot-item.magical { border-color: var(--lantern-dim); background: linear-gradient(135deg, #171f26, #20231a); box-shadow: inset 0 0 20px var(--lantern-glow); }
+.loot-name { font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
+.loot-item.magical .loot-name { color: var(--amber); }
+.loot-source { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 8px; }
+.loot-note { font-size: 13px; color: var(--text-dim); }
+
+.xp-banner { margin-top: 20px; padding: 14px 22px; background: var(--bg-card); border: 1px solid var(--lantern-dim); border-radius: 6px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--lantern); text-transform: uppercase; letter-spacing: 1.4px; box-shadow: 0 0 20px var(--lantern-glow); }
+.xp-banner strong { color: var(--amber); font-size: 16px; font-family: 'Inter', sans-serif; }
+
+blockquote { border-left: 3px solid var(--lantern-dim); background: #4a708808; padding: 16px 22px; margin: 14px 0; border-radius: 0 4px 4px 0; color: var(--text); font-style: italic; }
+blockquote strong { font-style: normal; }
+blockquote .attribution { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.4px; margin-top: 8px; font-style: normal; }
+
+.threads { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 24px 28px; }
+.threads ul { margin-left: 20px; list-style: none; padding-left: 0; }
+.threads li { position: relative; padding: 9px 0 9px 26px; }
+.threads li::before { content: '\2740'; position: absolute; left: 0; color: var(--crimson); font-size: 12px; top: 11px; }
+
+.cliffhanger { background: linear-gradient(135deg, #1c1014, #251018); border: 1px solid var(--crimson); border-left: 4px solid var(--crimson); border-radius: 6px; padding: 28px 30px; box-shadow: 0 0 40px var(--crimson-glow); position: relative; overflow: hidden; }
+.cliffhanger::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, #c4683810 0%, transparent 70%); pointer-events: none; }
+.cliffhanger .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--crimson-bright); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; display: block; }
+.cliffhanger p { color: var(--text); position: relative; z-index: 1; }
+.cliffhanger .big-line { font-family: 'Cinzel Decorative', serif; font-size: 22px; color: var(--text-bright); line-height: 1.4; margin: 18px 0 10px; display: block; text-shadow: 0 0 20px var(--crimson-glow); }
+.cliffhanger .speaker { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.4px; display: block; }
+</style>
+<style>
+.pax-notes {
+  background: #1f2832;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--lantern);
+  border-radius: 6px;
+  padding: 28px 30px;
+  box-shadow: inset 0 0 32px var(--lantern-glow), 0 4px 20px #00000060;
+}
+.pax-notes h2 { border-bottom-color: var(--lantern-dim); }
+.pax-notes h2::before { color: var(--lantern); }
+.pax-notes h3 { color: var(--amber); margin-top: 24px; }
+.pax-notes .pax-intro { color: var(--text-dim); font-style: italic; padding-bottom: 16px; border-bottom: 1px dashed var(--border); margin-bottom: 20px; }
+</style>
+
+</head>
+<body>
+<div class="container">
+
+<header class="header">
+  <h1>A Feast for the Kami</h1>
+  <div class="subtitle">Season of Ghosts · Session 16 · Home to Willowshore: a fire, an empty grave, a feast for forty kami, and a man who simply vanished</div>
+  <div class="meta-row">
+    <span class="meta-pill">2026-12-11</span>
+    <span class="meta-pill">Pathfinder 2e Remastered</span>
+    <span class="meta-pill">~3h 15m</span>
+    <span class="meta-pill">Fall weeks 8–13 → the first day of winter · 7108 IC</span>
+    <span class="meta-pill">Level 6 → 7 · no combat</span>
+  </div>
+</header>
+
+<div class="composition-bar">
+  <div class="comp-seg comp-explore" style="width:40%"></div>
+  <div class="comp-seg comp-social" style="width:22%"></div>
+  <div class="comp-seg comp-rp" style="width:22%"></div>
+  <div class="comp-seg comp-mystery" style="width:16%"></div>
+</div>
+<div class="composition-legend" style="margin-bottom:36px">
+  <span><span class="legend-dot" style="background:var(--cyan)"></span>Downtime, Loot &amp; Leveling 40%</span>
+  <span><span class="legend-dot" style="background:var(--lantern)"></span>The Kami Feast 22%</span>
+  <span><span class="legend-dot" style="background:var(--violet)"></span>Recap &amp; Table Talk 22%</span>
+  <span><span class="legend-dot" style="background:var(--blood-orange)"></span>Omens &amp; Mysteries 16%</span>
+</div>
+
+<h2>The Party</h2>
+<div class="party-grid">
+  <div class="char-card char-zhen">
+    <div class="char-name">Zhen Stillness</div>
+    <div class="char-class">Samsaran (Hungerseed) Animist 6→7 — Liturgist · Druid FA</div>
+    <div class="char-player">Pax</div>
+  </div>
+  <div class="char-card char-kaelen">
+    <div class="char-name">Kaelen Ashford</div>
+    <div class="char-class">Human Monk 6→7 — bo staff, Staff Acrobat; monk of Sangpotshi · <strong>doomed 1</strong></div>
+    <div class="char-player">cajun_code</div>
+  </div>
+  <div class="char-card char-kaoru">
+    <div class="char-name">Kaoru</div>
+    <div class="char-class">Kitsune Magus 6→7 — Aloof Firmament</div>
+    <div class="char-player">magus player</div>
+  </div>
+  <div class="char-card char-mujin">
+    <div class="char-name">Mu-Jin</div>
+    <div class="char-class">Witch 6→7 — Spinner of Threads (occult); familiar <strong>Weaver</strong></div>
+    <div class="char-player">snotierknave69</div>
+  </div>
+  <div class="char-card char-iryoku">
+    <div class="char-name">Iryoku-Yasha</div>
+    <div class="char-class">Yaksha Kineticist 6→7 (Wood/Fire)</div>
+    <div class="char-player">legendfather (Patrick)</div>
+  </div>
+</div>
+<p style="color:var(--text-dim);font-style:italic;margin-top:14px">The whole session is on the recording. There is no Foundry log and there was no combat, so every result here is what the GM said aloud; where he gave no number, there isn’t one. Kaelen’s and Kaoru’s players share a house and the recording mixed their voices, so their lines are attributed by content. <strong>Go</strong>, <strong>Ninak</strong>, <strong>Kimchi</strong> and <strong>Kahoshi</strong> are spelled from the audio.</p>
+
+<h2>Session Summary</h2>
+<div class="summary">
+<p>The party came home. Iryoku recapped the monastery for a hero point and Mu-Jin added the part he’d skipped (Kaelen’s death, and Mu-Jin’s warning that if they die too much their very souls could be torn to shreds). The library’s books came back to Willowshore with them, and everyone rested to full. Then the GM told them what had happened while they were gone: <strong>Go</strong>, a fisherman who had lost his little brother to the Ceiba River years ago and always felt haunted by it, went back to the spot where the boy drowned. A haunt born of his own shame was really there, and it dragged him under. The town lost a point of Hope. Mu-Jin: <em>“This was an event we missed because we went off to deal with the monster.”</em></p>
+<p>What followed was almost six weeks of fall downtime, and a lot happened in it. <strong>A fire broke out at the Willowshore Stables.</strong> The party put it out fast: Iryoku’s Athletics check was a critical success and Kaoru buried part of it under Exploding Earth. In the ashes was <strong>a charred tengu skeleton with a mark of crime etched into its skull</strong>, its head cut off by a heavy blade. That was <strong>Ninak</strong>, an arsonist the town beheaded and buried in an unmarked grave northwest of town years ago. The party found the grave in ten minutes. <strong>It had been dug open from the inside.</strong> Iryoku ran the party’s loot through his spreadsheet and the party sold roughly 600 gold of what nobody used, including the Noppera-Bo Hood that never once came out of the stash. In week nine <strong>Iryoku climbed thirty feet up a tree and rescued Kimchi the cat</strong>, for one Hope point and (the GM, reading straight from the book) 10 experience. Zhen: <em>“No. Not enough.”</em></p>
+<p>In week ten <strong>Shinzo</strong> came back to the rebuilt tea house with an idea. The town’s food and walls were in good shape, he said, but its spirits needed lifting too, and he didn’t mean only the townsfolk. He meant the <strong>kami</strong>. He suggested a feast for them, with the <strong>Great Willow</strong> and <strong>Kahoshi</strong> (the kami of the Desna shrine) invited. The party spent the whole week on it. Iryoku performed his way through three critical successes in a row (<em>“you could say the spirits are with you”</em>), Mu-Jin crafted the banquet and decorated, Zhen told religious stories until a hero point and the Great Willow’s arrival turned the last one into a critical success, and Kaelen and Kaoru filled out the entertainment. At sunset <strong>nearly forty kami</strong> came out of the walls, statues, gardens and road signs of Willowshore, giggling and gossiping, more than twice what anyone in town thought lived there, and filled the tea house. Mu-Jin ran the banquet. For the show, Iryoku danced a war dance, Mu-Jin handed out little crafted idols of the kami in their own image, and Zhen honored them with his reverence. Every threshold was cleared. The kami promised to guard the town’s food stores through the winter, Southbank gained reputation, the kami left everyone a gift (a Diplomat’s Badge for Iryoku, +1 armor potency runes for the others), and Shinzo brought a book of tea rituals. <strong>The party reached level 7.</strong></p>
+<p>Then <strong>Kaelen had a nightmare</strong>: everyone in Willowshore going about their day with their heads replaced by clouds of blood-red butterflies, something unseen stalking him, and when he woke, his own face hanging upside down at the foot of the bed, watching him. It broke into razor-winged red butterflies and was gone. He made the Will save. Two quiet weeks passed. On <strong>the last day of fall</strong> the rain and frost came in, and word came with them: <strong>Kum Soon-Chong, the stable master, has vanished.</strong> There were no tracks and no trace of magic. Mu-Jin read the house: he had been in the middle of mending a horseshoe and simply stopped existing. The party searched the stables, the houses around it and the houses around those until nightfall, and found nothing. <strong>It is now the first day of winter.</strong> The GM: you’re officially halfway through the adventure path.</p>
+</div>
+
+<h2>Timeline</h2>
+<div class="timeline">
+
+  <div class="act rp">
+    <div class="act-label">Prologue · Recap &amp; Homecoming · 0:00–8:00</div>
+    <div class="act-card">
+      <h3>Home, and one we couldn’t save</h3>
+      <ul>
+        <li><strong>Iryoku gave the recap</strong> for a hero point: the Pharasma statue, the cavern of Nindoru, Zhi Hui taking the roots, Xin Yue’s reincarnation, the <em>“final horde fight.”</em></li>
+        <li><strong>Mu-Jin added what was missing</strong>: the Kurobozu and the hell hounds, Kaelen’s death and return, and his warning that if they die too much, <em>“our very souls could be torn to shreds.”</em></li>
+        <li>The books from the monastery’s secret library came home with them. Everyone rested to full: spells, focus points, HP.</li>
+        <li>Kaelen’s doom carried over. Zhen: <em>“He can’t escape it. He’ll be doomed again.”</em></li>
+        <li><strong>Go</strong>, a fisherman who had lost his younger brother to the Ceiba River after leaving him alone to sneak off and play, went back to the spot. A haunt <em>“of his own shame”</em> was real, and it dragged him under. <strong>−1 Hope.</strong> The haunt is gone.</li>
+        <li>Mu-Jin: <em>“This was an event we missed because we went off to deal with the monster.”</em> It is the <strong>eighth week of fall</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act mystery">
+    <div class="act-label">Act I · Week 8 · The Stables Fire · 8:00–17:40</div>
+    <div class="act-card">
+      <h3>A skeleton in the ashes</h3>
+      <ul>
+        <li><strong>A fire at the Willowshore Stables</strong> threatened the town: a 3-Victory-Point challenge, spells allowed and rolled through their tradition.</li>
+        <li><strong>Iryoku</strong> asked about Base Kinesis on Nature, then rolled Athletics instead (<em>“because six lower”</em>): a <strong>critical success</strong>, worth an extra Hope point. <strong>Kaoru</strong> cast <strong>Exploding Earth</strong> beside the fire to throw dirt over it.</li>
+        <li><strong>Mu-Jin</strong> proposed Force Barrage to knock buildings down as a firebreak. The GM: <em>“Just as a warning, you’re trying to put out the fire, not the building.”</em> Under control <em>“with a triumphant success.”</em></li>
+        <li>In the ashes: <strong>a charred tengu skeleton</strong>, a mark of crime etched into its skull, its head severed by a heavy blade, the skeleton intact.</li>
+        <li><strong>Ninak</strong>: an arsonist from a short reign of terror in Willowshore, beheaded, marked for punishment in the afterlife, buried in an unmarked grave northwest of town.</li>
+        <li>The party found the grave in ten minutes. <strong>It had been dug up from within.</strong> +1 Southbank, 80 XP. Mu-Jin: <em>“Almost there boys, level 7.”</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act explore">
+    <div class="act-label">Act II · Week 8 · Loot Triage · 17:40–46:20</div>
+    <div class="act-card">
+      <h3>The spreadsheet</h3>
+      <ul>
+        <li><strong>Zhen opened it</strong>: <em>“Do we even need money? How much money do we have? Should we try selling some stuff for money?”</em> <strong>Iryoku</strong> had a spreadsheet ready and went item by item.</li>
+        <li><strong>Zhen tested the Verdant Staff</strong> on his own sheet (sacrificing Moonlight Ray: six charges) to settle whether he could charge it; Iryoku had the rule right. He passed: <em>“Oaken Resilience is the only one of real worth on there… I don’t usually have a free hand anymore.”</em></li>
+        <li>Zhen talked Iryoku through Shield Block for the sturdy shield (<em>“It’s honestly not bad on a caster”</em>). He argued for putting the Vitalizing rune on someone (<em>“We do have a lot of undead in this campaign so far”</em>), and <strong>Kaoru took it</strong> for his silver sword.</li>
+        <li><strong>Kept</strong>: the library’s books (Mu-Jin: <em>“Those are important. Don’t get rid of those”</em>; the GM agreed <em>“as a GM hint”</em>), the Emerald Grasshopper, Grim Trophies (Iryoku), Escape Fulu and Tin of Rare Tea (Mu-Jin). Zhen offered to take the Clot of Crystallized Blood.</li>
+        <li><strong>Sold</strong>: the battle axe, blasting stone, sturdy shield, Verdant Staff, the <strong>Noppera-Bo Hood</strong> (Mu-Jin: <em>“none of us are really sneaky”</em>), the thurible, opals, spirit-trap supplies, potency crystal, Bright Blue Orchid, soap and stumbling fulus: about 514 gp, plus about 110 for the axe.</li>
+        <li>Mu-Jin will feed the Entangle Fate scroll to Weaver at level 7.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act social">
+    <div class="act-label">Act III · Weeks 8–9 · Downtime &amp; Kimchi · 46:20–1:14:05</div>
+    <div class="act-card">
+      <h3>A cat thirty feet up</h3>
+      <ul>
+        <li>Zhen got the planning started (<em>“I guess just make some money. Or we can do the thing… where we earn hope…”</em>). Mu-Jin’s question made the GM check the rules: <strong>one preparation activity plus one other downtime activity per week</strong>. He went back to week 8 so everyone could add the one they’d missed.</li>
+        <li><strong>Zhen</strong>: a critical Aid Harvest after a hero-point reroll (two food; <em>“For winter as well”</em>), Reinforce Buildings (one security), Earn Income with Religion both weeks.</li>
+        <li><strong>Mu-Jin</strong>: a ceremony (one Hope), Aid Townsfolk (one security, one Hope), and <strong>retrained Elemental Betrayal into Veil of Dreams</strong> (<em>“it doesn’t stack well with Iryoku’s fire aura thing”</em>), after checking that ghosts aren’t mindless.</li>
+        <li><strong>Iryoku</strong> retrained Hardwood Armor into <strong>Versatile Blasts</strong> (<em>“I have medium armor proficiency now”</em>). <strong>Kaelen</strong> hero-pointed a Society ceremony to a success. <strong>Kaoru</strong> Aided the Hunt twice.</li>
+        <li><strong>Kimchi</strong>, a fluffy orange-and-white cat, chased a squirrel 30 feet up a tree. <strong>Iryoku climbed it</strong>, wrapped her in kinesis-grown wood for the grab, and climbed down at −2 while she clawed at him.</li>
+        <li>One Hope and 10 XP, <em>“just to mess with you, because this is what the book says.”</em> Zhen: <em>“No. Not enough.”</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act social">
+    <div class="act-label">Act IV · Week 10 · Preparing the Feast · 1:15:05–1:36:40</div>
+    <div class="act-card">
+      <h3>Shinzo’s idea</h3>
+      <ul>
+        <li><strong>Shinzo</strong>, at the rebuilt Cerulean Tea House: <em>“spiritual well-being is just as important as physical well-being.”</em> Lift the spirits of the town’s actual spirits, the <strong>kami</strong>. A feast on the last day of the week, with the <strong>Great Willow</strong> and <strong>Kahoshi</strong> invited.</li>
+        <li>Iryoku asked for <strong>armor potency runes</strong> for everyone: <em>“I’m the only one who has one.”</em></li>
+        <li>Three checks each. Decoration (Art Lore, Performance), Banquet (Food Lore, Drink Lore, Crafting), Entertainment (Religion, Diplomacy). Four points in each to succeed.</li>
+        <li><strong>Iryoku</strong>: Performance, <strong>three critical successes running</strong>, every bonus point into banquet. The GM: <em>“You could say the spirits are with you.”</em></li>
+        <li><strong>Mu-Jin</strong>: Art Lore and Crafting, a reroll and a hero point. <strong>Zhen</strong>: <em>“I can tell some religious story… even more story about religion.”</em> A hero point and the Great Willow’s +1 made the third a critical success.</li>
+        <li><strong>Kaelen</strong>’s hero-pointed Religion success reached the entertainment threshold. <strong>Kaoru</strong>’s mic died; the GM rolled his Diplomacy twice, past the bonus breakpoint, the second <em>“just barely.”</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act social">
+    <div class="act-label">Act V · Week 10 · The Feast · 1:36:40–1:52:40</div>
+    <div class="act-card">
+      <h3>Forty kami at the tea house</h3>
+      <ul>
+        <li>At sunset dozens of kami came out of hiding, <em>“muttering and giggling and gossiping among themselves,”</em> and paraded up the streets past the gawking townsfolk: nearly forty, <em>“well over twice the amount of kami that anyone in town suspected dwelled within Willowshore,”</em> the Great Willow towering over the rest.</li>
+        <li><strong>Mu-Jin organized</strong> the banquet with Society: the kami were <em>“delighted.”</em></li>
+        <li>The show: <strong>Iryoku danced a war dance.</strong> <strong>Mu-Jin made little idols</strong> for most of the kami: <em>“Here’s a little idol thing for you, in your image”</em> (crit). <strong>Zhen showed them his reverence</strong> (crit).</li>
+        <li>Rewards: the kami guard the food stores all winter; Hope, Food and Security from each category; <strong>+1 Southbank</strong>, on Mu-Jin’s reasoning (<em>“more reverent towards the kami”</em>).</li>
+        <li>The kami’s gifts: a <strong>Diplomat’s Badge</strong> for Iryoku, <strong>+1 armor potency runes</strong> for the rest. Shinzo’s: a book of tea rituals.</li>
+        <li>Kaoru’s player came back at about 1:50 (mic trouble; Kaelen’s player had gone to knock on the office door).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act explore">
+    <div class="act-label">Act VI · Level 7 · 1:52:40–2:15:55</div>
+    <div class="act-card">
+      <h3>Seventh level</h3>
+      <ul>
+        <li><strong>Kaelen</strong>: master Will, <strong>Diehard</strong>, General Training, a full Strength boost, master Acrobatics. The Die Hard Christmas-movie argument followed.</li>
+        <li>The GM asked whether anyone really uses Battle Medicine. Zhen: <em>“Only me.”</em></li>
+        <li><strong>Mu-Jin</strong>: <strong>Nindoru Lore</strong> (<em>“because we can’t even count those fuckers”</em>); Tomorrow’s Dawn, Entangle Fate and Wall of Mirrors added to his book; a retrieval belt.</li>
+        <li><strong>Zhen</strong> went looking for <strong>Sacred Nimbus</strong>; Iryoku pointed him to the compendium packs (the GM hides AP spells from the browser to avoid spoilers).</li>
+        <li>The GM explained his homebrew Learn a Spell, and his plan for completed-AP Discord tags.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act mystery">
+    <div class="act-label">Act VII · Week 11 · Kaelen’s Nightmare · 2:16:10–2:28:45</div>
+    <div class="act-card">
+      <h3>The face at the foot of the bed</h3>
+      <ul>
+        <li>A secret GM roll. In Kaelen’s dream, <em>“each and every person’s head has been replaced by a tiny cloud of fluttering blood-red butterflies.”</em> Kaelen: <em>“Uh, this ain’t normal.”</em></li>
+        <li>Something unseen stalked him. He woke to <em>“a disembodied, upside-down, ghostly face staring at you from the foot of the bed. Worse, the face watching you sleep is your own.”</em></li>
+        <li>Kaelen: <em>“I see if I’m dreaming this.”</em> It burst into razor-winged red butterflies that cut him, then vanished.</li>
+        <li><strong>Will save: passed. Nothing happens.</strong> Kaelen: <em>“Did I take drugs last night?”</em> The GM: <em>“Dang, I was hoping for not one.”</em></li>
+        <li>Downtime: <strong>Zhen</strong> asked <em>“Is there a more prestigious religious place?”</em> and found <strong>the Lady of Souls</strong> (task level 5). Mu-Jin Aid Townsfolk, Kaelen <em>“helping out the old people,”</em> Kaoru Reinforce Buildings with Engineering Lore, Iryoku Aid Townsfolk with Performance.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act explore">
+    <div class="act-label">Act VIII · Weeks 12–13 · Quiet · 2:29:05–2:42:00</div>
+    <div class="act-card">
+      <h3>“Nothing happens this week”</h3>
+      <ul>
+        <li><strong>Zhen</strong>: Aid Hunt with Nature both weeks, and back-to-back critical Earn Income rolls: <em>“Let me get another crit. Come on. Oh, my God.”</em> He offered the Aid Hunt slot back when he’d grabbed it first: <em>“Would you like to do it?”</em></li>
+        <li>A housemate: <em>“Be careful, don’t let the gold coins weigh you down.”</em></li>
+        <li><strong>Iryoku</strong>: a Performance ceremony for two Hope <em>and</em> 15 gold; Earn Income at the Seven-Colored Songbird.</li>
+        <li><strong>Mu-Jin</strong>: a critical Earn Income with Society at the river exchange (10 gp 5 sp).</li>
+        <li><strong>Kaoru</strong>: Engineering Lore for two security: <em>“Now I got engineering lore, so I can just build shit.”</em> <strong>Kaelen</strong>: Aid Townsfolk and work.</li>
+        <li>Iryoku: <em>“We’re more than 30 points above the suggested minimum points.”</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act mystery">
+    <div class="act-label">Act IX · The Last Day of Fall · 2:42:00–2:53:40</div>
+    <div class="act-card">
+      <h3>Kum Soon-Chong is gone</h3>
+      <ul>
+        <li>Rain and wind. Frost on the ground each morning. <strong>Kum Soon-Chong, the stable master, has vanished.</strong></li>
+        <li>Last seen at the stables. A tracking check: <strong>no trail whatsoever.</strong></li>
+        <li>A search of his home, with Zhen’s Spiritsight Ring along. <strong>Kaoru’s Detect Magic: no magic.</strong></li>
+        <li><strong>Mu-Jin’s read</strong>: he <em>“was in the middle of doing something and then all of a sudden he just disappeared.”</em> The GM: correct. He’d been repairing a horseshoe.</li>
+        <li>They searched <em>“the entire stables, the place around it, the places next to it, the places around the places next to it.”</em> Night fell. Nothing.</li>
+        <li><strong>The first day of winter.</strong> Book three begins; <em>“you’re now officially halfway through the adventure path.”</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act rp">
+    <div class="act-label">Epilogue · Table Talk · 2:53:45–3:15:00</div>
+    <div class="act-card">
+      <h3>The splash screen</h3>
+      <ul>
+        <li>Mu-Jin: <em>“Well, that’s one hell of a cliffhanger.”</em> Iryoku: <em>“That’s one hell of a splash screen too. That’s the monk and the kineticist fighting noppera-bo versions of themselves.”</em></li>
+        <li>Mu-Jin: <em>“That’s a really cool monk. Why can’t you be more like him, Kaelen?”</em> Zhen: <em>“He’s trying his best.”</em></li>
+        <li>How to say Zhen: Iryoku, <em>“a blended Z and J.”</em></li>
+        <li>The GM’s plans: these characters end with Season of Ghosts (it runs to level 13); maybe <strong>Quest for the Frozen Flame</strong> next; a custom living-world campaign in the works.</li>
+        <li><strong>Pax is out next Friday.</strong> The GM will let him know if something big happens: <em>“I hope you have a good rest of the year.”</em> Zhen: <em>“Next year.”</em></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<h2>Combat Encounters</h2>
+<p style="color:var(--text-dim);font-style:italic">None. The whole session was downtime, two skill challenges (the stables fire and the feast) and an investigation.</p>
+
+<h2>Character Spotlight</h2>
+<div class="spotlight-grid">
+  <div class="spotlight s-zhen">
+    <h4>Zhen Stillness · the Elder Who Tells the Old Stories</h4>
+  <ul>
+    <li><strong>The feast’s religious voice.</strong> He told the kami religious stories three times running for entertainment (<em>“I can tell some religious story… even more story about religion”</em>), spent a hero point on the third, and the Great Willow’s arrival lifted it to a critical success. Then, asked how he’d entertain the kami: <em>“I guess, like, show my reverence to them.”</em> Critical success.</li>
+    <li><strong>Drove the table’s planning.</strong> He opened the sell-off (<em>“Do we even need money? How much money do we have? Should we try selling some stuff for money?”</em>), argued for putting the Vitalizing rune on someone (<em>“We do have a lot of undead in this campaign so far”</em>; Kaoru took it), started the week’s town-preparation planning, asked <em>“Is there a more prestigious religious place?”</em> (which found the Lady of Souls, task level 5), put his feast bonus point into banquet, the party’s weak spot, and offered the Aid Hunt slot back when he’d grabbed it first (<em>“Would you like to do it?”</em>).</li>
+    <li><strong>In the rules talk.</strong> He tested the Verdant Staff on his own sheet to settle whether he could charge it (Iryoku had the rule right), then turned it down; walked Iryoku through Shield Block on the sturdy shield (<em>“It’s honestly not bad on a caster”</em>); explained fatigue to Mu-Jin; and is the only one who uses Battle Medicine (<em>“Only me”</em>).</li>
+    <li><strong>Picking what fits.</strong> He offered to take the Clot of Crystallized Blood as a strike-and-frighten option when he can’t spare a spell, and went looking for Sacred Nimbus at level-up.</li>
+    <li><strong>Food, security and money for winter.</strong> A critical Aid Harvest in week 8 (after a hero-point reroll), Reinforce Buildings in week 9, Aid Hunt with Nature three weeks running (<em>“I’m just going to do what I’m good at”</em>), and Earn Income at the Lady of Souls (task level 5, the best Religion post in town), with two critical successes in a row at the end.</li>
+    <li><strong>Dry voice.</strong> On Kaelen’s doom: <em>“He can’t escape it. He’ll be doomed again.”</em> On 10 XP for the cat: <em>“No. Not enough.”</em> Before a Survival roll: <em>“Get a nat 20. Complete the cycle.”</em> And when Mu-Jin asked why Kaelen can’t be more like the splash-screen monk: <em>“He’s trying his best.”</em></li>
+  </ul>
+  </div>
+  <div class="spotlight s-mujin">
+    <h4>Mu-Jin · the One Who Made Them Idols</h4>
+  <ul>
+    <li><strong>The feast’s host.</strong> He crafted the banquet and decorated, <strong>organized</strong> it on the night with Society, and for the kami’s show made <strong>little idols of most of the kami who came, each in its own image</strong> (<em>“Like, here you go. Here’s a little idol thing for you, in your image”</em>), a critical success. He also chose where the reputation went: Southbank, because it is <em>“more in touch with their traditions… more reverent towards the kami.”</em></li>
+    <li><strong>Remembered what the party lost.</strong> On Go: <em>“This was an event we missed because we went off to deal with the monster.”</em> He kept the monastery’s books out of the sell pile (<em>“Those are important. Don’t get rid of those”</em>), and the GM backed him. And he gave the warning about souls <em>“torn to shreds.”</em></li>
+    <li><strong>The investigator at the end.</strong> His read of Kum Soon-Chong’s house: he was in the middle of something and simply disappeared. Then he asked whether magic did it. It didn’t.</li>
+    <li><strong>Reshaping Mu-Jin.</strong> He traded Elemental Betrayal for <strong>Veil of Dreams</strong> (<em>“it doesn’t stack well with Iryoku’s fire aura thing”</em>), after checking that ghosts aren’t mindless; took <strong>Nindoru Lore</strong> (<em>“because we can’t even count those fuckers”</em>); added Tomorrow’s Dawn, Entangle Fate and Wall of Mirrors; and bought a retrieval belt.</li>
+    <li><strong>Steady security and hope</strong> every week through Willowshore Lore, plus a critical Earn Income at the river exchange. <em>“Well, that’s one hell of a cliffhanger.”</em></li>
+  </ul>
+  </div>
+  <div class="spotlight s-iryoku">
+    <h4>Iryoku-Yasha · the Quartermaster Who Climbed the Tree</h4>
+  <ul>
+    <li><strong>Saved Kimchi.</strong> He climbed thirty feet, wrapped the cat in kinesis-grown wood for the grab, and climbed down with her clawing at him.</li>
+    <li><strong>Put out the fire.</strong> His critical Athletics check led the stables fire.</li>
+    <li><strong>Carried the feast.</strong> He volunteered to go first and <strong>critically succeeded three times running</strong> on Performance, putting each bonus point into banquet, where the party’s skills are thinnest. Then he steered the order (<em>“We probably want Zhen to go next”</em>), and on the night danced a <strong>war dance</strong> for the kami. The kami’s gift to him: a <strong>Diplomat’s Badge</strong>.</li>
+    <li><strong>The quartermaster.</strong> He gave the session’s recap, ran the whole stash from his spreadsheet, knew every item’s rule, and asked Shinzo for <strong>armor potency runes for the rest of the party</strong> (<em>“I’m the only one who has one”</em>). They got them.</li>
+    <li><strong>Built for the armor he has now.</strong> He retrained Hardwood Armor into <strong>Versatile Blasts</strong>. Ceremonies with Performance earned two Hope points and 15 gold on one roll. He tracked the totals: <em>“We’re more than 30 points above the suggested minimum.”</em></li>
+  </ul>
+  </div>
+  <div class="spotlight s-kaelen">
+    <h4>Kaelen Ashford · the Monk Who Dreams of Butterflies</h4>
+  <ul>
+    <li><strong>The nightmare was his.</strong> Blood-red butterflies where everyone’s heads should be, a stalker he never saw, and his own face upside down at the foot of the bed. He met it in his own voice: <em>“Uh, this ain’t normal.”</em> <em>“I see if I’m dreaming this.”</em> <em>“Did I take drugs last night?”</em> He made the Will save.</li>
+    <li><strong>The town’s helper.</strong> Aid Townsfolk most weeks (<em>“Helping out the old people”</em>), a hero-pointed ceremony in week 8 for a Hope point, three Religion checks for the feast (his hero point reached the entertainment threshold), and steady work at the milling houses.</li>
+    <li><strong>Looked after Kaoru.</strong> When Kaoru went silent mid-feast, Kaelen’s player went and knocked on the office door.</li>
+    <li><strong>Level 7</strong>: master Will, <strong>Diehard</strong>, master Acrobatics.</li>
+    <li>Still <strong>doomed 1</strong>.</li>
+  </ul>
+  </div>
+  <div class="spotlight s-kaoru">
+    <h4>Kaoru · the Builder</h4>
+  <ul>
+    <li><strong>Engineering Lore did the work.</strong> He reinforced buildings three weeks running (two security points in week 12) and enjoyed it: <em>“Now I got engineering lore, so I can just build shit.”</em></li>
+    <li><strong>The magic check at the end.</strong> He had Detect Magic running in exploration at Kum Soon-Chong’s house (<em>“I’ve been wanting to detect magic in my exploration”</em>). It found nothing, which is itself the clue.</li>
+    <li><strong>Fire and runes.</strong> <strong>Exploding Earth</strong> to bury the stables fire; took the <strong>Vitalizing rune</strong> for his silver sword (<em>“Give me the Vitalizing Rune”</em>). Aid Hunt with Survival in weeks 8 and 9.</li>
+    <li><strong>A rough night technically.</strong> His mic died mid-feast for about 20 minutes. The GM rolled his Diplomacy twice, which pushed entertainment past the bonus breakpoint. He came back fine (<em>“I said I’m fine”</em>).</li>
+  </ul>
+  </div>
+</div>
+
+<h2>Loot</h2>
+<div class="loot-grid">
+  <div class="loot-item magical"><div class="loot-name"><strong>Diplomat’s Badge</strong></div><div class="loot-source">The kami’s gift</div><div class="loot-note">Iryoku’s choice of a 5th-level permanent item.</div></div>
+  <div class="loot-item magical"><div class="loot-name"><strong>+1 armor potency runes</strong></div><div class="loot-source">The kami’s gift</div><div class="loot-note">For the rest of the party (the GM said “three”).</div></div>
+  <div class="loot-item magical"><div class="loot-name"><strong>Tea ritual book</strong></div><div class="loot-source">Shinzo’s gift</div><div class="loot-note">Formulas for its teas, all magical, potion trait. The primary caster needs expert Cooking or Tea Lore. Name not said.</div></div>
+  <div class="loot-item magical"><div class="loot-name"><strong>Vitalizing rune</strong></div><div class="loot-source">Stash (runestone)</div><div class="loot-note">Kaoru’s silver sword.</div></div>
+  <div class="loot-item magical"><div class="loot-name"><strong>Clot of Crystallized Blood</strong></div><div class="loot-source">Stash</div><div class="loot-note">Strike and frighten. Zhen offered to take it (not confirmed aloud).</div></div>
+  <div class="loot-item magical"><div class="loot-name"><strong>Grim Trophy ×2</strong></div><div class="loot-source">Stash</div><div class="loot-note">Demoralize two at once. Iryoku.</div></div>
+  <div class="loot-item magical"><div class="loot-name"><strong>Escape Fulu · Tin of Rare Tea</strong></div><div class="loot-source">Stash</div><div class="loot-note">Mu-Jin.</div></div>
+  <div class="loot-item magical"><div class="loot-name"><strong>Retrieval belt</strong></div><div class="loot-source">Bought</div><div class="loot-note">Mu-Jin.</div></div>
+  <div class="loot-item"><div class="loot-name"><strong>Kept</strong></div><div class="loot-source">Stash</div><div class="loot-note">Watchers of the Cycle and the Collection of Teachings of Sangpotshi (in the Spacious Pouch); the Emerald Grasshopper.</div></div>
+  <div class="loot-item"><div class="loot-name"><strong>Sold</strong></div><div class="loot-source">Stash</div><div class="loot-note">Battle axe, blasting stone, sturdy shield, Verdant Staff, Noppera-Bo Hood, thurible of revelation, mesmerizing opals, spirit-trap supplies, potency crystal, Bright Blue Orchid, invigorating soap, stumbling fulus: about 514 gp plus about 110 for the axe.</div></div>
+  <div class="loot-item"><div class="loot-name"><strong>Earn Income &amp; ceremony gold</strong></div><div class="loot-source">Downtime</div><div class="loot-note">Several crits; Iryoku’s ceremony also paid 15 gp.</div></div>
+</div>
+<div class="xp-banner">Experience · 80 Ninak’s grave · 10 Kimchi · the feast (not read out) = <strong>level 7</strong> · Town: −1 Hope (Go), +2 Southbank</div>
+
+<h2>Memorable Quotes</h2>
+<blockquote><strong>Zhen</strong>: “He can’t escape it. He’ll be doomed again.”
+<span class="attribution">The homecoming, on Kaelen’s permanent doom.</span></blockquote>
+<blockquote><strong>Zhen</strong>: “Get a nat 20. Complete the cycle.”
+<span class="attribution">Before a Survival check, in a town caught in a time loop.</span></blockquote>
+<blockquote><strong>Mu-Jin</strong>: “That’s a really cool monk. Why can’t you be more like him, Kaelen?”<br><strong>Zhen</strong>: “He’s trying his best.”
+<span class="attribution">The splash screen for book three.</span></blockquote>
+<blockquote><strong>Mu-Jin</strong>: “Like, here you go. Here’s a little idol thing for you, in your image.”
+<span class="attribution">Describing his show for the kami: little figurines of most of the kami who came.</span></blockquote>
+<blockquote><strong>Iryoku</strong>: “Can we ask him to bring armor [potency runes] for the rest of you guys? Because I’m the only one who has one.”
+<span class="attribution">To Shinzo, via the GM. Everyone else got one from the kami.</span></blockquote>
+<blockquote><strong>Iryoku</strong>: “That’s one hell of a splash screen too. That’s the monk and the kineticist fighting noppera-bo versions of themselves.”
+<span class="attribution">After the cliffhanger.</span></blockquote>
+<blockquote><strong>Kaelen</strong>: “Uh, this ain’t normal.” … “I see if I’m dreaming this.” … “Did I take drugs last night?”
+<span class="attribution">The nightmare: red butterflies, and his own face at the foot of the bed.</span></blockquote>
+<blockquote><strong>Kaoru</strong>: “Now I got engineering lore, so I can just build shit.”
+<span class="attribution">Week 13, reinforcing buildings.</span></blockquote>
+<blockquote><strong>Kaoru</strong>: “I’ve been wanting to detect magic in my exploration.”
+<span class="attribution">At Kum Soon-Chong’s house. It found nothing.</span></blockquote>
+<blockquote><strong>AndeGM</strong>: “Worse, the face watching you sleep is your own.”
+<span class="attribution">Kaelen’s nightmare.</span></blockquote>
+
+<h2>Open Threads</h2>
+<div class="threads">
+<ul>
+  <li><strong>Kum Soon-Chong vanished</strong> mid-task on the last day of fall: no tracks, no magic, no trace. He is the stable master the party rescued in S7; his son <strong>Kum Meng-Sung</strong> was the “old soul” offered in the Consecrate ritual in S8.</li>
+  <li><strong>Ninak’s grave was dug up from within.</strong> A beheaded tengu arsonist, her skeleton found intact in a fire at the same stables. Where is she now?</li>
+  <li><strong>Kaelen’s nightmare</strong>: red butterflies (the Ijda of S14 wore them, “creatures of forgetfulness”) and his own face watching him. The GM rolled for it in secret.</li>
+  <li><strong>Winter has begun</strong>: book three, the halfway point. The loop ends on the last day of spring.</li>
+  <li><strong>The trails to Heh Shan-Bao</strong>, now that Kugaptee’s influence is diminished, still haven’t been picked up.</li>
+  <li><strong>Shinzo’s tea rituals</strong> need expert Cooking or Tea Lore; nobody has it yet.</li>
+  <li><strong>Kaelen’s doom</strong>, permanent.</li>
+  <li><strong>Pax is out next Friday</strong> (the 18th). Per S15, there are no sessions for the two weeks after.</li>
+</ul>
+</div>
+
+<div style="margin-top:56px"></div>
+<div class="cliffhanger">
+  <span class="label">The first day of winter</span>
+  <p>Kum Soon-Chong was mending a horseshoe. Then he wasn’t there. No tracks, no magic, nothing in the stables or the houses around it, or the houses around those. Night fell, and the season turned.</p>
+  <span class="big-line">“You’re now officially halfway through the adventure path.”</span>
+  <span class="speaker">AndeGM · the end of the session</span>
+</div>
+
+<section class="pax-notes" style="margin-top:56px">
+<h2>Pax’s Notes — Zhen Stillness’s Journal</h2>
+<p class="pax-intro">Private notes, observations, and things to think about. Pax’s notes only — not shared with the rest of the party.</p>
+
+<h3>What Zhen did this session</h3>
+<ul>
+  <li><strong>Home</strong>: rested. Go the fisherman drowned while we were at the monastery. One Hope lost.</li>
+  <li><strong>Stables fire</strong>: under control. The arsonist Ninak’s skeleton in the ashes; her grave opened from inside.</li>
+  <li><strong>Loot</strong>: tested the Verdant Staff and passed on it. Offered to take the Clot of Crystallized Blood. Told Iryoku about Shield Block for the sturdy shield.</li>
+  <li><strong>Weeks 8–9</strong>: Aid Harvest, critical success, two food. Reinforce Buildings, one security. Earn Income with Religion both weeks.</li>
+  <li><strong>The feast</strong>: Religion three times for entertainment. Hero point on the third; the Great Willow made it a crit. Bonus point to banquet. Showed the kami my reverence: crit.</li>
+  <li><strong>Level 7.</strong> Looked for Sacred Nimbus.</li>
+  <li><strong>Weeks 11–13</strong>: Aid Hunt with Nature each week. Earn Income at the Lady of Souls, task level 5. Two crits running.</li>
+  <li><strong>The last day of fall</strong>: Kum Soon-Chong gone. Spiritsight Ring on for the search. Nothing found.</li>
+</ul>
+
+<h3>Things Zhen knows that the party does not</h3>
+<ul>
+  <li>Nothing held back this session.</li>
+</ul>
+
+<h3>What Zhen is thinking about</h3>
+<ul>
+  <li><strong>Kum Soon-Chong.</strong> His son was the “old soul” Kugaptee’s people meant to offer. Now the father is gone, in the middle of mending a horseshoe, with no magic and no trail. Zhen is a samsaran.</li>
+  <li><strong>Ninak.</strong> Beheaded, buried, and out of her grave. Her bones turned up intact at the stables. The same stables.</li>
+  <li><strong>Kaelen’s dream.</strong> Red butterflies were the Ijda’s. They’re “creatures of forgetfulness.” In a town where everyone forgets every year.</li>
+  <li><strong>Winter.</strong> The loop ends on the last day of spring. Half the time is gone.</li>
+</ul>
+
+<h3>Open questions for next session</h3>
+<ul>
+  <li>Where is Kum Soon-Chong, and is it connected to his son?</li>
+  <li>Who or what dug Ninak out of her grave?</li>
+  <li>What was watching Kaelen sleep?</li>
+  <li>Where do the trails to <strong>Heh Shan-Bao</strong> start?</li>
+</ul>
+</section>
+
+</div>
+
+<style>
+.pax-notes {
+  background: #1f2832;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--lantern);
+  border-radius: 6px;
+  padding: 28px 30px;
+  box-shadow: inset 0 0 32px var(--lantern-glow), 0 4px 20px #00000060;
+}
+.pax-notes h2 { border-bottom-color: var(--lantern-dim); }
+.pax-notes h2::before { color: var(--lantern); }
+.pax-notes h3 { color: var(--amber); margin-top: 24px; }
+.pax-notes .pax-intro { color: var(--text-dim); font-style: italic; padding-bottom: 16px; border-bottom: 1px dashed var(--border); margin-bottom: 20px; }
+</style>
+</body>
+</html>

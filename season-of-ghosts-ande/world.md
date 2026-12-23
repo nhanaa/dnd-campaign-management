@@ -467,6 +467,26 @@ The party finished clearing monster-held downtown Willowshore and ran the "long-
 
 **Carried-forward threads:** Kaelen's doom and why the ghosts revived him · Kugaptee sealed, not destroyed · the trails to Heh Shan-Bao, now that Kugaptee's influence is diminished · the books back to Willowshore and the rest of fall · the loop's clock (last day of spring) · Yuni · the Emerald Grasshopper's repair kit · Kaoru's mother · the unseen giant · Candora's suspicion of You So-Jin · Mama Bao's grandfather · Yami · the Consecrate ledger · who else is an "old soul" · Mugirou's truce · Shinzo · the wrong-gods lantern secret (S2) · "blood will rise" · the Great Willow's promise and missing friend · the Noppera-Bo Hood, still never used · Weaver's hunting-spider venom (S7) · the lumber camp storeroom's hidden trap door · Mu-Jin's Desna adoption.
 
+
+### Session 16 (2026-12-11) — A Feast for the Kami (fall weeks 8–13 in Willowshore → the first day of winter, 7108 IC)
+*All five PCs (Kaoru's mic was dead for ~20 minutes mid-feast). No combat, no roll log. XP: Ninak's grave 80 + Kimchi 10 + the feast (not read out) → **level 7**. **Winter begins: book three, the AP's halfway point** (it runs to level 13: play to 12, level at the end). ⚠️ **Go, Ninak, Kimchi, Kahoshi** are spelled from audio.*
+
+- **Home.** The party returned to Willowshore with the secret library's books and rested to full.
+- **Go** (fisherman, NPC gallery) drowned while the party was at the monastery: years ago his younger brother drowned in the Ceiba River while Go snuck off to play; a real haunt *"of his own shame"* at the spot dragged him under. **−1 Hope.** The haunt is gone.
+- **The stables fire (week 8)** — a Victory Point challenge, put out with a triumphant success. In the ashes: **a charred tengu skeleton with a mark of crime etched on the skull**, the head severed by a heavy blade yet the skeleton intact. That was **Ninak**, an arsonist whose short reign of terror ended in her capture, beheading and burial in an unmarked grave northwest of town (the mark condemns her in the afterlife). **Her grave was dug up from within.** +1 Southbank, 80 XP.
+- **Kimchi** (week 9), a village cat, rescued from 30 ft up a tree by Iryoku. +1 Hope, 10 XP.
+- **The kami feast (week 10).** **Shinzo** returned to the rebuilt Cerulean Tea House: *"spiritual well-being is just as important as physical well-being"* — lift the spirits of the town's actual spirits. The party held a feast for Willowshore's **kami**, inviting the **Great Willow** and **Kahoshi** (the Desna-shrine kami, now named). **Nearly forty kami** came out of the town's statues, art, gardens and road signs — *"well over twice"* what anyone suspected lived in Willowshore. All thresholds exceeded. Rewards: the kami **guard the town's food stores through winter**; Hope, Food and Security; **+1 Southbank** (both factions had been at 21). Kami gifts: a Diplomat's Badge (Iryoku), +1 armor potency runes (the rest). Shinzo's gift: a **tea ritual book** with formulas (magical teas, potion trait; primary caster needs expert Cooking or Tea Lore).
+- **Kaelen's nightmare (week 11)** — the townsfolk with their heads replaced by clouds of **blood-red butterflies**, an unseen stalker, and on waking **his own face, upside down, watching him from the foot of the bed**; it broke into razor-winged butterflies. Will save passed; nothing happened. (Red butterflies wrapped the Ijda in S14.)
+- **Weeks 12–13**: nothing happened. Iryoku: the town tracks are *"more than 30 points above the suggested minimum"* (exact totals not read out).
+- **The last day of fall: Kum Soon-Chong, the stable master, has vanished.** No trail, no magic (Kaoru's Detect Magic). Mu-Jin: he was in the middle of repairing a horseshoe and simply disappeared. A full day's search found nothing. **It is now the first day of winter.**
+- Earn Income posts at task level 5: **the Lady of Souls** (Religion), **the Seven-Colored Songbird** (Performance), the river exchange (Society).
+
+**New NPCs:** Go (dead) · Ninak (executed arsonist, risen?) · Kimchi (cat) · Kahoshi (Desna-shrine kami, named).
+**New locations:** Ninak's unmarked grave (northwest of town) · the Seven-Colored Songbird · the river exchange.
+**Resolved:** the Noppera-Bo Hood (sold, never used) · the rest of fall downtime.
+
+**Carried-forward threads:** **Kum Soon-Chong's vanishing** (his son Kum Meng-Sung was the S8 "old soul") · **Ninak's empty grave** · Kaelen's red-butterfly nightmare · Kaelen's doom · the trails to Heh Shan-Bao · Kugaptee sealed, not destroyed · the loop's clock (last day of spring; winter now) · Shinzo's tea rituals · Yuni · Kaoru's mother · the unseen giant · Candora's suspicion of You So-Jin · Mama Bao's grandfather · Yami · the Consecrate ledger · who else is an "old soul" · Mugirou's truce · Shinzo · the wrong-gods lantern secret (S2) · "blood will rise" · the Great Willow's promise and missing friend · Weaver's hunting-spider venom (S7) · the lumber camp storeroom's hidden trap door · Mu-Jin's Desna adoption.
+
 ---
 
 *Update after each session. Keep AP-spoiler content out until it's revealed in play.*

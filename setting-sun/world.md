@@ -2,7 +2,7 @@
 
 ## Campaign Overview
 
-- **AP**: Shades of Blood (Books 1-3) → Fists of the Ruby Phoenix (Books 4+)
+- **AP**: Shades of Blood (Books 1-3) → Fists of the Ruby Phoenix (Books 4+) — **CAMPAIGN COMPLETE 2026-12-20 (S25)**
 - **System**: Pathfinder 2e Remastered
 - **Setting**: Talmandor's Bounty (Andoran colony), isles of ancient Azlant, Golarion
 - **Variant Rules**: Free Archetype, Ancestry Paragon, Epic Hero Points (3/session)
@@ -226,6 +226,21 @@ The last loop found the remaining team bases (a **shrine of Tsukiyo** with docks
 
 **Level 20.** **Finale: December 20**, after two weeks off; Cody may run a gauntlet one-shot in between.
 
+### Book 4, Session 25 — You Have Won (the Finale, 2026-12-20)
+**One long rest, then four fights back to back: the Lightkeepers → (10 minutes) → Syndara the Sculptor and his reflection → the Spinel Leviathan → the One True Syndara. All won at level 20; nobody died. The Ruby Phoenix is reborn and the campaign is complete.**
+
+**Preparation.** Long rest and a last Night Market visit (stash sale 9,243 gp each; the Shield of the Unified Legion was ruled out — *"Crafting that window is passed"*). Sattva bought tenth-rank Heal scrolls (Ferrok gave him 9,947 gp); Sovael bought Conquering Soldiers and Theogeny scrolls and set an eighth-rank Contingency (Spiritual Transport if grabbed) against Ran-to. Pre-buffs: ninth-rank Heroism, Sacred Covenant, Energy Aegis, Foresight.
+
+**The Lightkeepers** (the lighthouse's Grand Dojo of shifting vistas; third meeting after the S11 forfeit and the S18 loss) — won in seven rounds. Sovael opened at initiative 57 with Conquering Soldiers (Syu natural 1, fled); his Contingency beat Ran-to's grab; Syu's Phantasmagoria confused Sattva and Clutch; Ran-to dropped Sovael and Sacred Covenant held. Kills: Ferrok (Shino), Sattva (Blue Viper, Syu), Clutch (Ran-to). **Cody then allowed only 10 minutes** (*"there's more to come"*).
+
+**Syndara's offer** (the Shattered Spiral above the island, a glass throne in a starry void): his case that Hao Jin imprisoned *"me and so many others across her tapestries and demi-planes"*; walk away or join him. Every PC refused (Sovael: *"You are an enemy of the Ruby Phoenix. You are my enemy"*). He split into two bodies.
+
+**Syndara A and B** — won in five rounds; Clutch intercepted nine attacks and Sovael took no damage. Ferrok used the party's only **Affinity Ablaze** (Arms of Balance). Kills: Sattva (B), Ferrok (A, *"Grave of the Sea God"*).
+**The Spinel Leviathan** (1000 HP; Mover of Worlds 30d6; Dimensional Flurry teleports) — no gap after Syndara. Sovael's reach-extended Moment of Renewal (all five) and a tenth-rank **Theogeny** scroll; Ferrok's Take Your Places regrouped the party. Kill: Sattva.
+**The One True Syndara** (homebrew fourth phase, never announced) — Seva to 1 HP, Ferrok up on It's Not Over; Sovael's last Synesthesia (Clumsy 3) plus Heroism made Ferrok's last Dragonfang Crescent a crit. *"You have won."*
+
+**Epilogue.** The demiplane shattered; Hao Jin's hourglass became the **Ruby Phoenix**, who caught everyone and flew the Nameless to Goka, before Empress Nai Yan Fei's palace. Hao Jin apologized (*"forcing you all to clean up after my mess… I have a lot of explaining to do. And I will, in time"*), proclaimed **the Nameless the tournament's victors** *"for their victory over the Lightkeepers,"* and opened a portal to her vault (*"It's a big vault"*). Cody closed the campaign; the Discord page comes down after a week.
+
 ## The Tournament Proper — structure (from S16–S17)
 
 - **Double elimination.** All eight teams start in the winners' bracket. A loss drops a team to the losers' bracket; a loss there eliminates it. The losers'-bracket survivor meets the winners'-bracket winner in the final.
@@ -424,6 +439,12 @@ The last loop found the remaining team bases (a **shrine of Tsukiyo** with docks
 - **The tanuki leader of the Night Parade** — name as heard Rakanso / Rikanza (spelling unconfirmed). Big-bellied, endless drinking gourd; runs the **Night Market**. Source of the tapestry and demiplane-business lore.
 - **Tino's Toughest (corrupted)** — Syndara's "semi-final" opponents, *"not in their right minds"*: **Tino** (ten feet, four arms, kanabo, champion with Retributive Strike — Cody: *"he already was a champion, he just never got to use his reactions before"*), **Takatorra** (red-eyed tengu, Blade Barrage), **Yabin** (nagaji, white serpent tail, arcane caster), **Ji-yook** (nine-tailed fox). All four killed by the party (Sattva: Tino; Ferrok: Ji-yook; Sovael: Yabin; Clutch: Takatorra).
 - **Syndara** (update) — an **Axiomite**; with Hao Jin, once built and sold demiplanes. The Night Parade was trapped in Hao Jin's tapestry until it got out.
+
+### New NPCs — Session 25 (2026-12-20)
+
+- **Syndara** (resolved) — offered the Nameless a place at his side (*"I can show you how to create worlds"*); his grievance is that Hao Jin imprisoned him and others in her tapestries and demiplanes. Fought as two bodies, then as the **Spinel Leviathan** (fused with the Glass Lighthouse itself), then as his exhausted true self. **Destroyed by Ferrok.** Last words: *"You have won."*
+- **The Lightkeepers** (resolved) — **Syu Tak-nwa** (hair witch; Nullify, Phantasmagoria, Tear the Veil), **Shino Hakusa** (ninja), **Ran-to** (goblin wrestler, Major Leaping Catch), **Blue Viper** (ysoki poisoner, Plum Rain Deluge). All four killed in the lighthouse (Ferrok: Shino; Sattva: Blue Viper, Syu; Clutch: Ran-to).
+- **Hao Jin, the Ruby Phoenix** (returned) — reborn from the hourglass; flew the party to Goka and proclaimed them victors; owes them an explanation and opened her vault.
 
 ## Key Locations
 
@@ -728,6 +749,15 @@ Near-total roster turnover at the AP transition. Only the players carry over; mo
 - **Takatorra (corrupted)** (475 HP, AC 44; elite 505 / AC 46) — **Blade Barrage** (five Strikes, can't be used while slowed), +40 (+42 elite), Reactive Strike, Kip Up.
 - **Yabin (corrupted)** (425 HP, AC 43; elite 455 / AC 45) — Cataclysm, Quickened Casting + Haste, Phantasmagoria, Metallic Meteorite Glyph, Telekinetic Bombardment, Phantasmal Calamity, Falling Stars (hits his own side); fangs + White Serpent Venom.
 - **Ji-yook (corrupted)** (450 HP, AC 44) — Foxfire Blast (+8d6 electricity, push), Feint, mobility.
+
+### Session 25 New Enemies (Ruby Phoenix, Book 4 — FINALE)
+- **Syu Tak-nwa** (525 HP, AC 47; book L20 360 HP / AC 42) — hair +40, Dragline Trip reaction, two reactions, Nullify, Phantasmagoria, Wails of the Damned, Spirit Song, Tear the Veil (rank 10), quickened Haste. Will +41.
+- **Shino Hakusa** (475 HP, AC 46) — palm 6d6+22 with sneak attack. Will +37.
+- **Ran-to** (625 → 655 HP, AC 47) — fist +43 (4d6+27 + cold + sonic), Major Leaping Catch, Improved Grab, Athletics +44.
+- **Blue Viper** (500 HP, AC 46) — Plum Rain Deluge / Black Lotus Extract (DC 46–48), bombs +39.
+- **Syndara the Sculptor A/B** (550 HP each, AC 48; book 380) — palm/knifehand +41–43 (7d8+25), Temporal Flurry, Vicious Impact (DC 43–44), Walk the Spiral, Portal Redirection, Gateway Onslaught; fast healing 20 (B raised to 30 mid-fight). Best saves Fort/Ref tied.
+- **Spinel Leviathan Syndara** (1000 HP, AC 51; book 550) — Mover of Worlds (30d6, DC 47–48; book 20d6), Dimensional Flurry (six Strikes, Will DC 46 or teleported), tentacle +44–45, warpspines, Portal Redirection. Immune emotion and fear; Reflex +38.
+- **The One True Syndara** (homebrew; 530 HP, AC 49) — knifehand +45 (7d10+27, deadly; crits 136–175), Temporal Flurry, two reactions, fast healing 20. Fort +41 / Ref +41 / Will +38. (The book ends instead with a 1-HP, AC-15 "One Last Blow" coda.)
 
 ### The action-economy lesson from S14
 Three of the five wins were decided by **denying enemy actions, not by damage**:
